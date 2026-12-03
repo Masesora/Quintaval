@@ -1,0 +1,333 @@
+"use client";
+
+/**
+ * Capa de datos del cliente. Dos implementaciones con el mismo contrato:
+ *  - demo:     API routes de Next.js + repositorio en memoria + verificador simulado
+ *  - supabase: RPC sobre el esquema `app`, Magic Link real, Edge Functions y Realtime
+ * Se activa Supabase automáticamente si existen NEXT_PUBLIC_SUPABASE_URL y _ANON_KEY.
+ */
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { CompanyDetail, PillarScores, PublicCompany, RankingOrder, TenureBucket, VerificationResult } from "@/lib/domain";
+import type { RecordEmployment } from "@/lib/vida-laboral";
+import type { Locale } from "@/lib/i18n";
+import { mapCompany, type CompanyRow } from "@/lib/map-company";
+
+export { mapCompany };
+
+export type ErrorCode =
+  | "bad_request" | "unsupported_file" | "file_too_large" | "invalid_document" | "invalid_token"
+  | "duplicate_vote" | "not_found" | "rate_limited" | "unauthenticated" | "internal" | "network"
+  | "person" | "proof_disabled" | "wrong_domain" | "invalid_code";
+
+export class BackendError extends Error {
+  constructor(public code: ErrorCode, message?: string) {
+    super(message ?? code);
+  }
+}
+
+export interface RankingQuery { q: string; country: string; sector: string; order: RankingOrder; limit: number }
+export interface RankingResult { items: PublicCompany[]; stats: { companies: number; votes: number } | null }
+export interface VoteResult {
+  company: PublicCompany;
+  rank: { global: number; country: number } | null;
+  /** false = voto guardado sin prueba: no cuenta hasta que llegue la prueba */
+  counted: boolean;
+  /** true = un voto sin prueba anterior ha pasado a contar */
+  upgraded?: boolean;
+}
+export interface CompanyResult {
+  company: PublicCompany;
+  rank: { global: number; country: number } | null;
+  /** La empresa tiene un dominio verificado: se puede probar con el email corporativo */
+  acceptsWorkEmail: boolean;
+}
+export interface LinkResult { status: "found" | "created" | "person" | "invalid"; company: PublicCompany | null }
+export interface EmailProof { voteToken: string | null; alreadyRated: boolean }
+export interface RatingInput {
+  scores: PillarScores;
+  /** Con prueba */
+  voteToken?: string;
+  /** Sin prueba (slug) o para mejorar un voto guardado sin prueba */
+  slug?: string;
+  upgradeToken?: string;
+  tenure?: TenureBucket;
+}
+export interface RecordInput { country: "ES"; workerId: string; employments: RecordEmployment[] }
+
+/** Eventos en vivo: qué empresa ha recibido un voto. */
+export type LiveEvent = { type: "vote"; id: string; votes: number };
+
+export interface Backend {
+  mode: "demo" | "supabase";
+  listCompanies(q: RankingQuery, signal?: AbortSignal): Promise<RankingResult>;
+  unlockCandidates(country: string, limit: number): Promise<PublicCompany[]>;
+  getCompany(slug: string): Promise<CompanyResult | null>;
+  /** Pilares (Give-to-Get, decidido en el servidor) */
+  getCompanyDetail(slug: string): Promise<CompanyDetail | null>;
+  /** Devuelve función de baja. */
+  subscribe(onEvent: (e: LiveEvent) => void, onStatus: (live: boolean) => void): () => void;
+  getSessionEmail(): Promise<string | null>;
+  requestMagicLink(email: string, locale: Locale, next?: string): Promise<"sent" | "signed-in">;
+  /** Prueba con documento (lectura en el móvil o con IA). Desactivada hasta la consulta legal. */
+  documentProof: boolean;
+  /** Lectura con IA: último recurso (fotos, otros países). */
+  verify(file: File, country: string): Promise<VerificationResult>;
+  /** Vida laboral leída en el dispositivo: solo viajan NAF, CCC, razones sociales y fechas. */
+  verifyRecord(input: RecordInput): Promise<VerificationResult>;
+  /** Email corporativo: envía un código de 6 cifras. En la demo lo devuelve para mostrarlo. */
+  requestEmailCode(email: string, slug: string, locale: Locale): Promise<{ demoCode?: string }>;
+  verifyEmailCode(email: string, code: string, slug: string): Promise<EmailProof>;
+  submitRating(input: RatingInput): Promise<VoteResult>;
+  resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
+}
+
+// ---------------------------------------------------------------------------
+// DEMO
+// ---------------------------------------------------------------------------
+
+async function parse<T>(res: Response): Promise<T> {
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new BackendError((data?.error?.code as ErrorCode) ?? "internal", data?.error?.message);
+  return data as T;
+}
+
+const JSON_HEADERS = { "Content-Type": "application/json" };
+
+const demo: Backend = {
+  mode: "demo",
+  async listCompanies(q, signal) {
+    const qs = new URLSearchParams({ q: q.q, country: q.country, sector: q.sector, order: q.order, limit: String(q.limit) });
+    try {
+      return await parse<RankingResult>(await fetch(`/api/companies?${qs}`, { signal, cache: "no-store" }));
+    } catch (e) {
+      if ((e as Error).name === "AbortError" || e instanceof BackendError) throw e;
+      throw new BackendError("network");
+    }
+  },
+  async unlockCandidates(country, limit) {
+    const qs = new URLSearchParams({ mode: "unlock", country, limit: String(limit) });
+    return (await parse<RankingResult>(await fetch(`/api/companies?${qs}`, { cache: "no-store" }))).items;
+  },
+  async getCompany(slug) {
+    const res = await fetch(`/api/companies/${encodeURIComponent(slug)}`, { cache: "no-store" });
+    if (res.status === 404) return null;
+    return parse<CompanyResult>(res);
+  },
+  async getCompanyDetail(slug) {
+    const res = await fetch(`/api/companies/${encodeURIComponent(slug)}/detail`, { cache: "no-store", credentials: "same-origin" });
+    if (res.status === 404) return null;
+    return parse<CompanyDetail>(res);
+  },
+  subscribe(onEvent, onStatus) {
+    let es: EventSource | null = null;
+    let retry: ReturnType<typeof setTimeout>;
+    let closed = false;
+    const connect = () => {
+      es = new EventSource("/api/stream");
+      es.addEventListener("ready", () => onStatus(true));
+      es.addEventListener("company_updated", (ev) => {
+        const d = JSON.parse((ev as MessageEvent).data);
+        onEvent({ type: "vote", id: d.id, votes: d.votes });
+      });
+      es.onerror = () => {
+        onStatus(false);
+        es?.close();
+        if (!closed) retry = setTimeout(connect, 3000);
+      };
+    };
+    connect();
+    return () => { closed = true; es?.close(); clearTimeout(retry); };
+  },
+  async getSessionEmail() {
+    try { return sessionStorage.getItem("qv_demo_email"); } catch { return null; }
+  },
+  async requestMagicLink(email) {
+    await new Promise((r) => setTimeout(r, 700));
+    try { sessionStorage.setItem("qv_demo_email", email); } catch { /* modo privado */ }
+    return "signed-in";
+  },
+  documentProof: true,
+  async verify(file, country) {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("country", country);
+    return parse<VerificationResult>(await fetch("/api/verify", { method: "POST", body: fd }));
+  },
+  async verifyRecord(input) {
+    return parse<VerificationResult>(await fetch("/api/record", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
+  },
+  async requestEmailCode(email, slug) {
+    const r = await parse<{ demoCode: string }>(await fetch("/api/work-email", {
+      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "send", slug, email }),
+    }));
+    return { demoCode: r.demoCode };
+  },
+  async verifyEmailCode(email, code, slug) {
+    return parse<EmailProof>(await fetch("/api/work-email", {
+      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "verify", slug, email, code }),
+    }));
+  },
+  async submitRating(input) {
+    return parse<VoteResult>(await fetch("/api/ratings", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
+  },
+  async resolveLink(input) {
+    return parse<LinkResult>(await fetch("/api/resolve-link", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
+  },
+};
+
+// ---------------------------------------------------------------------------
+// SUPABASE
+// ---------------------------------------------------------------------------
+
+async function functionError(error: unknown): Promise<BackendError> {
+  const { FunctionsHttpError } = await import("@supabase/supabase-js");
+  if (error instanceof FunctionsHttpError) {
+    const body = await error.context.json().catch(() => null);
+    const status = (error.context as Response).status;
+    if (status === 401 && !body?.error?.code) return new BackendError("unauthenticated");
+    return new BackendError((body?.error?.code as ErrorCode) ?? "internal", body?.error?.message);
+  }
+  return new BackendError("network");
+}
+
+/** El SDK de Supabase (~80 kB) solo se descarga cuando el modo Supabase está activo. */
+function supabaseBackend(url: string, key: string): Backend {
+  let clientP: Promise<SupabaseClient> | null = null;
+  const client = () =>
+    (clientP ??= import("@supabase/ssr").then(({ createBrowserClient }) => createBrowserClient(url, key)));
+  return {
+    mode: "supabase",
+    async listCompanies(q, signal) {
+      const app = (await client()).schema("app");
+      const call = q.q
+        ? app.rpc("search_companies", { p_query: q.q, p_country: q.country || null, p_sector: q.sector || null, p_limit: q.limit })
+        : app.rpc("get_ranking", { p_country: q.country || null, p_sector: q.sector || null, p_order: q.order, p_limit: q.limit, p_offset: 0 });
+      const [list, stats] = await Promise.all([
+        signal ? call.abortSignal(signal) : call,
+        app.rpc("get_stats"),
+      ]);
+      if (list.error) throw new BackendError("internal", list.error.message);
+      const s = stats.data as { companies: number; votes: number }[] | { companies: number; votes: number } | null;
+      return {
+        items: ((list.data ?? []) as CompanyRow[]).map(mapCompany),
+        stats: Array.isArray(s) ? (s[0] ?? null) : s,
+      };
+    },
+    async unlockCandidates(country, limit) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("get_unlock_candidates", { p_country: country || null, p_limit: limit });
+      if (error) throw new BackendError("internal", error.message);
+      return ((data ?? []) as CompanyRow[]).map(mapCompany);
+    },
+    async getCompany(slug) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("get_company_public", { p_slug: slug });
+      if (error) throw new BackendError("internal", error.message);
+      const row = (data as CompanyRow[] | null)?.[0];
+      if (!row) return null;
+      const [{ data: rank }, { data: accepts }] = await Promise.all([
+        app.rpc("company_rank", { p_company_id: row.id }),
+        app.rpc("company_accepts_work_email", { p_slug: slug }),
+      ]);
+      const r = (rank as { global: number; country: number }[] | null)?.[0];
+      return {
+        company: mapCompany(row),
+        rank: r ? { global: Number(r.global), country: Number(r.country) } : null,
+        acceptsWorkEmail: Boolean(accepts),
+      };
+    },
+    async getCompanyDetail(slug) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("get_company_detail", { p_slug: slug });
+      if (error) throw new BackendError("internal", error.message);
+      if (!data) return null;
+      const d = data as { locked: boolean; scores: Record<string, number | string> | null };
+      return {
+        locked: d.locked,
+        scores: d.scores
+          ? (Object.fromEntries(Object.entries(d.scores).map(([k, v]) => [k, Number(v)])) as PillarScores)
+          : null,
+      };
+    },
+    subscribe(onEvent, onStatus) {
+      let cancelled = false;
+      let cleanup = () => {};
+      void client().then((sb) => {
+        if (cancelled) return;
+        const ch = sb
+          .channel("rankings")
+          .on("broadcast", { event: "company_updated" }, ({ payload }) =>
+            onEvent({ type: "vote", id: String(payload.id), votes: Number(payload.votes_count) }))
+          .subscribe((status) => onStatus(status === "SUBSCRIBED"));
+        cleanup = () => { void sb.removeChannel(ch); };
+      });
+      return () => { cancelled = true; cleanup(); };
+    },
+    async getSessionEmail() {
+      const { data } = await (await client()).auth.getSession();
+      return data.session?.user.email ?? null;
+    },
+    async requestMagicLink(email, locale, next) {
+      const { error } = await (await client()).auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next ?? `/${locale}?rate=1`)}`,
+          data: { locale }, // la plantilla de email usa {{ .Data.locale }}
+        },
+      });
+      if (error) throw new BackendError(error.status === 429 ? "rate_limited" : "internal", error.message);
+      return "sent";
+    },
+    documentProof: process.env.NEXT_PUBLIC_ENABLE_DOCUMENT_PROOF === "true",
+    async verify(file, country) {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("country", country);
+      const { data, error } = await (await client()).functions.invoke("verify-document", { body: fd });
+      if (error) throw await functionError(error);
+      return data as VerificationResult;
+    },
+    async verifyRecord(input) {
+      const { data, error } = await (await client()).functions.invoke("verify-record", { body: input });
+      if (error) throw await functionError(error);
+      return data as VerificationResult;
+    },
+    async requestEmailCode(email, _slug, locale) {
+      // Código de 6 cifras de Supabase Auth (la plantilla incluye {{ .Token }}). Es también el acceso.
+      const { error } = await (await client()).auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { locale } } });
+      if (error) throw new BackendError(error.status === 429 ? "rate_limited" : "internal", error.message);
+      return {};
+    },
+    async verifyEmailCode(email, code, slug) {
+      const sb = await client();
+      const { error: otpError } = await sb.auth.verifyOtp({ email, token: code, type: "email" });
+      if (otpError) throw new BackendError("invalid_code", otpError.message);
+      const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug } });
+      if (error) throw await functionError(error);
+      return data as EmailProof;
+    },
+    async submitRating(input) {
+      const { data, error } = await (await client()).functions.invoke("submit-rating", { body: input });
+      if (error) throw await functionError(error);
+      return { company: mapCompany(data.company), rank: data.rank ?? null, counted: Boolean(data.counted), upgraded: Boolean(data.upgraded) };
+    },
+    async resolveLink(input) {
+      const { data, error } = await (await client()).functions.invoke("resolve-link", { body: input });
+      if (error) throw await functionError(error);
+      return { status: data.status, company: data.company ? mapCompany(data.company) : null };
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+
+let instance: Backend | null = null;
+
+export function getBackend(): Backend {
+  if (instance) return instance;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  instance = url && key ? supabaseBackend(url, key) : demo;
+  return instance;
+}

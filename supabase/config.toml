@@ -1,0 +1,37 @@
+# Configuración para `supabase start` (local). En el proyecto alojado, los mismos
+# valores se fijan en el Dashboard o con `supabase config push`.
+project_id = "quintaval"
+
+[api]
+schemas = ["public", "graphql_public", "app"]   # "private" NUNCA se expone
+extra_search_path = ["public", "extensions"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+otp_expiry = 3600
+
+[auth.email.template.magic_link]
+subject = "Quintaval · Tu enlace de acceso / Your sign-in link"
+content_path = "./supabase/templates/magic_link.html"
+
+[functions.verify-document]
+verify_jwt = true
+
+[functions.submit-rating]
+verify_jwt = true
+
+[functions.verify-work-email]
+verify_jwt = true
+
+[functions.verify-record]
+verify_jwt = true
+
+# Pública: la llama el servidor de Next.js con la anon key (menú Compartir)
+[functions.resolve-link]
+verify_jwt = true
