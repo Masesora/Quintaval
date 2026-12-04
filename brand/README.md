@@ -30,16 +30,16 @@ brand/
 
 ## Colores
 
+La marca tiene cuatro colores. No se añaden otros.
+
 | Color | HEX | RGB | CMYK orientativo | Uso |
 |---|---|---|---|---|
-| Azul marino | `#0F172A` | 15 23 42 | 90 75 45 60 | Texto principal, fondo de marca, fondo del símbolo |
+| Azul marino | `#0F172A` | 15 23 42 | 90 75 45 60 | Texto, fondo de marca, fondo del símbolo |
 | Papel | `#F2EADB` | 242 234 219 | 3 6 15 0 | Fondo general |
-| Turquesa | `#1FB2AA` | 31 178 170 | 75 0 40 0 | Superficies: fichas, barras, cinta en vivo |
-| Turquesa profundo | `#0B625D` | 11 98 93 | 90 30 60 25 | Texto y enlaces en turquesa |
-| Rosa chicle | `#FF4FA3` | 255 79 163 | 0 78 5 0 | Llamadas a la acción y notas bajas |
-| Rosa texto | `#B0175F` | 176 23 95 | 15 100 35 10 | Texto en rosa sobre fondos claros |
-| Esmeralda (solo símbolo) | `#10B981` | 16 185 129 | 75 0 65 0 | Aro de la lupa |
-| Rosa-rojo (solo símbolo) | `#F43F5E` | 244 63 94 | 0 85 50 0 | Mango de la lupa |
+| Turquesa | `#1FB2AA` | 31 178 170 | 75 0 40 0 | Aro de la lupa, fichas, barras, cinta en vivo |
+| Rosa chicle | `#FF4FA3` | 255 79 163 | 0 78 5 0 | Mango de la lupa, llamadas a la acción, notas bajas |
+
+**Nota técnica para la web (no son colores de marca).** Para que los textos pequeños cumplan el contraste mínimo sobre papel, la web usa dos tonos oscurecidos de los anteriores: turquesa para texto `#0B625D` y rosa para texto `#B0175F`. No se usan en logotipos ni en piezas gráficas.
 
 **Nota sobre CMYK.** Los PDF están en RGB. Los valores CMYK de la tabla son orientativos: la imprenta debe convertirlos con su perfil (por ejemplo FOGRA39 para papel estucado) y validar con una prueba de color. El rosa chicle queda fuera de la gama CMYK y en cuatricromía sale más apagado; en piezas importantes conviene imprimirlo como tinta directa, eligiendo la tinta sobre una prueba física.
 
