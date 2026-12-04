@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={cn("h-7 w-7", className)} aria-hidden>
-      <rect width="32" height="32" rx="7.5" fill="#3B4D3B" />
-      <circle cx="15.5" cy="15" r="7.5" fill="none" stroke="#FFFFFF" strokeWidth="3.3" />
-      <path d="M20.8 20.3 25 24.5" stroke="#FF4FA3" strokeWidth="3.6" strokeLinecap="round" />
+      <rect width="32" height="32" rx="8" fill="#0F172A" />
+      <circle cx="15.5" cy="15" r="7.5" fill="none" stroke="#10B981" strokeWidth="3" />
+      <path d="M19.5 19.5 25 25" stroke="#F43F5E" strokeWidth="3.2" strokeLinecap="round" />
       {[0, 1, 2, 3, 4].map((i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        return <circle key={i} cx={15.5 + 2.6 * Math.cos(a)} cy={15 + 2.6 * Math.sin(a)} r="1.15" fill="#FFFFFF" />;
+        return <circle key={i} cx={15.5 + 2.6 * Math.cos(a)} cy={15 + 2.6 * Math.sin(a)} r="1" fill="#FFFFFF" />;
       })}
     </svg>
   );
