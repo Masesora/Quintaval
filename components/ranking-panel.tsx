@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Radio, Search, TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import type { RankingOrder } from "@/lib/domain";
 import { COUNTRY_CODES, SECTOR_CODES } from "@/lib/data/catalog";
 import { useDebounced } from "@/hooks/use-debounced";
@@ -11,12 +11,11 @@ import { useRateFlow } from "@/components/app-shell";
 import { Select } from "@/components/ui/select";
 import { CompanyRow } from "@/components/company-row";
 import { UnlockList } from "@/components/unlock-list";
-import { cn } from "@/lib/utils";
+import { cn, fmtScore } from "@/lib/utils";
 
-export function RankingPanel() {
-  const { t, f, n, countryName, sectorName } = useI18n();
+export function RankingPanel({ q = "" }: { q?: string }) {
+  const { t, f, n, locale, countryName, sectorName } = useI18n();
   const { voted } = useRateFlow();
-  const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
   const [sector, setSector] = useState("");
   const [order, setOrder] = useState<RankingOrder>("best");
@@ -28,70 +27,83 @@ export function RankingPanel() {
   // Tras votar, refrescar ranking y candidatas
   useEffect(() => { if (voted > 0) void reload(); }, [voted, reload]);
 
+  // Cinta en vivo: las empresas con nota, en bucle
+  const tape = [...items, ...candidates].filter((c) => c.overall != null).slice(0, 10);
+  const today = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
   return (
-    <div className="space-y-8">
-      {launch && <UnlockList items={candidates} flashed={flashed} />}
-
-      <section aria-labelledby="ranking-title" className="space-y-4">
-        <h2 id="ranking-title" className="sr-only">{t.ranking.best}</h2>
-        <div className="space-y-2">
-          <label className="relative block">
-            <span className="sr-only">{t.ranking.search}</span>
-            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" aria-hidden />
-            <input type="search" inputMode="search" autoComplete="off" placeholder={t.ranking.search}
-              value={q} onChange={(e) => setQ(e.target.value)} maxLength={80}
-              className="h-10 w-full rounded-md border bg-background pl-9 pr-3 text-sm text-ink placeholder:text-muted-foreground" />
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            <Select label={t.ranking.country} value={country} onChange={setCountry} placeholder={t.ranking.allCountries}
-              options={COUNTRY_CODES.map((c) => ({ value: c, label: countryName(c) }))} />
-            <Select label={t.ranking.sector} value={sector} onChange={setSector} placeholder={t.ranking.allSectors}
-              options={SECTOR_CODES.map((s) => ({ value: s, label: sectorName(s) }))} />
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <div role="tablist" aria-label={t.ranking.orderLabel} className="inline-flex rounded-md border bg-surface p-0.5">
-            {([["best", t.ranking.best, TrendingUp], ["worst", t.ranking.worst, TrendingDown]] as const).map(([k, label, Icon]) => (
-              <button key={k} role="tab" aria-selected={order === k} onClick={() => setOrder(k)}
-                className={cn("inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold transition-colors",
-                  order === k ? "bg-background text-ink shadow-card" : "text-muted-foreground hover:text-ink")}>
-                <Icon className={cn("h-3.5 w-3.5", order === k && (k === "best" ? "text-brand" : "text-accent"))} aria-hidden /> {label}
-              </button>
-            ))}
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
-            <Radio className={cn("h-3.5 w-3.5", live ? "text-brand" : "text-muted-foreground")} aria-hidden />
-            {live ? t.ranking.live : t.ranking.connecting}
-          </span>
-        </div>
-
-        <div className="overflow-hidden rounded-xl border bg-background shadow-card">
-          {error ? (
-            <div className="p-6 text-center text-sm">
-              <p className="text-accent-ink">{t.errors[error]}</p>
-              <button onClick={() => void reload()} className="mt-2 font-medium text-brand underline">{t.ranking.retry}</button>
+    <div className="!mt-0 space-y-8">
+      <div className="mx-[calc(50%-50vw)] flex items-center overflow-hidden border-y border-white/15 bg-ink py-2.5 text-[13px] tabular-nums text-white">
+        <span className="relative z-10 flex shrink-0 items-center gap-1.5 bg-ink pl-4 pr-3 font-bold tracking-[0.14em] text-accent sm:pl-8">
+          <span className={cn("h-2 w-2 rounded-full bg-accent", live && "qv-dot")} aria-hidden />{t.hero.live}
+        </span>
+        <div className="min-w-0 flex-1 overflow-hidden" aria-hidden>
+          {tape.length > 0 && (
+            <div className="qv-ticker flex w-max gap-7 whitespace-nowrap">
+              {[...tape, ...tape].map((c, i) => (
+                <span key={`${c.id}-${i}`}>{c.name} <b>{fmtScore(c.overall, locale)}</b> <span className="text-white/55">· {n(c.votes)}</span></span>
+              ))}
             </div>
-          ) : loading && items.length === 0 ? (
-            <ul aria-busy className="divide-y">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <li key={i} className="flex items-center gap-3 px-5 py-4">
-                  <span className="h-4 w-4 animate-pulse rounded bg-track" />
-                  <span className="h-4 flex-1 animate-pulse rounded bg-track" />
-                  <span className="h-6 w-10 animate-pulse rounded bg-track" />
-                </li>
-              ))}
-            </ul>
-          ) : items.length === 0 ? (
-            <p className="p-8 text-center text-sm text-muted-foreground">{filtered ? t.ranking.empty : t.ranking.emptyLaunch}</p>
-          ) : (
-            <ol className={cn("divide-y transition-opacity", loading && "opacity-60")}>
-              {items.map((c, i) => (
-                <CompanyRow key={c.id} company={c} rank={c.bayes == null ? null : i + 1} flashed={flashed.has(c.id)} />
-              ))}
-            </ol>
           )}
         </div>
+      </div>
+
+      {launch && <UnlockList items={candidates} flashed={flashed} />}
+
+      <section aria-labelledby="ranking-title" className="space-y-3">
+        <header className="border-b-[3px] border-double border-ink pb-2">
+          <div className="flex justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
+            <span>{today}</span>
+            <span className="inline-flex items-center gap-1.5 text-brand" aria-live="polite">
+              <span className={cn("h-2 w-2 rounded-full bg-brand", live && "qv-dot")} aria-hidden />{live ? t.ranking.live : t.ranking.connecting}
+            </span>
+          </div>
+          <h2 id="ranking-title" className="mt-1.5 font-serif text-[2.9rem] font-medium leading-none tracking-[-0.03em] text-ink">
+            {t.ranking.title} <em className="font-normal">{t.ranking.titleEm}</em>
+          </h2>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div role="tablist" aria-label={t.ranking.orderLabel} className="flex gap-4 text-sm font-semibold">
+              {([["best", t.ranking.best, TrendingUp], ["worst", t.ranking.worst, TrendingDown]] as const).map(([k, label, Icon]) => (
+                <button key={k} role="tab" aria-selected={order === k} onClick={() => setOrder(k)}
+                  className={cn("inline-flex items-center gap-1.5 border-b-2 pb-1 transition-colors",
+                    order === k ? "border-accent text-ink" : "border-transparent text-muted-foreground hover:text-ink")}>
+                  <Icon className="h-3.5 w-3.5" aria-hidden /> {label}
+                </button>
+              ))}
+            </div>
+            <div className="ml-auto grid w-full grid-cols-2 gap-2 sm:w-auto">
+              <Select label={t.ranking.country} value={country} onChange={setCountry} placeholder={t.ranking.allCountries}
+                options={COUNTRY_CODES.map((c) => ({ value: c, label: countryName(c) }))} />
+              <Select label={t.ranking.sector} value={sector} onChange={setSector} placeholder={t.ranking.allSectors}
+                options={SECTOR_CODES.map((s) => ({ value: s, label: sectorName(s) }))} />
+            </div>
+          </div>
+        </header>
+
+        {error ? (
+          <div className="p-6 text-center text-sm">
+            <p className="text-accent-ink">{t.errors[error]}</p>
+            <button onClick={() => void reload()} className="mt-2 font-medium text-brand underline">{t.ranking.retry}</button>
+          </div>
+        ) : loading && items.length === 0 ? (
+          <ul aria-busy className="divide-y">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <li key={i} className="flex items-center gap-3 py-4">
+                <span className="h-6 w-8 animate-pulse rounded bg-track" />
+                <span className="h-4 flex-1 animate-pulse rounded bg-track" />
+                <span className="h-6 w-10 animate-pulse rounded bg-track" />
+              </li>
+            ))}
+          </ul>
+        ) : items.length === 0 ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">{filtered ? t.ranking.empty : t.ranking.emptyLaunch}</p>
+        ) : (
+          <ol className={cn("divide-y divide-track transition-opacity", loading && "opacity-60")}>
+            {items.map((c, i) => (
+              <CompanyRow key={c.id} company={c} rank={c.bayes == null ? null : i + 1} flashed={flashed.has(c.id)} index={i} />
+            ))}
+          </ol>
+        )}
 
         {stats && (
           <p className="text-center text-xs text-muted-foreground">

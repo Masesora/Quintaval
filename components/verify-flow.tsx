@@ -18,7 +18,8 @@ import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { Sheet } from "@/components/ui/sheet";
-import { StarInput } from "@/components/stars";
+import { Faders } from "@/components/faders";
+import { Quinteto } from "@/components/quinteto";
 import { VerifiedSeal } from "@/components/brand";
 import { CompanyPicker } from "@/components/company-picker";
 
@@ -313,15 +314,7 @@ export function VerifyFlow({
   const starsText = (v: number | null) => (v == null ? t.flow.rate.unrated : f(t.flow.rate.stars, { value: fmtScore(v, locale) }));
   const lowVotes = (votes: number | undefined) => votes != null && votes < LOW_VOTES_NOTICE;
 
-  const pillarInputs = (
-    <div className="mt-2 divide-y">
-      {PILLARS.map((p) => (
-        <StarInput key={p.key} label={t.pillars[p.key].label} hint={t.pillars[p.key].hint} value={scores[p.key]}
-          valueText={starsText(scores[p.key])} display={scores[p.key] == null ? "–" : fmtScore(scores[p.key], locale)}
-          onChange={(v) => setScores((s) => ({ ...s, [p.key]: v }))} />
-      ))}
-    </div>
-  );
+  const pillarInputs = <div className="mt-3"><Faders value={scores} onChange={setScores} /></div>;
   const lowNotice = <p className="mt-3 rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">{t.flow.rate.lowVotes}</p>;
 
   return (
@@ -502,7 +495,6 @@ export function VerifyFlow({
               </span>
             </div>
             {lowVotes(queueVotes[current.companySlug]) && lowNotice}
-            <p className="mt-3 text-xs text-muted-foreground">{t.flow.rate.hint}</p>
             {pillarInputs}
             <div className="mt-4 grid grid-cols-[auto_1fr] gap-2">
               <Button variant="outline" size="lg" onClick={nextInQueue} disabled={busy}>{t.flow.queue.skip}</Button>
@@ -519,7 +511,6 @@ export function VerifyFlow({
       {step === "rate" && company && proof && (
         <div>
           <BackLink label={t.flow.rate.back} onClick={() => go("method")} />
-          <p className="mt-2 text-sm text-muted-foreground">{t.flow.rate.hint}</p>
           {lowVotes(company.votes) && lowNotice}
           <div className="mt-3">
             <Select label={t.flow.rate.tenure} value={tenure} onChange={(v) => setTenure(v as TenureBucket)}
@@ -535,34 +526,32 @@ export function VerifyFlow({
 
       {step === "done" && outcome && company && (
         <div className="space-y-5 text-center">
-          <CheckCircle2 className={cn("mx-auto h-12 w-12", outcome.counted ? "text-brand" : "text-muted-foreground")} aria-hidden />
+          <Stamp counted={outcome.counted} scores={scores} />
           <div>
-            <h3 className="text-lg font-semibold text-ink">{t.flow.done.title}</h3>
+            <h3 className="font-serif text-3xl font-normal tracking-tight text-ink">{t.flow.done.title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">
               {outcome.upgraded ? t.flow.done.upgraded : outcome.counted ? t.flow.done.counted : t.flow.done.notCounted}
             </p>
           </div>
-          <div className="rounded-xl border p-4 text-left shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="font-medium text-ink">{outcome.company.name}</span>
-              <span className="text-lg font-semibold tabular-nums text-ink">{fmtScore(outcome.company.overall, locale)}</span>
-            </div>
-            <div className="mt-1 text-xs text-muted-foreground">
-              <VerifiedSeal size="sm" label={f(t.flow.done.votes, { n: n(outcome.company.votes) })} />
-            </div>
-            <p className="mt-3 text-sm text-ink">
-              {outcome.rank
-                ? f(t.flow.done.rank, { country: outcome.rank.country, global: outcome.rank.global })
-                : outcome.company.unlockRemaining === 1 ? t.flow.done.toRankingOne
-                : f(t.flow.done.toRanking, { n: Math.max(outcome.company.unlockRemaining, 0) || MIN_PUBLIC_VOTES })}
-            </p>
+          <div className="flex items-center justify-between rounded-md border p-4 text-left">
+            <span>
+              <span className="block font-semibold text-ink">{outcome.company.name}</span>
+              <span className="text-xs text-muted-foreground">{f(t.flow.done.votes, { n: n(outcome.company.votes) })}</span>
+            </span>
+            <span className="font-serif text-4xl font-light tabular-nums text-ink">{fmtScore(outcome.company.overall, locale)}</span>
           </div>
+          <p className="text-sm text-ink">
+            {outcome.rank
+              ? f(t.flow.done.rank, { country: outcome.rank.country, global: outcome.rank.global })
+              : outcome.company.unlockRemaining === 1 ? t.flow.done.toRankingOne
+              : f(t.flow.done.toRanking, { n: Math.max(outcome.company.unlockRemaining, 0) || MIN_PUBLIC_VOTES })}
+          </p>
           <p className="flex gap-2 text-left text-xs text-muted-foreground">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden /> {t.flow.done.anonymous}
           </p>
           <div className="grid gap-2">
             {!outcome.counted && <Button variant="cta" onClick={() => go("method")}>{t.flow.done.addProof}</Button>}
-            <Button variant="outline" onClick={() => void shareWithColleagues(company.slug, company.name)}>
+            <Button variant="outline" className="rounded-full bg-ink text-white hover:bg-ink/90" onClick={() => void shareWithColleagues(company.slug, company.name)}>
               <Share2 className="h-4 w-4" aria-hidden /> {t.flow.done.tellColleagues}
             </Button>
             <Link href={`/${locale}/empresa/${outcome.company.slug}`} onClick={onClose}
@@ -598,6 +587,29 @@ export function VerifyFlow({
         </div>
       )}
     </Sheet>
+  );
+}
+
+/** El sello: cae como un tampón y su anillo gira despacio. Dentro, el quinteto que acabas de votar. */
+function Stamp({ counted, scores }: { counted: boolean; scores: Scores }) {
+  const { t } = useI18n();
+  const full = PILLARS.every((p) => scores[p.key] != null) ? (scores as Record<PillarKey, number>) : null;
+  const ink = counted ? "#3B4D3B" : "#6B7280";
+  const ring = counted ? t.flow.done.stampRing : t.flow.done.pendingRing;
+  return (
+    <div className="qv-stamp relative mx-auto h-56 w-56" style={{ color: ink }}>
+      <svg viewBox="0 0 290 290" className="qv-spin absolute inset-0 h-full w-full" role="img" aria-label={counted ? t.flow.done.stamp : t.flow.done.pending}>
+        <defs><path id="qv-ring" d="M145,145 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0" /></defs>
+        <circle cx="145" cy="145" r="140" fill="none" stroke="currentColor" strokeWidth="5" />
+        <circle cx="145" cy="145" r="128" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="145" cy="145" r="96" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <text fontFamily="Inter, sans-serif" fontSize="13" fontWeight="700" letterSpacing="4" fill="currentColor"><textPath href="#qv-ring">{ring} {ring}</textPath></text>
+      </svg>
+      <div className="absolute inset-x-0 top-[26%] flex flex-col items-center">
+        <span className="h-12 w-24"><Quinteto scores={full} color={ink} lowColor={counted ? "#FF4FA3" : ink} gap={4} delay={0.7} /></span>
+        <span className="mt-2 font-serif text-2xl font-semibold tracking-wide">{counted ? t.flow.done.stamp : t.flow.done.pending}</span>
+      </div>
+    </div>
   );
 }
 

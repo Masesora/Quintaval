@@ -72,12 +72,12 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
 
   return (
     <Suspense>
-      <AppShell headerCta="outline">
+      <AppShell>
+        <CompanyView slug={slug} initial={r} />
+        {summary && <p className="text-sm text-ink-soft">{summary}</p>}
         {jsonLd && (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         )}
-        <CompanyView slug={slug} initial={r} />
-        {summary && <p className="text-sm text-ink-soft">{summary}</p>}
       </AppShell>
     </Suspense>
   );

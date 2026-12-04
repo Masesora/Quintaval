@@ -3,11 +3,10 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FlaskConical } from "lucide-react";
+import { BarChart3, FlaskConical, Plus, Swords } from "lucide-react";
 import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
 import { useI18n } from "@/components/i18n-provider";
-import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand";
 import { VerifyFlow, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
@@ -25,10 +24,11 @@ const RateFlowCtx = createContext<RateFlow>({ open: () => {}, setPageTarget: () 
 export const useRateFlow = () => useContext(RateFlowCtx);
 
 /**
- * Marco común: cabecera (logo, Comparar, idioma, CTA), aviso de demo, pie y flujo de valoración.
- * `headerCta`: "cta" (rosa) solo cuando la pantalla no tiene otro CTA rosa propio.
+ * Marco común: cabecera (logo e idioma), aviso de demo, pie, flujo de valoración y
+ * la barra inferior con el botón rosa «Valorar» en el centro (el disparador).
+ * `tone`: "dark" en la portada, que abre a toda pantalla sobre tinta.
  */
-export function AppShell({ children, headerCta = "cta" }: { children: React.ReactNode; headerCta?: "cta" | "outline" }) {
+export function AppShell({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
   const { t, locale } = useI18n();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -60,35 +60,23 @@ export function AppShell({ children, headerCta = "cta" }: { children: React.Reac
           </p>
         </div>
       )}
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <header className={cn("sticky top-0 z-30", tone === "dark" ? "bg-ink text-white" : "border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80")}>
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4">
-          <Link href={`/${locale}`} aria-label={t.brand.name}><Logo name={t.brand.name} /></Link>
-          <div className="flex items-center gap-1.5">
-            <Link href={`/${locale}/comparar`} aria-current={onCompare ? "page" : undefined}
-              className={cn("hidden rounded-md px-2 py-1.5 text-sm font-medium sm:block",
-                onCompare ? "text-brand underline decoration-accent decoration-2 underline-offset-[6px]" : "text-ink-soft hover:text-brand")}>
-              {t.nav.compare}
-            </Link>
-            <nav aria-label={t.nav.language} className="flex rounded-md border bg-surface p-0.5 text-xs font-semibold">
-              {LOCALES.map((l) => (
-                <Link key={l} href={swapLocale(l)} hrefLang={l} aria-current={l === locale ? "true" : undefined}
-                  className={cn("rounded px-2 py-1 uppercase", l === locale ? "bg-background text-ink shadow-card" : "text-muted-foreground hover:text-ink")}>
-                  {l}
-                </Link>
-              ))}
-            </nav>
-            <Button variant={headerCta === "cta" ? "cta" : "outline"} size="sm" onClick={() => openFlow(pageTarget)}>{t.nav.rate}</Button>
-          </div>
-        </div>
-        <div className="border-t sm:hidden">
-          <Link href={`/${locale}/comparar`} className={cn("mx-auto block max-w-3xl px-4 py-2 text-sm font-medium",
-            onCompare ? "text-brand underline decoration-accent decoration-2 underline-offset-4" : "text-ink-soft")}>
-            {t.nav.compare}
-          </Link>
+          <Link href={`/${locale}`} aria-label={t.brand.name} className={tone === "dark" ? "[&_span]:text-white" : undefined}><Logo name={t.brand.name} /></Link>
+          <nav aria-label={t.nav.language} className="flex gap-1 text-xs font-semibold tracking-widest">
+            {LOCALES.map((l) => (
+              <Link key={l} href={swapLocale(l)} hrefLang={l} aria-current={l === locale ? "true" : undefined}
+                className={cn("rounded px-2 py-1.5 uppercase",
+                  l === locale ? (tone === "dark" ? "text-white underline decoration-accent decoration-2 underline-offset-4" : "text-ink underline decoration-accent decoration-2 underline-offset-4")
+                    : (tone === "dark" ? "text-white/60 hover:text-white" : "text-muted-foreground hover:text-ink"))}>
+                {l}
+              </Link>
+            ))}
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8">
+      <main className={cn("mx-auto max-w-3xl space-y-8 px-4 pb-36", tone === "dark" ? "pt-0" : "pt-6")}>
         {children}
         <InstallPrompt />
         <footer className="border-t pt-6 text-center text-xs text-muted-foreground">
@@ -96,6 +84,21 @@ export function AppShell({ children, headerCta = "cta" }: { children: React.Reac
           <p className="mt-1">© {new Date().getFullYear()} {t.brand.name}</p>
         </footer>
       </main>
+
+      <nav aria-label={t.nav.rate} className="fixed inset-x-3 bottom-4 z-40 mx-auto flex h-[74px] max-w-[420px] items-center justify-between rounded-full bg-ink px-7 text-white shadow-lg">
+        <Link href={`/${locale}`} aria-current={!onCompare && !onCompany ? "page" : undefined}
+          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", !onCompare && !onCompany ? "text-white" : "text-white/70 hover:text-white")}>
+          <BarChart3 className="h-[22px] w-[22px]" aria-hidden />{t.nav.bolsa}
+        </Link>
+        <button type="button" onClick={() => openFlow(pageTarget)} aria-label={t.nav.rate}
+          className="qv-pulse -mt-9 flex h-[86px] w-[86px] flex-col items-center justify-center rounded-full border-[6px] border-background bg-accent text-[11px] font-bold tracking-wide text-ink transition-transform active:scale-95">
+          <Plus className="h-7 w-7" strokeWidth={2.6} aria-hidden />{t.nav.rateShort}
+        </button>
+        <Link href={`/${locale}/comparar`} aria-current={onCompare ? "page" : undefined}
+          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", onCompare ? "text-white" : "text-white/70 hover:text-white")}>
+          <Swords className="h-[22px] w-[22px]" aria-hidden />{t.nav.duel}
+        </Link>
+      </nav>
 
       <VerifyFlow open={open} target={target} onClose={() => setOpen(false)} onVoted={() => setVoted((v) => v + 1)} />
     </RateFlowCtx.Provider>

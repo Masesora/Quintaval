@@ -37,7 +37,7 @@ export default async function SharePage({
 
   return (
     <Suspense>
-      <AppShell headerCta="outline">
+      <AppShell>
         <section className="space-y-4 py-10 text-center">
           <SearchX className="mx-auto h-10 w-10 text-muted-foreground" aria-hidden />
           <h1 className="text-2xl font-medium text-ink">{t.sharePage.title}</h1>

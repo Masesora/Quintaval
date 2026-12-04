@@ -1,43 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { LOW_SCORE, cn, fmtScore, scoreText } from "@/lib/utils";
+import { LOW_SCORE, cn, fmtScore } from "@/lib/utils";
 import type { PublicCompany } from "@/lib/domain";
-import { flag } from "@/lib/data/catalog";
 import { useI18n } from "@/components/i18n-provider";
-import { Stars } from "@/components/stars";
-import { VerifiedSeal } from "@/components/brand";
+import { Quinteto } from "@/components/quinteto";
 
-/** Fila del ranking. Sin pilares: el desglose vive en la ficha (Give-to-Get). */
-export function CompanyRow({ company: c, rank, flashed }: { company: PublicCompany; rank: number | null; flashed: boolean }) {
-  const { t, f, n, locale, countryName, sectorName } = useI18n();
+/**
+ * Fila de la Bolsa del empleo. El quinteto va oculto (rayado, a la altura de
+ * la nota global): los pilares solo se ven en la ficha y con Give-to-Get.
+ */
+export function CompanyRow({ company: c, rank, flashed, index = 0 }: { company: PublicCompany; rank: number | null; flashed: boolean; index?: number }) {
+  const { t, f, n, locale, sectorName } = useI18n();
   const low = c.overall != null && c.overall < LOW_SCORE;
   return (
-    <li className={cn("animate-fade-up", flashed && "animate-flash")}>
+    <li className={cn("qv-up", flashed && "animate-flash")} style={{ animationDelay: `${Math.min(index, 12) * 0.05}s` }}>
       <Link href={`/${locale}/empresa/${c.slug}`}
-        className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface sm:px-5">
-        <span className="font-serif text-lg tabular-nums text-muted-foreground">{rank ?? "·"}</span>
+        className="grid grid-cols-[2.75rem_1fr_2.75rem_3.5rem] items-center gap-2.5 py-3 transition-colors hover:bg-surface sm:gap-4">
+        <span className={cn("font-serif text-[1.9rem] italic leading-none tabular-nums", rank != null && rank <= 3 ? "text-brand" : "text-muted-foreground")}>
+          {rank != null ? String(rank).padStart(2, "0") : "·"}
+        </span>
         <span className="min-w-0">
-          <span className="flex items-center gap-1.5">
-            <span className="truncate font-medium text-ink">{c.name}</span>
-            <span role="img" aria-label={countryName(c.country)} title={countryName(c.country)}>{flag(c.country)}</span>
-            {low && <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />}
-          </span>
-          <span className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="truncate">{sectorName(c.sector)}</span>
-            <VerifiedSeal size="sm" label={n(c.votes)} />
+          <span className="block truncate text-[15px] font-semibold text-ink">{c.name}</span>
+          <span className="block truncate text-xs text-muted-foreground">
+            {f(t.ranking.votesSector, { votes: n(c.votes), sector: sectorName(c.sector) })}
           </span>
         </span>
-        <span className="flex items-center gap-2">
-          <span className="text-right">
-            <span className={cn("block text-lg font-semibold leading-none tabular-nums", scoreText(c.overall))}>
-              {fmtScore(c.overall, locale)}
-            </span>
-            <Stars value={c.overall} size={11} className="mt-1"
-              label={c.overall == null ? t.ranking.unrated : f(t.ranking.outOf5, { value: fmtScore(c.overall, locale) })} />
+        <span className="h-7">
+          <Quinteto overall={c.overall} color={low ? "#B0175F" : "#3B4D3B"} gap={2} delay={0.2 + Math.min(index, 12) * 0.05} />
+        </span>
+        <span className="text-right">
+          <span className={cn("block font-serif text-2xl font-semibold leading-none tabular-nums", low ? "text-accent-ink" : "text-ink")}
+            aria-label={c.overall == null ? t.ranking.unrated : f(t.ranking.outOf5, { value: fmtScore(c.overall, locale) })}>
+            {fmtScore(c.overall, locale)}
           </span>
-          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
         </span>
       </Link>
     </li>

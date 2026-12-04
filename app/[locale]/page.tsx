@@ -5,7 +5,7 @@ import { Home } from "@/components/home";
 export default function Page() {
   return (
     <Suspense>
-      <AppShell>
+      <AppShell tone="dark">
         <Home />
       </AppShell>
     </Suspense>

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function ComparePage() {
   return (
     <Suspense>
-      <AppShell headerCta="outline">
+      <AppShell>
         <VersusView />
       </AppShell>
     </Suspense>
