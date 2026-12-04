@@ -92,10 +92,9 @@ export function parseShared(input: { url?: string | null; text?: string | null; 
   const u = firstUrl(input.url, input.text, input.title);
   const out: LinkSignals = { kind: "text", name: null, domain: null, linkedin: null, gmaps: null, country: null, expandable: null };
 
-  if (!u) {
-    out.name = clean(input.title) ?? nameFromText(input.text);
-    return out;
-  }
+  // Sin enlace no hay señal verificable: un texto suelto nunca crea una ficha
+  // (si no, cualquiera podría crear empresas con cualquier nombre).
+  if (!u) return out;
 
   const host = u.hostname.toLowerCase();
   const path = decodeURIComponent(u.pathname);

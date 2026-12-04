@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
-  const title = `${t.versus.title} · ${t.brand.name}`;
+  const title = `${t.versus.title} ${t.versus.titleEm} · ${t.brand.name}`;
   return { title, description: t.versus.subtitle, openGraph: { title, description: t.versus.subtitle, siteName: t.brand.name } };
 }
 

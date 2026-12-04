@@ -38,11 +38,13 @@ export default async function SharePage({
   return (
     <Suspense>
       <AppShell>
-        <section className="space-y-4 py-10 text-center">
-          <SearchX className="mx-auto h-10 w-10 text-muted-foreground" aria-hidden />
-          <h1 className="text-2xl font-medium text-ink">{t.sharePage.title}</h1>
+        <section className="qv-up space-y-5 py-10 text-center">
+          <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-ink text-background">
+            <SearchX className="h-9 w-9" aria-hidden />
+          </span>
+          <h1 className="font-serif text-[2.4rem] font-medium leading-tight tracking-[-0.03em] text-ink">{t.sharePage.title}</h1>
           <p className="mx-auto max-w-md text-ink-soft">{r.status === "person" ? t.sharePage.person : t.sharePage.invalid}</p>
-          <Link href={`/${locale}`} className="inline-flex h-10 items-center rounded-md border border-brand-200 px-4 text-sm font-semibold text-brand hover:bg-brand-50">
+          <Link href={`/${locale}`} className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-sm font-semibold text-background hover:bg-ink/90">
             {t.sharePage.search}
           </Link>
         </section>

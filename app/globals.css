@@ -17,6 +17,7 @@
 }
 
 /* ---- Cartel: movimiento con significado (quinteto, sello, cinta en vivo) ---- */
+@keyframes qv-grow-x { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes qv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes qv-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes qv-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -27,6 +28,8 @@
 @keyframes qv-caret { 50% { opacity: 0; } }
 
 @layer components {
+  .qv-grow-x { transform-origin: right center; animation: qv-grow-x .8s cubic-bezier(.2,.8,.2,1) both; }
+  .flex:not(.justify-end) > .qv-grow-x { transform-origin: left center; }
   .qv-grow { transform-origin: bottom; animation: qv-grow .9s cubic-bezier(.2, .8, .2, 1) both; }
   .qv-up { animation: qv-up .7s cubic-bezier(.2, .8, .2, 1) both; }
   .qv-ticker { animation: qv-ticker 28s linear infinite; }
