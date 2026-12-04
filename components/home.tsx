@@ -43,21 +43,21 @@ export function Home() {
 
   return (
     <>
-      <section className="mx-[calc(50%-50vw)] bg-ink px-4 pb-10 pt-8 text-white">
+      <section className="mx-[calc(50%-50vw)] bg-ink px-4 pb-10 pt-8 text-background">
         <div className="mx-auto max-w-3xl">
-          <p className="qv-up text-xs font-semibold tracking-[0.18em] text-white/65">{t.hero.eyebrow}</p>
+          <p className="qv-up text-xs font-semibold tracking-[0.18em] text-background/65">{t.hero.eyebrow}</p>
           <h1 className="qv-up mt-3 font-serif text-[4.2rem] font-normal leading-[0.9] tracking-[-0.04em] [animation-delay:.12s] sm:text-[6rem]">
             {t.hero.question} <em className="font-medium text-accent">{t.hero.questionEm}</em>
           </h1>
           <label className="qv-up mt-9 block [animation-delay:.25s]">
-            <span className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-white/65">
+            <span className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-background/65">
               {t.hero.searchLabel} <span className="qv-caret inline-block h-3 w-2 bg-accent" aria-hidden />
             </span>
             <input type="search" inputMode="search" autoComplete="off" maxLength={80} value={q}
               onChange={(e) => setQ(e.target.value)} placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
-              className="w-full border-0 border-b-2 border-white bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-white outline-none placeholder:text-white/40 focus:border-accent focus-visible:ring-0" />
+              className="w-full border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background outline-none placeholder:text-background/40 focus:border-accent focus-visible:ring-0" />
           </label>
-          <p className="qv-up mt-3 max-w-md text-sm text-white/70 [animation-delay:.35s]">{t.hero.shareHint}</p>
+          <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.shareHint}</p>
         </div>
       </section>
       <RankingPanel q={q} />

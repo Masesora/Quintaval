@@ -1,44 +1,47 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Identidad visual Quintaval v2 — blanco, verde militar y rosa chicle.
+ * Identidad visual Quintaval v3: papel beige, azul marino (del logo), turquesa y rosa chicle.
  *
- * Contraste WCAG AA verificado:
- *  - brand #3B4D3B sobre blanco: 9,1:1 → válido para texto y para fondo con texto blanco.
- *  - accent #FF4FA3: NUNCA con texto blanco (3,0:1). Los CTA llevan texto ink (5,5:1).
- *  - accent-ink #B0175F: el rosa para TEXTO (alertas de nota baja), 6,7:1.
+ * Contraste WCAG AA verificado sobre papel #F2EADB:
+ *  - ink #0F172A: 14,9:1.
+ *  - brand #0B625D (turquesa profundo, para TEXTO y fondos con texto claro): 6,0:1; blanco encima 6,0:1.
+ *  - brand-vivid #1FB2AA (turquesa de superficie): solo con texto ink encima (6,8:1), nunca blanco.
+ *  - accent #FF4FA3: NUNCA con texto blanco. Los CTA llevan texto ink (5,9:1).
+ *  - accent-ink #B0175F: el rosa para TEXTO (notas bajas), 5,6:1.
  */
 export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./hooks/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "#FFFFFF",
-        surface: "#F7F7F4",
-        track: "#EDEDE7",
-        border: "#E4E4DC",
-        ink: { DEFAULT: "#182018", soft: "#3A433A" },
-        muted: { DEFAULT: "#F7F7F4", foreground: "#5F665C" }, // 5,9:1 sobre blanco
+        background: "#F2EADB", // papel
+        surface: "#EBE1CF",
+        track: "#E2D6C0",
+        border: "#DCCFB6",
+        ink: { DEFAULT: "#0F172A", soft: "#334155" },
+        muted: { DEFAULT: "#EBE1CF", foreground: "#555963" }, // 5,9:1 sobre papel
         brand: {
-          DEFAULT: "#3B4D3B", // verde militar: estructura, verificación, notas altas
-          50: "#F0F3EE",
-          100: "#E1E7DD",
-          200: "#C4CFBF",
-          300: "#9FAE99",
-          400: "#7A8C74",
-          500: "#5A6E57",
-          700: "#3B4D3B",
-          800: "#2E3D2E",
-          900: "#222D22",
-          strong: "#2E3D2E",
-          soft: "#F0F3EE",
+          DEFAULT: "#0B625D", // turquesa profundo: texto, verificación, enlaces
+          vivid: "#1FB2AA", // turquesa de superficie: fichas, barras
+          50: "#E3F1EE",
+          100: "#CBE7E2",
+          200: "#9FD5CD",
+          300: "#6FC2B8",
+          400: "#3DB3A8",
+          500: "#1FB2AA",
+          700: "#0B625D",
+          800: "#094F4B",
+          900: "#073D3A",
+          strong: "#094F4B",
+          soft: "#E3F1EE",
         },
         accent: {
-          DEFAULT: "#FF4FA3", // rosa chicle: CTA, insignias, puntos de atención (rellenos)
+          DEFAULT: "#FF4FA3", // rosa chicle: CTA, insignias, notas bajas (rellenos)
           hover: "#FF6BB3",
-          soft: "#FFE8F3",
+          soft: "#FFE3EF",
           ink: "#B0175F", // rosa para texto
-          strong: "#B0175F", // alias de compatibilidad (texto)
+          strong: "#B0175F",
         },
       },
       borderRadius: { lg: "0.75rem", md: "0.5rem", sm: "0.375rem" },
@@ -53,10 +56,10 @@ export default {
           "serif",
         ],
       },
-      boxShadow: { card: "0 1px 2px rgba(24,32,24,.04), 0 1px 3px rgba(24,32,24,.06)" },
+      boxShadow: { card: "0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.07)" },
       keyframes: {
         "fade-up": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } },
-        flash: { "0%": { backgroundColor: "#F0F3EE" }, "100%": { backgroundColor: "transparent" } },
+        flash: { "0%": { backgroundColor: "#CBE7E2" }, "100%": { backgroundColor: "transparent" } },
         scan: { "0%": { transform: "translateY(-100%)" }, "100%": { transform: "translateY(100%)" } },
       },
       animation: {

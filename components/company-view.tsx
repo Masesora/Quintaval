@@ -65,9 +65,9 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
 
   const tone = c.overall == null ? "plain" : c.overall >= 3.5 ? "good" : c.overall < 3 ? "low" : "plain";
   const skin = {
-    good: { bg: "bg-brand text-white", bar: "#FFFFFF", low: "#FF4FA3", ring: "border-white/50 text-white" },
-    low: { bg: "bg-accent text-ink", bar: "#182018", low: "#182018", ring: "border-ink/50 text-ink" },
-    plain: { bg: "bg-surface text-ink", bar: "#3B4D3B", low: "#FF4FA3", ring: "border-ink/30 text-ink" },
+    good: { bg: "bg-brand-vivid text-ink", bar: "#F2EADB", low: "#FF4FA3", ring: "border-ink/40 text-ink" },
+    low: { bg: "bg-accent text-ink", bar: "#0F172A", low: "#0F172A", ring: "border-ink/50 text-ink" },
+    plain: { bg: "bg-surface text-ink", bar: "#1FB2AA", low: "#FF4FA3", ring: "border-ink/30 text-ink" },
   }[tone];
   const scores = detail?.scores ?? null;
 
@@ -95,7 +95,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
                   {votesLabel}
                   {data.rank && (
                     <span className={cn("mt-1.5 block w-fit rounded-sm px-2 py-0.5 text-[11px] font-bold tracking-wider",
-                      tone === "low" ? "bg-ink text-white" : "bg-accent text-ink")}>
+                      tone === "low" ? "bg-ink text-background" : "bg-accent text-ink")}>
                       {f(t.company.rankBadge, { n: data.rank.country })}
                     </span>
                   )}
@@ -122,7 +122,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
                         {scores && (
                           <span className="absolute inset-x-0 bottom-2.5 flex justify-center">
                             <span className="rotate-180 text-[11px] font-bold tracking-[0.14em] [writing-mode:vertical-rl]"
-                              style={{ color: tone === "good" ? (v < 3 ? "#182018" : "#3B4D3B") : tone === "low" ? "#FF4FA3" : (v < 3 ? "#182018" : "#FFFFFF") }}>
+                              style={{ color: tone === "low" ? "#FF4FA3" : "#0F172A" }}>
                               {t.pillars[p.key].label.toUpperCase()}
                             </span>
                           </span>
@@ -135,7 +135,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
               {!scores && detail?.locked && (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <button type="button" onClick={() => open(target)}
-                    className={cn("rounded-full px-5 py-3 text-sm font-bold shadow-lg", tone === "good" ? "bg-white text-brand" : "bg-ink text-white")}>
+                    className={cn("rounded-full px-5 py-3 text-sm font-bold shadow-lg", "bg-ink text-background")}>
                     {t.company.quintetoLocked}
                   </button>
                 </div>
@@ -144,16 +144,16 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
           )}
         </div>
 
-        <div className="bg-ink text-white">
+        <div className="bg-ink text-background">
           <div className="mx-auto max-w-3xl space-y-3 px-4 py-4">
             {(proofs.length > 0 || c.proofs.unproven > 0) && (
-              <p className="text-xs leading-relaxed text-white/75">
-                {proofs.length > 0 && <><span className="font-semibold text-white">{t.company.proofsTitle}:</span> {proofs.map((p) => `${p.label} (${n(p.value)})`).join(" · ")}. </>}
+              <p className="text-xs leading-relaxed text-background/75">
+                {proofs.length > 0 && <><span className="font-semibold text-background">{t.company.proofsTitle}:</span> {proofs.map((p) => `${p.label} (${n(p.value)})`).join(" · ")}. </>}
                 {c.proofs.unproven > 0 && (c.proofs.unproven === 1 ? t.company.unprovenOne : f(t.company.unproven, { n: n(c.proofs.unproven) }))}
               </p>
             )}
             <Link href={`/${locale}/comparar?a=${c.slug}`}
-              className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/55 text-sm font-semibold hover:border-white">
+              className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-background/55 text-sm font-semibold hover:border-background">
               <Scale className="h-4 w-4" aria-hidden /> {t.company.compare}
             </Link>
           </div>

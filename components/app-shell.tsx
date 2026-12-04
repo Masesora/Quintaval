@@ -60,15 +60,15 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
           </p>
         </div>
       )}
-      <header className={cn("sticky top-0 z-30", tone === "dark" ? "bg-ink text-white" : "border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80")}>
+      <header className={cn("sticky top-0 z-30", tone === "dark" ? "bg-ink text-background" : "border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80")}>
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4">
-          <Link href={`/${locale}`} aria-label={t.brand.name} className={tone === "dark" ? "[&_span]:text-white" : undefined}><Logo name={t.brand.name} /></Link>
+          <Link href={`/${locale}`} aria-label={t.brand.name} className={tone === "dark" ? "[&_span]:text-background" : undefined}><Logo name={t.brand.name} /></Link>
           <nav aria-label={t.nav.language} className="flex gap-1 text-xs font-semibold tracking-widest">
             {LOCALES.map((l) => (
               <Link key={l} href={swapLocale(l)} hrefLang={l} aria-current={l === locale ? "true" : undefined}
                 className={cn("rounded px-2 py-1.5 uppercase",
-                  l === locale ? (tone === "dark" ? "text-white underline decoration-accent decoration-2 underline-offset-4" : "text-ink underline decoration-accent decoration-2 underline-offset-4")
-                    : (tone === "dark" ? "text-white/60 hover:text-white" : "text-muted-foreground hover:text-ink"))}>
+                  l === locale ? (tone === "dark" ? "text-background underline decoration-accent decoration-2 underline-offset-4" : "text-ink underline decoration-accent decoration-2 underline-offset-4")
+                    : (tone === "dark" ? "text-background/60 hover:text-background" : "text-muted-foreground hover:text-ink"))}>
                 {l}
               </Link>
             ))}
@@ -85,9 +85,9 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
         </footer>
       </main>
 
-      <nav aria-label={t.nav.rate} className="fixed inset-x-3 bottom-4 z-40 mx-auto flex h-[74px] max-w-[420px] items-center justify-between rounded-full bg-ink px-7 text-white shadow-lg">
+      <nav aria-label={t.nav.rate} className="fixed inset-x-3 bottom-4 z-40 mx-auto flex h-[74px] max-w-[420px] items-center justify-between rounded-full bg-ink px-7 text-background shadow-lg">
         <Link href={`/${locale}`} aria-current={!onCompare && !onCompany ? "page" : undefined}
-          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", !onCompare && !onCompany ? "text-white" : "text-white/70 hover:text-white")}>
+          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", !onCompare && !onCompany ? "text-background" : "text-background/70 hover:text-background")}>
           <BarChart3 className="h-[22px] w-[22px]" aria-hidden />{t.nav.bolsa}
         </Link>
         <button type="button" onClick={() => openFlow(pageTarget)} aria-label={t.nav.rate}
@@ -95,7 +95,7 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
           <Plus className="h-7 w-7" strokeWidth={2.6} aria-hidden />{t.nav.rateShort}
         </button>
         <Link href={`/${locale}/comparar`} aria-current={onCompare ? "page" : undefined}
-          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", onCompare ? "text-white" : "text-white/70 hover:text-white")}>
+          className={cn("flex min-w-[56px] flex-col items-center gap-0.5 text-[11px] font-semibold", onCompare ? "text-background" : "text-background/70 hover:text-background")}>
           <Swords className="h-[22px] w-[22px]" aria-hidden />{t.nav.duel}
         </Link>
       </nav>

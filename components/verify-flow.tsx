@@ -551,7 +551,7 @@ export function VerifyFlow({
           </p>
           <div className="grid gap-2">
             {!outcome.counted && <Button variant="cta" onClick={() => go("method")}>{t.flow.done.addProof}</Button>}
-            <Button variant="outline" className="rounded-full bg-ink text-white hover:bg-ink/90" onClick={() => void shareWithColleagues(company.slug, company.name)}>
+            <Button variant="outline" className="rounded-full bg-ink text-background hover:bg-ink/90" onClick={() => void shareWithColleagues(company.slug, company.name)}>
               <Share2 className="h-4 w-4" aria-hidden /> {t.flow.done.tellColleagues}
             </Button>
             <Link href={`/${locale}/empresa/${outcome.company.slug}`} onClick={onClose}
@@ -594,7 +594,7 @@ export function VerifyFlow({
 function Stamp({ counted, scores }: { counted: boolean; scores: Scores }) {
   const { t } = useI18n();
   const full = PILLARS.every((p) => scores[p.key] != null) ? (scores as Record<PillarKey, number>) : null;
-  const ink = counted ? "#3B4D3B" : "#6B7280";
+  const ink = counted ? "#0B625D" : "#555963";
   const ring = counted ? t.flow.done.stampRing : t.flow.done.pendingRing;
   return (
     <div className="qv-stamp relative mx-auto h-56 w-56" style={{ color: ink }}>

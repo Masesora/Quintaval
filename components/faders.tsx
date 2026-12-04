@@ -80,7 +80,7 @@ export function Faders({ value, onChange }: { value: Scores; onChange: (v: Score
                   onChange({ ...value, [p.key]: snap((v ?? 3) + d) });
                 }}>
                 {shown != null && (
-                  <div className={cn("absolute inset-x-0 bottom-0 rounded-t-md", drag?.key === p.key ? "" : "qv-spring", low ? "bg-accent" : "bg-brand")}
+                  <div className={cn("absolute inset-x-0 bottom-0 rounded-t-md", drag?.key === p.key ? "" : "qv-spring", low ? "bg-accent" : "bg-brand-vivid")}
                     style={{ height: `${(shown / 5) * 100}%` }}>
                     <span className="absolute left-1/2 top-2 h-1.5 w-8 -translate-x-1/2 rounded-full bg-white/80" aria-hidden />
                   </div>

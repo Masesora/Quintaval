@@ -27,7 +27,7 @@ export function CompanyRow({ company: c, rank, flashed, index = 0 }: { company: 
           </span>
         </span>
         <span className="h-7">
-          <Quinteto overall={c.overall} color={low ? "#B0175F" : "#3B4D3B"} gap={2} delay={0.2 + Math.min(index, 12) * 0.05} />
+          <Quinteto overall={c.overall} color={low ? "#B0175F" : "#0B625D"} gap={2} delay={0.2 + Math.min(index, 12) * 0.05} />
         </span>
         <span className="text-right">
           <span className={cn("block font-serif text-2xl font-semibold leading-none tabular-nums", low ? "text-accent-ink" : "text-ink")}

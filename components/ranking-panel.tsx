@@ -33,15 +33,15 @@ export function RankingPanel({ q = "" }: { q?: string }) {
 
   return (
     <div className="!mt-0 space-y-8">
-      <div className="mx-[calc(50%-50vw)] flex items-center overflow-hidden border-y border-white/15 bg-ink py-2.5 text-[13px] tabular-nums text-white">
-        <span className="relative z-10 flex shrink-0 items-center gap-1.5 bg-ink pl-4 pr-3 font-bold tracking-[0.14em] text-accent sm:pl-8">
-          <span className={cn("h-2 w-2 rounded-full bg-accent", live && "qv-dot")} aria-hidden />{t.hero.live}
+      <div className="mx-[calc(50%-50vw)] flex items-center overflow-hidden bg-brand-vivid py-2.5 text-[13px] tabular-nums text-ink">
+        <span className="relative z-10 flex shrink-0 items-center gap-1.5 bg-brand-vivid pl-4 pr-3 font-bold tracking-[0.14em] text-ink sm:pl-8">
+          <span className={cn("h-2 w-2 rounded-full bg-accent ring-2 ring-ink/15", live && "qv-dot")} aria-hidden />{t.hero.live}
         </span>
         <div className="min-w-0 flex-1 overflow-hidden" aria-hidden>
           {tape.length > 0 && (
             <div className="qv-ticker flex w-max gap-7 whitespace-nowrap">
               {[...tape, ...tape].map((c, i) => (
-                <span key={`${c.id}-${i}`}>{c.name} <b>{fmtScore(c.overall, locale)}</b> <span className="text-white/55">· {n(c.votes)}</span></span>
+                <span key={`${c.id}-${i}`}>{c.name} <b>{fmtScore(c.overall, locale)}</b> <span className="text-ink/60">· {n(c.votes)}</span></span>
               ))}
             </div>
           )}

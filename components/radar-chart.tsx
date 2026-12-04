@@ -42,10 +42,10 @@ export function RadarChart({
           fill="rgba(255,79,163,.10)" stroke="#FF4FA3" strokeWidth={1.8} strokeDasharray="5 4" strokeLinejoin="round" />
       )}
       <polygon points={PILLARS.map((p, i) => pt(i, scores[p.key]).join(",")).join(" ")}
-        fill="rgba(59,77,59,.14)" stroke="#3B4D3B" strokeWidth={1.8} strokeLinejoin="round" />
+        fill="rgba(31,178,170,.18)" stroke="#0B625D" strokeWidth={1.8} strokeLinejoin="round" />
       {PILLARS.map((p, i) => {
         const [x, y] = pt(i, scores[p.key]);
-        return <circle key={p.key} cx={x} cy={y} r={2.8} fill={!compare && scores[p.key] < 2.8 ? "#FF4FA3" : "#3B4D3B"} />;
+        return <circle key={p.key} cx={x} cy={y} r={2.8} fill={!compare && scores[p.key] < 2.8 ? "#FF4FA3" : "#0B625D"} />;
       })}
       </g>
       {PILLARS.map((p, i) => {
@@ -54,7 +54,7 @@ export function RadarChart({
         return (
           <text key={p.key} x={x} y={y} textAnchor={anchor} dominantBaseline="middle" fill="#5F665C" style={{ fontSize: 10 }}>
             {labels[p.key]}
-            {showValues && <tspan fill="#182018" style={{ fontWeight: 600 }}> {format(scores[p.key])}</tspan>}
+            {showValues && <tspan fill="#0F172A" style={{ fontWeight: 600 }}> {format(scores[p.key])}</tspan>}
           </text>
         );
       })}
