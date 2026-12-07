@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Building2, Check, CheckCircle2, FileText, KeyRound, Loader2, Lock, Mail, MailCheck,
+  ArrowLeft, Building2, Check, CheckCircle2, FileText, KeyRound, Link2, Loader2, Lock, Mail, MailCheck,
   ScanLine, Share2, ShieldCheck, Upload, UserRound, Vote,
 } from "lucide-react";
 import {
@@ -27,15 +27,15 @@ import { CompanyPicker } from "@/components/company-picker";
 export interface RateTarget { slug: string; name: string; votes: number; acceptsWorkEmail: boolean; country: string }
 
 type Step =
-  | "company" | "method" | "workEmail" | "code" | "email" | "sent"
+  | "company" | "addLink" | "method" | "workEmail" | "code" | "email" | "sent"
   | "record" | "password" | "upload" | "processing" | "queue" | "rate" | "done" | "summary";
 type Proof = "work_email" | "none";
 type Scores = Record<PillarKey, number | null>;
-type LocalError = ErrorCode | "invalid_email" | "not_record" | "password_wrong";
+type LocalError = ErrorCode | "invalid_email" | "not_record" | "password_wrong" | "invalid_link" | "link_person";
 
 const EMPTY: Scores = { compensation: null, balance: null, leadership: null, culture: null, growth: null };
 const STEP_INDEX: Record<Step, number> = {
-  company: 0, method: 1, workEmail: 1, code: 1, email: 1, sent: 1, record: 1, password: 1, upload: 1, processing: 1,
+  company: 0, addLink: 0, method: 1, workEmail: 1, code: 1, email: 1, sent: 1, record: 1, password: 1, upload: 1, processing: 1,
   queue: 2, rate: 2, done: 3, summary: 3,
 };
 const TENURES: TenureBucket[] = ["lt1", "1to3", "3to5", "gt5"];
@@ -65,6 +65,8 @@ export function VerifyFlow({
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [workEmail, setWorkEmail] = useState("");
+  const [linkName, setLinkName] = useState("");
+  const [link, setLink] = useState("");
   /** work = prueba por email del trabajo; account = voto sin prueba (cualquier email verificado) */
   const [purpose, setPurpose] = useState<EmailPurpose>("work");
   const [code, setCode] = useState("");
@@ -117,6 +119,20 @@ export function VerifyFlow({
       setCompany({ slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: Boolean(r?.acceptsWorkEmail), country: c.country });
       go("method");
     } catch (e) { fail(e); } finally { setBusy(false); }
+  };
+
+  // ---- 1b. Empresa que no está: se añade con un enlace (nunca con un nombre suelto)
+  const addByLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const url = link.trim();
+    if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(url)) return setError("invalid_link");
+    setBusy(true); setError(null);
+    try {
+      const r = await backend.resolveLink({ url: /^https?:\/\//i.test(url) ? url : `https://${url}`, title: linkName || null });
+      if (r.status === "person") return setError("link_person");
+      if (!r.company) return setError("invalid_link");
+      await pickCompany(r.company);
+    } catch (err) { fail(err); } finally { setBusy(false); }
   };
 
   // ---- 2a. Email del trabajo ----------------------------------------------
@@ -312,6 +328,8 @@ export function VerifyFlow({
     error === "invalid_email" ? t.flow.email.invalid
     : error === "not_record" ? t.flow.record.notRecord
     : error === "password_wrong" ? t.flow.record.passwordWrong
+    : error === "invalid_link" ? t.flow.addLink.invalid
+    : error === "link_person" ? t.sharePage.person
     : error ? t.errors[error] : null;
   const starsText = (v: number | null) => (v == null ? t.flow.rate.unrated : f(t.flow.rate.stars, { value: fmtScore(v, locale) }));
   const lowVotes = (votes: number | undefined) => votes != null && votes < LOW_VOTES_NOTICE;
@@ -330,13 +348,32 @@ export function VerifyFlow({
       {step === "company" && (
         <div className="space-y-4">
           <Heading title={t.flow.company.title} subtitle={t.flow.company.subtitle} />
-          <CompanyPicker label={t.flow.company.title} value={null} onChange={(c) => void pickCompany(c)} accent="brand" />
+          <CompanyPicker label={t.flow.company.title} value={null} onChange={(c) => void pickCompany(c)} accent="brand"
+            onAddByLink={(name) => { setLinkName(name); setLink(""); go("addLink"); }} />
           {busy && <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
           {backend.documentProof && (
             <Option icon={FileText} title={t.flow.company.trajectory} hint={t.flow.company.trajectoryHint}
               onClick={() => void needSession("record")} />
           )}
         </div>
+      )}
+
+      {step === "addLink" && (
+        <form onSubmit={addByLink} className="space-y-4">
+          <Heading title={f(t.flow.addLink.title, { name: linkName })} subtitle={t.flow.addLink.subtitle} />
+          <label className="relative block">
+            <span className="sr-only">{t.flow.addLink.label}</span>
+            <Link2 className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" aria-hidden />
+            <input type="text" inputMode="url" autoComplete="url" autoCapitalize="off" spellCheck={false} value={link} onChange={(e) => setLink(e.target.value)} maxLength={2048}
+              placeholder={t.flow.addLink.placeholder} aria-label={t.flow.addLink.label}
+              className="h-11 w-full rounded-md border bg-background pl-9 pr-3 text-sm text-ink" />
+          </label>
+          <Button type="submit" variant="cta" size="lg" className="w-full" disabled={busy || !link.trim()}>
+            {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{t.flow.addLink.submit}
+          </Button>
+          <p className="text-xs text-muted-foreground">{t.flow.addLink.note}</p>
+          <BackLink label={t.flow.rate.back} onClick={() => go("company")} />
+        </form>
       )}
 
       {step === "method" && company && (

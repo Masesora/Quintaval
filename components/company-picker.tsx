@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Link2, Search, X } from "lucide-react";
 import type { PublicCompany } from "@/lib/domain";
 import { getBackend } from "@/lib/client/backend";
 import { flag } from "@/lib/data/catalog";
@@ -10,13 +10,16 @@ import { useI18n } from "@/components/i18n-provider";
 
 /** Selector con búsqueda (combobox accesible). */
 export function CompanyPicker({
-  label, value, onChange, accent,
+  label, value, onChange, accent, onAddByLink,
 }: {
   label: string;
   value: PublicCompany | null;
   onChange: (c: PublicCompany | null) => void;
   accent: "brand" | "accent";
+  /** Si no hay coincidencias, ofrece añadir la empresa con un enlace (web, Maps o LinkedIn). */
+  onAddByLink?: (name: string) => void;
 }) {
+  const { f } = useI18n();
   const { t } = useI18n();
   const id = useId();
   const [q, setQ] = useState("");
@@ -58,10 +61,11 @@ export function CompanyPicker({
         placeholder={t.versus.search} autoComplete="off" maxLength={80}
         className="h-11 w-full rounded-full border border-ink/20 bg-background pl-9 pr-3 text-sm text-ink placeholder:text-muted-foreground" />
       {open && dq.trim() && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-md border bg-background shadow-card">
-          {results.length === 0 ? (
+        <ul id={`${id}-list`} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-ink/15 bg-background shadow-lg">
+          {results.length === 0 && !onAddByLink && (
             <li className="px-3 py-2 text-sm text-muted-foreground">{t.versus.noResults}</li>
-          ) : results.map((r) => (
+          )}
+          {results.map((r) => (
             <li key={r.id} role="option" aria-selected={false}>
               <button className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-surface"
                 onClick={() => { onChange(r); setQ(""); setOpen(false); }}>
@@ -69,6 +73,18 @@ export function CompanyPicker({
               </button>
             </li>
           ))}
+          {onAddByLink && (
+            <li role="option" aria-selected={false} className={results.length ? "border-t" : undefined}>
+              <button className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left hover:bg-surface"
+                onClick={() => { onAddByLink(dq.trim()); setQ(""); setOpen(false); }}>
+                <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                <span>
+                  <span className="block text-sm font-semibold text-ink">{f(t.flow.addLink.option, { name: dq.trim() })}</span>
+                  <span className="block text-xs text-muted-foreground">{t.flow.addLink.optionHint}</span>
+                </span>
+              </button>
+            </li>
+          )}
         </ul>
       )}
     </div>
