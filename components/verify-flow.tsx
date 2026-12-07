@@ -11,7 +11,7 @@ import {
   type ExtractedEmployment, type PillarKey, type PublicCompany, type TenureBucket,
 } from "@/lib/domain";
 import { COUNTRY_CODES, LAUNCH_COUNTRY } from "@/lib/data/catalog";
-import { BackendError, getBackend, type ErrorCode, type VoteResult } from "@/lib/client/backend";
+import { BackendError, getBackend, type EmailPurpose, type ErrorCode, type VoteResult } from "@/lib/client/backend";
 import { parseVidaLaboral, RecordParseError } from "@/lib/vida-laboral";
 import { cn, fmtPeriod, fmtScore } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
@@ -24,7 +24,7 @@ import { VerifiedSeal } from "@/components/brand";
 import { CompanyPicker } from "@/components/company-picker";
 
 /** Empresa que se va a valorar (desde su ficha o elegida en el primer paso). */
-export interface RateTarget { slug: string; name: string; votes: number; acceptsWorkEmail: boolean }
+export interface RateTarget { slug: string; name: string; votes: number; acceptsWorkEmail: boolean; country: string }
 
 type Step =
   | "company" | "method" | "workEmail" | "code" | "email" | "sent"
@@ -65,6 +65,8 @@ export function VerifyFlow({
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [workEmail, setWorkEmail] = useState("");
+  /** work = prueba por email del trabajo; account = voto sin prueba (cualquier email verificado) */
+  const [purpose, setPurpose] = useState<EmailPurpose>("work");
   const [code, setCode] = useState("");
   const [demoCode, setDemoCode] = useState<string | null>(null);
   const [proof, setProof] = useState<{ kind: Proof; voteToken: string | null } | null>(null);
@@ -112,7 +114,7 @@ export function VerifyFlow({
     setBusy(true);
     try {
       const r = await backend.getCompany(c.slug);
-      setCompany({ slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: Boolean(r?.acceptsWorkEmail) });
+      setCompany({ slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: Boolean(r?.acceptsWorkEmail), country: c.country });
       go("method");
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
@@ -124,7 +126,7 @@ export function VerifyFlow({
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(workEmail)) return setError("invalid_email");
     setBusy(true); setError(null);
     try {
-      const r = await backend.requestEmailCode(workEmail.trim().toLowerCase(), company.slug, locale);
+      const r = await backend.requestEmailCode(workEmail.trim().toLowerCase(), company.slug, locale, purpose);
       setDemoCode(r.demoCode ?? null);
       go("code");
     } catch (err) { fail(err); } finally { setBusy(false); }
@@ -135,9 +137,9 @@ export function VerifyFlow({
     if (!company || !/^\d{6}$/.test(code)) return setError("invalid_code");
     setBusy(true); setError(null);
     try {
-      const r = await backend.verifyEmailCode(workEmail.trim().toLowerCase(), code, company.slug);
+      const r = await backend.verifyEmailCode(workEmail.trim().toLowerCase(), code, company.slug, purpose);
       if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
-      setProof({ kind: "work_email", voteToken: r.voteToken });
+      setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
       setScores(EMPTY);
       go("rate");
     } catch (err) { fail(err); } finally { setBusy(false); }
@@ -260,7 +262,7 @@ export function VerifyFlow({
       let r: VoteResult;
       if (proof.kind === "none") {
         const token = randomToken();
-        r = await backend.submitRating({ slug: company.slug, upgradeToken: token, tenure, scores: fullScores() });
+        r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken: token, tenure, scores: fullScores() });
         saveUpgrade(company.slug, token);
       } else {
         const upgradeToken = readUpgrade(company.slug) ?? undefined;
@@ -340,26 +342,27 @@ export function VerifyFlow({
       {step === "method" && company && (
         <div className="space-y-3">
           <Heading title={t.flow.method.title} subtitle={t.flow.method.subtitle} />
+          <Option icon={Vote} title={t.flow.method.none} hint={t.flow.method.noneHint}
+            onClick={() => { setPurpose("account"); setWorkEmail(""); go("workEmail"); }} />
+          <p className="pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand">{t.flow.method.provenTitle}</p>
           <Option icon={Mail} title={t.flow.method.workEmail}
             hint={company.acceptsWorkEmail ? t.flow.method.workEmailHint : t.flow.method.workEmailUnavailable}
-            disabled={!company.acceptsWorkEmail} onClick={() => go("workEmail")} />
+            disabled={!company.acceptsWorkEmail} onClick={() => { setPurpose("work"); setWorkEmail(""); go("workEmail"); }} />
           {backend.documentProof && (
-            <>
-              <Option icon={FileText} title={t.flow.method.record} hint={t.flow.method.recordHint} onClick={() => void needSession("record")} />
-              <Option icon={ScanLine} title={t.flow.method.ai} hint={t.flow.method.aiHint} onClick={() => void needSession("upload")} />
-            </>
+            <Option icon={FileText} title={t.flow.method.document}
+              hint={company.country === "ES" ? t.flow.method.documentHintEs : t.flow.method.documentHint}
+              onClick={() => void needSession(company.country === "ES" ? "record" : "upload")} />
           )}
-          <Option icon={Vote} title={t.flow.method.none} hint={t.flow.method.noneHint} muted
-            onClick={() => { setProof({ kind: "none", voteToken: null }); setScores(EMPTY); go("rate"); }} />
           {!target && <BackLink label={t.flow.rate.back} onClick={() => go("company")} />}
         </div>
       )}
 
       {step === "workEmail" && company && (
         <form onSubmit={sendCode} className="space-y-4">
-          <Heading title={t.flow.workEmail.title} subtitle={t.flow.workEmail.subtitle} />
-          <EmailInput value={workEmail} onChange={setWorkEmail} placeholder={t.flow.workEmail.placeholder} />
-          {backend.mode === "demo" && (
+          <Heading title={purpose === "work" ? t.flow.workEmail.title : t.flow.workEmail.accountTitle}
+            subtitle={purpose === "work" ? t.flow.workEmail.subtitle : t.flow.workEmail.accountSubtitle} />
+          <EmailInput value={workEmail} onChange={setWorkEmail} placeholder={purpose === "work" ? t.flow.workEmail.placeholder : t.flow.email.placeholder} />
+          {backend.mode === "demo" && purpose === "work" && (
             <p className="text-xs text-muted-foreground">
               {f(t.flow.workEmail.demoDomains, { domain: `${company.name.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "")}.example` })}
             </p>
@@ -425,6 +428,7 @@ export function VerifyFlow({
           <p className="flex gap-2 rounded-lg bg-surface p-3 text-xs text-muted-foreground">
             <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden /> {t.flow.record.sends}
           </p>
+          <BackLink label={t.flow.record.otherDocument} onClick={() => go("upload")} />
         </div>
       )}
 

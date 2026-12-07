@@ -57,6 +57,7 @@ npx supabase@latest db push
 | `0003_quintaval_v3.sql` | Empleadores por CCC, Give-to-Get, publicación por lotes (retirada en 0005), candidatas a desbloquearse |
 | `0004_seed_companies_es.sql` | Directorio inicial: 44 empleadores reales en España con 0 votos |
 | `0005_quintaval_v4.sql` | Voto visible desde el primero, ranking con 5 votos, tipo de prueba por voto, fichas desde enlaces |
+| `0006_quintaval_v5.sql` | Nota ponderada (con prueba ×10), voto sin prueba con email verificado, tendencia a 7 días (foto diaria con pg_cron), campeonas por pilar |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 
@@ -112,7 +113,7 @@ done
 | `verify-work-email` | Prueba por email del trabajo | Sí (código por email) |
 | `verify-record` | Vida laboral leída en el móvil | Sí · solo con `ENABLE_DOCUMENT_PROOF=true` |
 | `verify-document` | Lectura con IA (último recurso) | Sí · solo con `ENABLE_DOCUMENT_PROOF=true` |
-| `submit-rating` | Guarda el voto (con o sin prueba) | No lee la identidad |
+| `submit-rating` | Guarda el voto (con prueba, o sin prueba con email verificado) | No lee la identidad |
 
 `ENABLE_DOCUMENT_PROOF` queda en `false` hasta la consulta legal: las dos funciones de documento responden `403 proof_disabled` y la web no ofrece esas opciones. El email del trabajo funciona desde el primer día.
 

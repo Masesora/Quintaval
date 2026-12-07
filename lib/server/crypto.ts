@@ -32,7 +32,7 @@ export interface VoteTokenPayload {
   c: string; // companyId
   t: TenureBucket | null; // null: la persona elige la antigüedad al votar (email corporativo)
   y: number | null; // año fin (null = vigente)
-  p: Exclude<ProofKind, "none">; // tipo de prueba
+  p: ProofKind; // tipo de prueba ("none" = solo email verificado)
   exp: number; // epoch ms
 }
 
@@ -40,6 +40,15 @@ export interface VoteTokenPayload {
 export function workEmailHash(email: string, domain: string): string {
   return createHmac("sha256", secret("VERIFY_PEPPER"))
     .update(["EMAIL", email.trim().toLowerCase(), `DOMAIN:${domain}`].join("|")).digest("hex");
+}
+
+/**
+ * Huella de un voto sin prueba: email verificado + empresa. Impide que un mismo
+ * email vote dos veces la misma empresa. El email nunca se guarda.
+ */
+export function accountHash(email: string, companyId: string): string {
+  return createHmac("sha256", secret("VERIFY_PEPPER"))
+    .update(["ACCOUNT", email.trim().toLowerCase(), `COMPANY:${companyId}`].join("|")).digest("hex");
 }
 
 /** Huella del documento oficial: identificador del empleador tal como figura en él. */

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Info, Scale } from "lucide-react";
-import { LOW_VOTES_NOTICE, PILLARS, type CompanyDetail } from "@/lib/domain";
+import { LOW_VOTES_NOTICE, PILLARS, provenShare, type CompanyDetail } from "@/lib/domain";
 import { getBackend, type CompanyResult } from "@/lib/client/backend";
 import { flag } from "@/lib/data/catalog";
 import { cn, fmtScore } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { useRateFlow } from "@/components/app-shell";
 import { ShareButton } from "@/components/share-button";
 import { UnlockProgress } from "@/components/unlock-progress";
+import { Trend } from "@/components/trend";
 
 /**
  * Ficha de empresa. Llega renderizada desde el servidor (`initial`) para que
@@ -36,7 +37,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
   }, () => {}), [load, data?.company.id]);
 
   const c = data?.company;
-  const target = c && data ? { slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: data.acceptsWorkEmail } : null;
+  const target = c && data ? { slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: data.acceptsWorkEmail, country: c.country } : null;
   const targetKey = target ? `${target.slug}|${target.votes}|${target.acceptsWorkEmail}` : "";
   useEffect(() => {
     setPageTarget(target);
@@ -93,6 +94,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
                 <span className="pb-3 text-[13px] leading-snug">
                   <b className="block text-[15px]">{t.company.outOf5}</b>
                   {votesLabel}
+                  {c.trend != null && Math.abs(c.trend) >= 0.05 && <span className="mt-1 block"><Trend value={c.trend} className="[&]:text-ink" /> <span className="opacity-70">{t.hero.tickerWeek}</span></span>}
                   {data.rank && (
                     <span className={cn("mt-1.5 block w-fit rounded-sm px-2 py-0.5 text-[11px] font-bold tracking-wider",
                       tone === "low" ? "bg-ink text-background" : "bg-accent text-ink")}>
@@ -146,11 +148,18 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
 
         <div className="bg-ink text-background">
           <div className="mx-auto max-w-3xl space-y-3 px-4 py-4">
-            {(proofs.length > 0 || c.proofs.unproven > 0) && (
-              <p className="text-xs leading-relaxed text-background/75">
-                {proofs.length > 0 && <><span className="font-semibold text-background">{t.company.proofsTitle}:</span> {proofs.map((p) => `${p.label} (${n(p.value)})`).join(" · ")}. </>}
-                {c.proofs.unproven > 0 && (c.proofs.unproven === 1 ? t.company.unprovenOne : f(t.company.unproven, { n: n(c.proofs.unproven) }))}
-              </p>
+            {c.votes > 0 && (
+              <div className="space-y-1.5 text-xs leading-relaxed text-background/75">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-vivid">{t.company.proofsTitle}</p>
+                <div className="flex h-2 overflow-hidden rounded-full bg-background/15" aria-hidden>
+                  <span className="qv-grow-x h-full rounded-full bg-brand-vivid" style={{ width: `${Math.round(provenShare(c.proofs) * 100)}%` }} />
+                </div>
+                <p>
+                  <span className="text-background">{f(t.company.provenShare, { pct: n(Math.round(provenShare(c.proofs) * 100)) })}</span>{" "}
+                  {proofs.map((p) => `${p.label} (${n(p.value)})`).join(" · ")}{proofs.length > 0 ? ". " : ""}
+                  {c.proofs.unproven > 0 && (c.proofs.unproven === 1 ? t.company.unprovenOne : f(t.company.unproven, { n: n(c.proofs.unproven) }))}
+                </p>
+              </div>
             )}
             <Link href={`/${locale}/comparar?a=${c.slug}`}
               className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-background/55 text-sm font-semibold hover:border-background">

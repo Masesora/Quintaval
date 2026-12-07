@@ -11,9 +11,8 @@ export const dynamic = "force-dynamic";
 
 const step = z.number().refine(isValidStep, "Valor entre 1.0 y 5.0 en pasos de 0.5");
 const Body = z.object({
-  /** Con prueba: token firmado. Sin prueba: slug + upgradeToken. */
-  voteToken: z.string().min(20).max(2048).optional(),
-  slug: z.string().max(160).optional(),
+  /** Token firmado: con prueba, o "none" (email verificado, sin prueba). */
+  voteToken: z.string().min(20).max(2048),
   /** Token aleatorio que guarda el dispositivo; el servidor solo guarda su sha256. */
   upgradeToken: z.string().regex(/^[A-Za-z0-9_-]{32,64}$/).optional(),
   tenure: z.enum(["lt1", "1to3", "3to5", "gt5"]).optional(),
@@ -31,24 +30,20 @@ export async function POST(req: Request) {
   const b = parsed.data;
 
   try {
-    // Sin prueba: se guarda, no cuenta
-    if (!b.voteToken) {
-      if (!b.slug || !b.upgradeToken) return apiError("bad_request", "Falta la empresa");
-      const unproven = rateLimit(`none:${clientKey(req)}`, 5, 24 * 60 * 60_000);
-      if (!unproven.ok) return apiError("rate_limited", "Demasiados votos sin prueba");
-      const id = store.idBySlug(b.slug);
-      if (!id) return apiError("not_found", "Empresa no encontrada");
+    const token = verifyVoteToken(b.voteToken);
+    if (!token) return apiError("invalid_token", "La verificación ha caducado. Vuelve a empezar.");
+
+    // Sin prueba: cuenta con peso 0,1. Una huella por email y empresa; token para añadir la prueba
+    if (token.p === "none") {
+      if (!b.upgradeToken) return apiError("bad_request", "Falta el token de mejora");
       const company = store.submitRating({
-        hash: null, companyId: id, scores: b.scores, tenure: b.tenure ?? "lt1", endYear: null,
+        hash: token.h, companyId: token.c, scores: b.scores, tenure: b.tenure ?? "lt1", endYear: null,
         proof: "none", upgradeToken: b.upgradeToken,
       });
       return NextResponse.json({ company, rank: store.rankOf(company.id), counted: false }, { status: 201, headers: noStore });
     }
 
-    const token = verifyVoteToken(b.voteToken);
-    if (!token) return apiError("invalid_token", "La verificación ha caducado. Vuelve a empezar.");
-
-    // Un voto guardado sin prueba recibe ahora su prueba
+    // Un voto sin prueba recibe ahora su prueba (pasa a pesar 1)
     if (b.upgradeToken) {
       const upgraded = store.upgradeRating(b.upgradeToken, token.c, token.h, token.p);
       if (upgraded) {

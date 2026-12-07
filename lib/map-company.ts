@@ -6,7 +6,7 @@ export interface CompanyRow {
   unlock_remaining: number; in_ranking?: boolean;
   avg_overall: number | string | null; bayes_score: number | string | null; updated_at: string;
   proof_work_email?: number; proof_official_record?: number; proof_employer_document?: number;
-  unproven_count?: number; is_provisional?: boolean;
+  unproven_count?: number; is_provisional?: boolean; trend_7d?: number | string | null;
 }
 
 export function mapCompany(r: CompanyRow): PublicCompany {
@@ -28,6 +28,7 @@ export function mapCompany(r: CompanyRow): PublicCompany {
       employerDocument: Number(r.proof_employer_document ?? 0),
       unproven: Number(r.unproven_count ?? 0),
     },
+    trend: num(r.trend_7d),
     provisional: Boolean(r.is_provisional),
     updatedAt: r.updated_at,
   };

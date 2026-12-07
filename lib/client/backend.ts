@@ -8,7 +8,7 @@
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CompanyDetail, PillarScores, PublicCompany, RankingOrder, TenureBucket, VerificationResult } from "@/lib/domain";
+import type { CompanyDetail, PillarChampion, PillarScores, PublicCompany, RankingOrder, TenureBucket, VerificationResult } from "@/lib/domain";
 import type { RecordEmployment } from "@/lib/vida-laboral";
 import type { Locale } from "@/lib/i18n";
 import { mapCompany, type CompanyRow } from "@/lib/map-company";
@@ -43,13 +43,13 @@ export interface CompanyResult {
   acceptsWorkEmail: boolean;
 }
 export interface LinkResult { status: "found" | "created" | "person" | "invalid"; company: PublicCompany | null }
+export type EmailPurpose = "work" | "account";
 export interface EmailProof { voteToken: string | null; alreadyRated: boolean }
 export interface RatingInput {
   scores: PillarScores;
-  /** Con prueba */
-  voteToken?: string;
-  /** Sin prueba (slug) o para mejorar un voto guardado sin prueba */
-  slug?: string;
+  /** Token de voto: con prueba, o "none" (email verificado) */
+  voteToken: string;
+  /** Votos sin prueba: token que guarda el dispositivo para añadir la prueba después */
   upgradeToken?: string;
   tenure?: TenureBucket;
 }
@@ -62,6 +62,8 @@ export interface Backend {
   mode: "demo" | "supabase";
   listCompanies(q: RankingQuery, signal?: AbortSignal): Promise<RankingResult>;
   unlockCandidates(country: string, limit: number): Promise<PublicCompany[]>;
+  /** Mejor empresa de cada pilar en la Bolsa (de un país o de todos) */
+  champions(country: string): Promise<PillarChampion[]>;
   getCompany(slug: string): Promise<CompanyResult | null>;
   /** Pilares (Give-to-Get, decidido en el servidor) */
   getCompanyDetail(slug: string): Promise<CompanyDetail | null>;
@@ -76,8 +78,9 @@ export interface Backend {
   /** Vida laboral leída en el dispositivo: solo viajan NAF, CCC, razones sociales y fechas. */
   verifyRecord(input: RecordInput): Promise<VerificationResult>;
   /** Email corporativo: envía un código de 6 cifras. En la demo lo devuelve para mostrarlo. */
-  requestEmailCode(email: string, slug: string, locale: Locale): Promise<{ demoCode?: string }>;
-  verifyEmailCode(email: string, code: string, slug: string): Promise<EmailProof>;
+  /** purpose: "work" = prueba por email del trabajo; "account" = voto sin prueba con cualquier email. */
+  requestEmailCode(email: string, slug: string, locale: Locale, purpose: EmailPurpose): Promise<{ demoCode?: string }>;
+  verifyEmailCode(email: string, code: string, slug: string, purpose: EmailPurpose): Promise<EmailProof>;
   submitRating(input: RatingInput): Promise<VoteResult>;
   resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
 }
@@ -108,6 +111,10 @@ const demo: Backend = {
   async unlockCandidates(country, limit) {
     const qs = new URLSearchParams({ mode: "unlock", country, limit: String(limit) });
     return (await parse<RankingResult>(await fetch(`/api/companies?${qs}`, { cache: "no-store" }))).items;
+  },
+  async champions(country) {
+    const qs = new URLSearchParams({ mode: "champions", country });
+    return (await parse<{ champions: PillarChampion[] }>(await fetch(`/api/companies?${qs}`, { cache: "no-store" }))).champions;
   },
   async getCompany(slug) {
     const res = await fetch(`/api/companies/${encodeURIComponent(slug)}`, { cache: "no-store" });
@@ -157,15 +164,15 @@ const demo: Backend = {
   async verifyRecord(input) {
     return parse<VerificationResult>(await fetch("/api/record", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
   },
-  async requestEmailCode(email, slug) {
+  async requestEmailCode(email, slug, _locale, purpose) {
     const r = await parse<{ demoCode: string }>(await fetch("/api/work-email", {
-      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "send", slug, email }),
+      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "send", slug, email, purpose }),
     }));
     return { demoCode: r.demoCode };
   },
-  async verifyEmailCode(email, code, slug) {
+  async verifyEmailCode(email, code, slug, purpose) {
     return parse<EmailProof>(await fetch("/api/work-email", {
-      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "verify", slug, email, code }),
+      method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "verify", slug, email, code, purpose }),
     }));
   },
   async submitRating(input) {
@@ -219,6 +226,12 @@ function supabaseBackend(url: string, key: string): Backend {
       const { data, error } = await app.rpc("get_unlock_candidates", { p_country: country || null, p_limit: limit });
       if (error) throw new BackendError("internal", error.message);
       return ((data ?? []) as CompanyRow[]).map(mapCompany);
+    },
+    async champions(country) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("get_pillar_champions", { p_country: country || null });
+      if (error) throw new BackendError("internal", error.message);
+      return (data ?? []) as PillarChampion[];
     },
     async getCompany(slug) {
       const app = (await client()).schema("app");
@@ -299,11 +312,11 @@ function supabaseBackend(url: string, key: string): Backend {
       if (error) throw new BackendError(error.status === 429 ? "rate_limited" : "internal", error.message);
       return {};
     },
-    async verifyEmailCode(email, code, slug) {
+    async verifyEmailCode(email, code, slug, purpose) {
       const sb = await client();
       const { error: otpError } = await sb.auth.verifyOtp({ email, token: code, type: "email" });
       if (otpError) throw new BackendError("invalid_code", otpError.message);
-      const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug } });
+      const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug, purpose } });
       if (error) throw await functionError(error);
       return data as EmailProof;
     },

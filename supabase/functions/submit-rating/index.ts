@@ -1,9 +1,9 @@
 // Supabase Edge Function · submit-rating  (Quintaval)
 // NO lee la identidad del usuario: el voto entra en private.ratings sin user_id
 // y el hash en otra tabla, en una única transacción.
-//   - Con prueba:   { voteToken, scores, tenure? }
-//   - Sin prueba:   { slug, upgradeToken, scores, tenure? }  → se guarda, no cuenta
-//   - Mejora:       { voteToken, upgradeToken, scores }     → el voto sin prueba pasa a contar
+//   - Con prueba:   { voteToken, scores, tenure? }                   → pesa 1
+//   - Sin prueba:   { voteToken (p: "none"), upgradeToken, scores }  → pesa 0,1 (email verificado)
+//   - Mejora:       { voteToken, upgradeToken, scores }              → el voto sin prueba pasa a pesar 1
 import postgres from "npm:postgres@3.4.5";
 import { sha256, verifyToken } from "../_shared/crypto.ts";
 import { ipLimited } from "../_shared/auth.ts";
@@ -33,22 +33,21 @@ Deno.serve(async (req) => {
     let counted = true;
     let upgraded = false;
 
-    if (typeof b.voteToken !== "string") {
-      // Sin prueba: se guarda y no cuenta hasta que llegue la prueba
-      if (!upgrade || typeof b.slug !== "string") return fail(req, "bad_request", 400);
-      if (ipLimited(req, "none", 5, 86_400_000)) return fail(req, "rate_limited", 429);
-      const [c] = await sql`select id from app.companies where slug = ${b.slug.slice(0, 160)}`;
-      if (!c) return fail(req, "not_found", 404);
-      companyId = c.id;
+    if (typeof b.voteToken !== "string") return fail(req, "bad_request", 400);
+    const t = await verifyToken<Token>(Deno.env.get("VOTE_TOKEN_SECRET")!, b.voteToken);
+    if (!t || !/^[a-f0-9]{64}$/.test(t.h)) return fail(req, "invalid_token", 401);
+    companyId = t.c;
+
+    if (t.p === "none") {
+      // Sin prueba: cuenta con peso 0,1. La huella (email + empresa) impide repetir
+      if (!upgrade) return fail(req, "bad_request", 400);
+      if (ipLimited(req, "none", 20, 86_400_000)) return fail(req, "rate_limited", 429);
       counted = false;
-      await sql`select private.submit_rating(null, ${companyId}::uuid,
+      await sql`select private.submit_rating(decode(${t.h}, 'hex'), ${companyId}::uuid,
         ${s.compensation}, ${s.balance}, ${s.leadership}, ${s.culture}, ${s.growth},
         ${bodyTenure ?? "lt1"}, null::smallint, 'none', ${await sha256(upgrade)})`;
     } else {
-      const t = await verifyToken<Token>(Deno.env.get("VOTE_TOKEN_SECRET")!, b.voteToken);
-      if (!t || !/^[a-f0-9]{64}$/.test(t.h)) return fail(req, "invalid_token", 401);
       const proof = t.p && PROOFS.has(t.p) ? t.p : "official_record";
-      companyId = t.c;
       if (upgrade) {
         const [{ ok }] = await sql`select private.upgrade_rating(${await sha256(upgrade)}, ${companyId}::uuid, decode(${t.h}, 'hex'), ${proof}) as ok`;
         upgraded = ok;

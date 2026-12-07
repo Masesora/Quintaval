@@ -9,6 +9,9 @@ import { useRanking } from "@/hooks/use-ranking";
 import { useI18n } from "@/components/i18n-provider";
 import { useRateFlow } from "@/components/app-shell";
 import { Select } from "@/components/ui/select";
+import { Trend } from "@/components/trend";
+import { PillarChampions } from "@/components/pillar-champions";
+import { flag } from "@/lib/data/catalog";
 import { CompanyRow } from "@/components/company-row";
 import { UnlockList } from "@/components/unlock-list";
 import { cn, fmtScore } from "@/lib/utils";
@@ -27,8 +30,13 @@ export function RankingPanel({ q = "" }: { q?: string }) {
   // Tras votar, refrescar ranking y candidatas
   useEffect(() => { if (voted > 0) void reload(); }, [voted, reload]);
 
-  // Cinta en vivo: las empresas con nota, en bucle
-  const tape = [...items, ...candidates].filter((c) => c.overall != null).slice(0, 10);
+  // Cinta en vivo: lo que cambia. Primero los votos recién llegados, luego las que más se mueven en 7 días
+  const pool = [...items, ...candidates].filter((c) => c.overall != null);
+  const tape = [
+    ...pool.filter((c) => flashed.has(c.id)),
+    ...pool.filter((c) => !flashed.has(c.id) && c.trend != null && Math.abs(c.trend) >= 0.05)
+      .sort((a, b) => Math.abs(b.trend!) - Math.abs(a.trend!)),
+  ].slice(0, 10);
   const today = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 
   return (
@@ -41,12 +49,29 @@ export function RankingPanel({ q = "" }: { q?: string }) {
           {tape.length > 0 && (
             <div className="qv-ticker flex w-max gap-7 whitespace-nowrap">
               {[...tape, ...tape].map((c, i) => (
-                <span key={`${c.id}-${i}`}>{c.name} <b>{fmtScore(c.overall, locale)}</b> <span className="text-ink/60">· {n(c.votes)}</span></span>
+                <span key={`${c.id}-${i}`} className="inline-flex items-center gap-1.5">
+                  {c.name} <b>{fmtScore(c.overall, locale)}</b>
+                  {flashed.has(c.id)
+                    ? <span className="font-semibold">● {t.hero.tickerVote}</span>
+                    : <><Trend value={c.trend} className="[&]:text-ink" /> <span className="text-ink/60">{t.hero.tickerWeek}</span></>}
+                </span>
               ))}
             </div>
           )}
         </div>
       </div>
+
+      <nav aria-label={t.ranking.countryTabs} className="qv-noscroll -mx-4 flex gap-2 overflow-x-auto px-4">
+        {["", ...COUNTRY_CODES].map((code) => (
+          <button key={code || "all"} type="button" onClick={() => setCountry(code)} aria-pressed={country === code}
+            className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors",
+              country === code ? "border-ink bg-ink text-background" : "border-ink/20 text-ink hover:border-ink/50")}>
+            <span aria-hidden>{code ? flag(code) : "🌐"}</span>{code ? countryName(code) : t.ranking.allCountries}
+          </button>
+        ))}
+      </nav>
+
+      <PillarChampions country={country} refresh={voted} />
 
       {launch && <UnlockList items={candidates} flashed={flashed} />}
 
@@ -61,6 +86,9 @@ export function RankingPanel({ q = "" }: { q?: string }) {
           <h2 id="ranking-title" className="mt-1.5 font-serif text-[2.9rem] font-medium leading-none tracking-[-0.03em] text-ink">
             {t.ranking.title} <em className="font-normal">{t.ranking.titleEm}</em>
           </h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            {t.ranking.subtitle}{country && <> · <span aria-hidden>{flag(country)}</span> {countryName(country)}</>}
+          </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <div role="tablist" aria-label={t.ranking.orderLabel} className="flex gap-4 text-sm font-semibold">
               {([["best", t.ranking.best, TrendingUp], ["worst", t.ranking.worst, TrendingDown]] as const).map(([k, label, Icon]) => (
@@ -71,9 +99,7 @@ export function RankingPanel({ q = "" }: { q?: string }) {
                 </button>
               ))}
             </div>
-            <div className="ml-auto grid w-full grid-cols-2 gap-2 sm:w-auto">
-              <Select label={t.ranking.country} value={country} onChange={setCountry} placeholder={t.ranking.allCountries}
-                options={COUNTRY_CODES.map((c) => ({ value: c, label: countryName(c) }))} />
+            <div className="ml-auto w-full sm:w-56">
               <Select label={t.ranking.sector} value={sector} onChange={setSector} placeholder={t.ranking.allSectors}
                 options={SECTOR_CODES.map((s) => ({ value: s, label: sectorName(s) }))} />
             </div>

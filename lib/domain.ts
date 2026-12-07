@@ -14,8 +14,14 @@ export type PillarScores = Record<PillarKey, number>;
 export type TenureBucket = "lt1" | "1to3" | "3to5" | "gt5";
 export type RankingOrder = "best" | "worst";
 
-/** Votos con prueba necesarios para entrar en el ranking general. La nota se ve desde el primero. */
+/** Votos (con o sin prueba) necesarios para entrar en la Bolsa. La nota se ve desde el primero. */
 export const MIN_PUBLIC_VOTES = 5;
+/**
+ * Nota ponderada: un voto con prueba (email del trabajo o documento) pesa 1;
+ * uno sin prueba (solo email verificado) pesa 0,1. La prueba vale 10 veces más.
+ */
+export const PROVEN_WEIGHT = 1;
+export const UNPROVEN_WEIGHT = 0.1;
 /** Peso del prior en la media bayesiana. */
 export const BAYES_PRIOR_VOTES = 10;
 
@@ -26,7 +32,7 @@ export interface PublicCompany {
   name: string;
   country: string;
   sector: string;
-  /** Votos con prueba de empleo (los que cuentan en la nota) */
+  /** Todos los votos (con y sin prueba) */
   votes: number;
   /** Votos que faltan para entrar en el ranking (0 si ya está) */
   unlockRemaining: number;
@@ -36,8 +42,10 @@ export interface PublicCompany {
   overall: number | null;
   /** Puntuación bayesiana; solo para empresas del ranking */
   bayes: number | null;
-  /** Reparto por tipo de prueba. unproven = votos guardados sin prueba, que no cuentan. */
+  /** Reparto por tipo de prueba. unproven = votos sin prueba (pesan UNPROVEN_WEIGHT). */
   proofs: { workEmail: number; officialRecord: number; employerDocument: number; unproven: number };
+  /** Variación de la nota en los últimos 7 días (null si no hay histórico) */
+  trend: number | null;
   /** Ficha creada automáticamente (enlace o documento), pendiente de revisión */
   provisional: boolean;
   updatedAt: string;
@@ -85,4 +93,18 @@ export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 export function isValidStep(n: number): boolean {
   return Number.isFinite(n) && n >= 1 && n <= 5 && Math.round(n * 2) === n * 2;
+}
+
+/** Parte del peso de la nota que viene de votos con prueba (0–1). */
+export function provenShare(p: PublicCompany["proofs"]): number {
+  const proven = (p.workEmail + p.officialRecord + p.employerDocument) * PROVEN_WEIGHT;
+  const total = proven + p.unproven * UNPROVEN_WEIGHT;
+  return total > 0 ? proven / total : 0;
+}
+
+/** Mejor empresa de cada pilar (Campeonas por pilar). Solo revela el pilar que lidera. */
+export interface PillarChampion {
+  pillar: PillarKey;
+  company: { slug: string; name: string; country: string };
+  value: number;
 }

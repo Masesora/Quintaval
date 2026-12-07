@@ -36,6 +36,12 @@ export async function workEmailHash(pepper: string, email: string, domain: strin
   return new Uint8Array(await crypto.subtle.sign("HMAC", await hmacKey(pepper), enc.encode(material)));
 }
 
+/** Huella de un voto sin prueba: email verificado + empresa (un voto por email y empresa). */
+export async function accountHash(pepper: string, email: string, companyId: string) {
+  const material = ["ACCOUNT", email.trim().toLowerCase(), `COMPANY:${companyId}`].join("|");
+  return new Uint8Array(await crypto.subtle.sign("HMAC", await hmacKey(pepper), enc.encode(material)));
+}
+
 /** sha256 del token de mejora que guarda el dispositivo (el token en claro nunca se guarda). */
 export async function sha256(s: string) {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s)));

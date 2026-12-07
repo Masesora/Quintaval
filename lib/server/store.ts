@@ -5,7 +5,10 @@ import {
   BAYES_PRIOR_VOTES,
   MIN_PUBLIC_VOTES,
   PILLARS,
+  PROVEN_WEIGHT,
+  UNPROVEN_WEIGHT,
   type CompanyDetail,
+  type PillarChampion,
   type PillarScores,
   type ProofKind,
   type PublicCompany,
@@ -17,9 +20,10 @@ import type { LinkSignals } from "@/lib/link-parser";
 import { looksLikePerson } from "@/lib/person";
 
 /**
- * Repositorio en memoria del MODO DEMO. Replica el contrato de las migraciones 0001–0005:
- *   - la nota se ve desde el primer voto con prueba; el ranking exige MIN_PUBLIC_VOTES
- *   - votos 'none' guardados sin contar, con token de un solo uso para recibir la prueba
+ * Repositorio en memoria del MODO DEMO. Replica el contrato de las migraciones 0001–0006:
+ *   - nota ponderada: con prueba pesa PROVEN_WEIGHT, sin prueba UNPROVEN_WEIGHT (10 veces menos)
+ *   - la nota se ve desde el primer voto; la Bolsa exige MIN_PUBLIC_VOTES votos
+ *   - votos 'none' con email verificado (una huella por email y empresa) y token para añadir la prueba
  *   - ratings sin identidad; hashes anti-duplicado separados
  *   - fichas a partir de enlaces (dominio, LinkedIn, Maps); nunca de personas físicas
  */
@@ -36,8 +40,12 @@ interface CompanyRow {
   country: string;
   sector: string;
   votes: number;
+  /** Peso total y sumas ponderadas (peso × puntuación) */
+  weight: number;
   sums: PillarScores;
   proofs: Proofs;
+  /** Nota de hace 7 días (tendencia) */
+  baseline: number | null;
   bayes: number | null;
   provisional: boolean;
   updatedAt: string;
@@ -60,6 +68,7 @@ const normEmployer = (s: string) =>
     .replace(/(\s+(S\s*A\s*U|S\s*L\s*U|S\s*A|S\s*L|S\s*M\s*E|SOCIEDAD ANONIMA|SOCIEDAD LIMITADA))+\s*$/g, "")
     .replace(/\s+/g, " ").trim();
 const round2 = (n: number) => Math.round(n * 100) / 100;
+const round4 = (n: number) => Math.round(n * 10000) / 10000;
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 const slugify = (s: string) => normalize(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -119,8 +128,11 @@ class Store {
       for (let i = 0; i < s.votes; i++) {
         const scores = zero();
         for (const { key } of PILLARS) scores[key] = clampStep(s.profile[key] + (rnd() + rnd() + rnd() - 1.5) * 1.6);
-        this.count(row, scores, i % 3 === 0 ? "work_email" : "official_record");
+        this.count(row, scores, i % 4 === 3 ? "none" : i % 3 === 0 ? "work_email" : "official_record");
       }
+      // Tendencia ficticia: nota de hace 7 días = actual ± hasta 0,3
+      const now = this.overallOf(row);
+      row.baseline = now == null ? null : Math.min(5, Math.max(1, Math.round((now - (rnd() - 0.45) * 0.6) * 100) / 100));
     }
     this.refreshBayes();
   }
@@ -131,8 +143,8 @@ class Store {
     if (this.bySlug.has(slug)) slug = `${slug}-${sha(c.taxId).slice(0, 6)}`;
     const row: CompanyRow = {
       id, slug, name: c.name, taxId: c.taxId, country: c.country, sector: c.sector,
-      votes: 0, sums: zero(), proofs: { workEmail: 0, officialRecord: 0, employerDocument: 0, unproven: 0 },
-      bayes: null, provisional: c.provisional, updatedAt: new Date().toISOString(),
+      votes: 0, weight: 0, sums: zero(), proofs: { workEmail: 0, officialRecord: 0, employerDocument: 0, unproven: 0 },
+      baseline: null, bayes: null, provisional: c.provisional, updatedAt: new Date().toISOString(),
     };
     this.companies.set(id, row);
     this.bySlug.set(slug, id);
@@ -141,8 +153,13 @@ class Store {
 
   // ---- lectura -----------------------------------------------------------
 
+  private overallOf(c: CompanyRow): number | null {
+    return c.weight > 0 ? round2(total(c.sums) / (5 * c.weight)) : null;
+  }
+
   private toPublic(c: CompanyRow): PublicCompany {
     const inRanking = c.votes >= MIN_PUBLIC_VOTES;
+    const overall = this.overallOf(c);
     return {
       id: c.id,
       slug: c.slug,
@@ -152,9 +169,10 @@ class Store {
       votes: c.votes,
       unlockRemaining: Math.max(0, MIN_PUBLIC_VOTES - c.votes),
       inRanking,
-      overall: c.votes > 0 ? round2(total(c.sums) / (5 * c.votes)) : null,
+      overall,
       bayes: inRanking ? c.bayes : null,
       proofs: { ...c.proofs },
+      trend: overall != null && c.baseline != null ? Math.round((overall - c.baseline) * 100) / 100 : null,
       provisional: c.provisional,
       updatedAt: c.updatedAt,
     };
@@ -197,8 +215,24 @@ class Store {
     if (!isContributor) return { locked: true, scores: null };
     return {
       locked: false,
-      scores: Object.fromEntries(PILLARS.map(({ key }) => [key, round2(c.sums[key] / c.votes)])) as PillarScores,
+      scores: Object.fromEntries(PILLARS.map(({ key }) => [key, round2(c.sums[key] / c.weight)])) as PillarScores,
     };
+  }
+
+  /** Campeonas por pilar entre las empresas de la Bolsa (de un país o de todos). */
+  champions(country?: string): PillarChampion[] {
+    const pool = [...this.companies.values()].filter((c) => c.votes >= MIN_PUBLIC_VOTES && (!country || c.country === country));
+    const out: PillarChampion[] = [];
+    for (const { key } of PILLARS) {
+      let best: CompanyRow | null = null;
+      for (const c of pool) {
+        const v = c.sums[key] / c.weight;
+        const bv = best ? best.sums[key] / best.weight : -1;
+        if (v > bv || (v === bv && best && c.votes > best.votes)) best = c;
+      }
+      if (best) out.push({ pillar: key, company: { slug: best.slug, name: best.name, country: best.country }, value: round2(best.sums[key] / best.weight) });
+    }
+    return out;
   }
 
   rankOf(companyId: string): { global: number; country: number } | null {
@@ -298,11 +332,15 @@ class Store {
   }): PublicCompany {
     const company = this.companies.get(input.companyId);
     if (!company) throw new NotFoundError("Empresa no encontrada");
+    if (!input.hash) throw new Error("hash required");
+    if (this.verifiedHashes.has(input.hash)) throw new DuplicateVoteError();
     if (input.proof === "none") {
       if (!input.upgradeToken) throw new Error("upgrade token required");
+      this.verifiedHashes.add(input.hash);
       this.unproven.set(sha(input.upgradeToken), { companyId: company.id, scores: input.scores });
-      company.proofs.unproven += 1;
-      company.updatedAt = new Date().toISOString();
+      this.count(company, input.scores, "none");
+      this.refreshBayes();
+      this.events.emit("event", { type: "vote", id: company.id, votes: company.votes } satisfies StoreEvent);
       return this.toPublic(company);
     }
     if (!input.hash) throw new Error("hash required");
@@ -323,21 +361,33 @@ class Store {
     const company = this.companies.get(companyId)!;
     this.unproven.delete(key);
     this.verifiedHashes.add(hash);
-    company.proofs.unproven -= 1;
+    this.uncount(company, v.scores);
     this.count(company, v.scores, proof);
     this.refreshBayes();
     this.events.emit("event", { type: "vote", id: company.id, votes: company.votes } satisfies StoreEvent);
     return this.toPublic(company);
   }
 
-  private count(c: CompanyRow, scores: PillarScores, proof: Exclude<ProofKind, "none">) {
+  private count(c: CompanyRow, scores: PillarScores, proof: ProofKind) {
+    const w = proof === "none" ? UNPROVEN_WEIGHT : PROVEN_WEIGHT;
     c.votes += 1;
-    for (const { key } of PILLARS) c.sums[key] += scores[key];
+    c.weight = round4(c.weight + w);
+    for (const { key } of PILLARS) c.sums[key] = round4(c.sums[key] + w * scores[key]);
     if (proof === "work_email") c.proofs.workEmail += 1;
     else if (proof === "official_record") c.proofs.officialRecord += 1;
-    else c.proofs.employerDocument += 1;
+    else if (proof === "employer_document") c.proofs.employerDocument += 1;
+    else c.proofs.unproven += 1;
     c.updatedAt = new Date().toISOString();
     this.ratingsCount += 1;
+  }
+
+  /** Retira un voto sin prueba (antes de volver a contarlo con su prueba). */
+  private uncount(c: CompanyRow, scores: PillarScores) {
+    c.votes -= 1;
+    c.weight = round4(c.weight - UNPROVEN_WEIGHT);
+    for (const { key } of PILLARS) c.sums[key] = round4(c.sums[key] - UNPROVEN_WEIGHT * scores[key]);
+    c.proofs.unproven -= 1;
+    this.ratingsCount -= 1;
   }
 
   private refreshBayes() {
@@ -345,12 +395,12 @@ class Store {
     let n = 0;
     for (const c of this.companies.values()) {
       sum += total(c.sums) / 5;
-      n += c.votes;
+      n += c.weight;
     }
     this.globalMean = n ? sum / n : 3;
     for (const c of this.companies.values()) {
-      c.bayes = c.votes
-        ? Math.round(((this.globalMean * BAYES_PRIOR_VOTES + total(c.sums) / 5) / (BAYES_PRIOR_VOTES + c.votes)) * 1000) / 1000
+      c.bayes = c.weight > 0
+        ? Math.round(((this.globalMean * BAYES_PRIOR_VOTES + total(c.sums) / 5) / (BAYES_PRIOR_VOTES + c.weight)) * 1000) / 1000
         : null;
     }
   }

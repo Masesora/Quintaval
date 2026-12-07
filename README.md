@@ -85,7 +85,7 @@ Reglas:
 | Token de mejora (voto sin prueba) | El dispositivo; en BD solo su sha256 | Solo con su propio voto |
 | Agregados | `app.companies`, públicos desde el primer voto; ranking con ≥ 5 | — |
 
-Decisiones vigentes (definición de producto, 2 dic 2026): el voto cuenta y se ve desde el primero; el ranking exige 5 votos y usa media bayesiana; cada voto lleva la prueba de empleo más sencilla posible; hash = HMAC(pepper, identificador de la persona + identificador del empleador + periodo), con el pepper fuera de la BD. Promesa: «Tu voto no lleva tu nombre ni tu email».
+Decisiones vigentes (definición de producto, actualizada el 7 dic 2026): el voto cuenta y se ve desde el primero; la Bolsa QUIVEX5 exige 5 votos y usa media bayesiana; votar exige email verificado (un voto por email y empresa) y la nota es ponderada: un voto con prueba de empleo pesa 1 y uno sin prueba 0,1; hash = HMAC(pepper, identificador de la persona + identificador del empleador + periodo), con el pepper fuera de la BD. Promesa: «Tu voto no lleva tu nombre ni tu email».
 
 Fase 4:
 - **Compartir con Quintaval.** Web instalable con `share_target`: desde Maps, LinkedIn, una oferta o una web, `/compartir` abre la ficha de la empresa (`lib/link-parser.ts` + `private.resolve_company_from_link`). Nunca crea fichas de personas físicas.

@@ -54,22 +54,22 @@ begin
   raise notice 'OK 2 · personas físicas fuera';
 end $$;
 
--- 3. Voto sin prueba: se guarda y no cuenta; cuenta al llegar la prueba ---------
+-- 3. Voto sin prueba (desde 0006): cuenta con peso 0,1; con la prueba pasa a 1 ---
 do $$
 declare cid uuid; r record;
 begin
   select id into cid from app.companies where display_name = 'Acerinox';
-  perform private.submit_rating(null, cid, 4, 4, 4, 4, 4, '1to3', null, 'none', extensions.digest('tok-1', 'sha256'));
+  perform private.submit_rating(extensions.digest('ACCOUNT:ana@mail.com|Acerinox', 'sha256'), cid, 4, 4, 4, 4, 4, '1to3', null, 'none', extensions.digest('tok-1', 'sha256'));
   select * into r from app.public_companies where id = cid;
-  assert r.votes_count = 0 and r.unproven_count = 1 and r.avg_overall is null, 'un voto none no debe contar';
+  assert r.votes_count = 1 and r.unproven_count = 1 and r.avg_overall = 4.00, 'un voto none cuenta (peso 0,1)';
   assert private.upgrade_rating(extensions.digest('tok-1', 'sha256'), cid, extensions.digest('h-upg', 'sha256'), 'work_email'),
     'el token debería mejorar el voto';
   select * into r from app.public_companies where id = cid;
   assert r.votes_count = 1 and r.unproven_count = 0 and r.avg_overall = 4.00 and r.proof_work_email = 1,
-    'tras la prueba el voto debe contar como work_email';
+    'tras la prueba el voto sigue siendo uno, ahora work_email';
   assert not private.upgrade_rating(extensions.digest('tok-1', 'sha256'), cid, extensions.digest('h-upg2', 'sha256'), 'work_email'),
     'un token ya usado no sirve dos veces';
-  raise notice 'OK 3 · voto none no cuenta y pasa a contar con la prueba';
+  raise notice 'OK 3 · voto none cuenta y recibe su prueba';
 end $$;
 
 -- 4. El primer voto se ve al momento; 5. el ranking exige 5 votos ---------------

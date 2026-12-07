@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
-import { signVoteToken, workEmailHash } from "@/lib/server/crypto";
+import { accountHash, signVoteToken, workEmailHash } from "@/lib/server/crypto";
 import { apiError, demoDisabled, noStore } from "@/lib/server/http";
 import { clientKey, rateLimit } from "@/lib/server/rate-limit";
 import { store } from "@/lib/server/store";
@@ -10,18 +10,21 @@ import { setContributor } from "@/lib/server/vote";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/** work = prueba por email del trabajo; account = voto sin prueba con cualquier email verificado */
+const Purpose = z.enum(["work", "account"]).default("work");
 const Body = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("send"), slug: z.string().max(160), email: z.string().email().max(254) }).strict(),
-  z.object({ action: z.literal("verify"), slug: z.string().max(160), email: z.string().email().max(254), code: z.string().regex(/^\d{6}$/) }).strict(),
+  z.object({ action: z.literal("send"), slug: z.string().max(160), email: z.string().email().max(254), purpose: Purpose }).strict(),
+  z.object({ action: z.literal("verify"), slug: z.string().max(160), email: z.string().email().max(254), code: z.string().regex(/^\d{6}$/), purpose: Purpose }).strict(),
 ]);
 
 /** Códigos pendientes del MODO DEMO. En producción el código lo envía y comprueba Supabase Auth. */
 const pending = new Map<string, { code: string; exp: number; tries: number }>();
 
 /**
- * Prueba por email corporativo (modo demo). El dominio del email tiene que ser
- * un dominio verificado de la empresa. El email no se guarda: solo su huella
- * HMAC, separada del voto, para impedir que vote dos veces.
+ * Código por email (modo demo). Dos usos:
+ *   - work: prueba por email corporativo; el dominio tiene que ser de la empresa.
+ *   - account: voto sin prueba; vale cualquier email, pero solo un voto por email y empresa.
+ * El email no se guarda: solo su huella HMAC, separada del voto.
  */
 export async function POST(req: Request) {
   const off = demoDisabled();
@@ -36,8 +39,8 @@ export async function POST(req: Request) {
   if (!id) return apiError("not_found", "Empresa no encontrada");
   const email = b.email.trim().toLowerCase();
   const domain = email.split("@")[1]!;
-  if (!store.emailDomains(id).includes(domain)) return apiError("wrong_domain", "Ese dominio no es de esta empresa");
-  const key = `${id}|${email}`;
+  if (b.purpose === "work" && !store.emailDomains(id).includes(domain)) return apiError("wrong_domain", "Ese dominio no es de esta empresa");
+  const key = `${b.purpose}|${id}|${email}`;
 
   if (b.action === "send") {
     const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -51,11 +54,11 @@ export async function POST(req: Request) {
   if (p.code !== b.code) { p.tries += 1; return apiError("invalid_code", "Código incorrecto"); }
   pending.delete(key);
 
-  const hash = workEmailHash(email, domain);
+  const hash = b.purpose === "work" ? workEmailHash(email, domain) : accountHash(email, id);
   const alreadyRated = store.hasHash(hash);
   const res = NextResponse.json({
     alreadyRated,
-    voteToken: alreadyRated ? null : signVoteToken({ h: hash, c: id, t: null, y: null, p: "work_email" }),
+    voteToken: alreadyRated ? null : signVoteToken({ h: hash, c: id, t: null, y: null, p: b.purpose === "work" ? "work_email" : "none" }),
   }, { headers: noStore });
   setContributor(res);
   return res;
