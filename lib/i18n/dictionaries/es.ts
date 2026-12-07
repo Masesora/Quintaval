@@ -35,8 +35,8 @@ const es = {
   ranking: {
     championsEmpty: "Cuando haya empresas cotizando, aquí verás la mejor posicionada en cada aspecto.",
     championsSubtitle: "Se vota en cinco aspectos. Esta es la empresa mejor posicionada en cada uno.",
-    championsEm: "por pilar",
-    championsTitle: "Mejor posicionadas",
+    championsEm: "posicionadas",
+    championsTitle: "Mejor",
     trendFlat: "Sin cambios en 7 días",
     trendDown: "Baja {value} en 7 días",
     trendUp: "Sube {value} en 7 días",

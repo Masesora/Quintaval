@@ -37,8 +37,8 @@ const en: Dictionary = {
   ranking: {
     championsEmpty: "Once companies are listed, you'll see the top-rated one in each aspect here.",
     championsSubtitle: "Votes cover five aspects. This is the top-rated company in each one.",
-    championsEm: "by pillar",
-    championsTitle: "Top rated",
+    championsEm: "rated",
+    championsTitle: "Top",
     trendFlat: "No change in 7 days",
     trendDown: "Down {value} in 7 days",
     trendUp: "Up {value} in 7 days",
