@@ -100,3 +100,8 @@ Fase 3:
 - **Directorio real.** 44 empleadores con NIF de la relación oficial de la Agencia Tributaria (`supabase/seed/companies_es.csv`). El modo demo usa solo empresas ficticias y muestra un aviso.
 
 Datos de demo: **empresas ficticias**. No usar nombres reales con votos simulados.
+
+## Créditos
+
+- Banderas: fuente «Twemoji Country Flags» (country-flag-emoji-polyfill, MIT), con dibujos de [Twemoji](https://github.com/twitter/twemoji) bajo licencia CC BY 4.0. Se sirve desde `public/fonts/`.
+- Tipografías Newsreader e Inter, licencia SIL Open Font License.

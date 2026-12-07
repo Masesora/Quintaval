@@ -46,8 +46,9 @@ export default {
       },
       borderRadius: { lg: "0.75rem", md: "0.5rem", sm: "0.375rem" },
       fontFamily: {
-        sans: ['"Inter Variable"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
+        sans: ['"Twemoji Country Flags"', '"Inter Variable"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
         serif: [
+          '"Twemoji Country Flags"',
           '"Newsreader Variable"',
           '"New Century Schoolbook"',
           '"Century Schoolbook"',

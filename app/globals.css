@@ -1,3 +1,13 @@
+/* Banderas: Windows no dibuja los emojis de bandera. Esta fuente solo cubre los
+   indicadores regionales (unicode-range) y solo se descarga si hay una bandera.
+   Twemoji, CC BY 4.0 (https://github.com/twitter/twemoji). */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2");
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -28,8 +38,8 @@
 @keyframes qv-caret { 50% { opacity: 0; } }
 
 @layer components {
-  .qv-grow-x { transform-origin: right center; animation: qv-grow-x .8s cubic-bezier(.2,.8,.2,1) both; }
-  .flex:not(.justify-end) > .qv-grow-x { transform-origin: left center; }
+  .qv-grow-x { transform-origin: left center; animation: qv-grow-x .8s cubic-bezier(.2,.8,.2,1) both; }
+  .justify-end > .qv-grow-x { transform-origin: right center; }
   .qv-grow { transform-origin: bottom; animation: qv-grow .9s cubic-bezier(.2, .8, .2, 1) both; }
   .qv-up { animation: qv-up .7s cubic-bezier(.2, .8, .2, 1) both; }
   .qv-ticker { animation: qv-ticker 28s linear infinite; }
