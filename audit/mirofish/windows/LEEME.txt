@@ -1,0 +1,9 @@
+COMO USARLO
+
+1. Doble clic en INSTALAR-MiroFish.bat (solo la primera vez).
+   Si Windows avisa, pulsa "Mas informacion" > "Ejecutar de todas formas".
+2. Cuando se abra el Bloc de notas, pega tus dos claves, guarda y cierra.
+3. Se abre MiroFish en el navegador: sube semilla-quintaval.md y pega el escenario 1.
+4. Empieza con 20-30 rondas. Guarda el informe aqui y pide el analisis a Claude.
+
+Otros dias: doble clic en ARRANCAR-MiroFish.bat
