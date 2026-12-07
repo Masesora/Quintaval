@@ -58,6 +58,7 @@ npx supabase@latest db push
 | `0004_seed_companies_es.sql` | Directorio inicial: 44 empleadores reales en España con 0 votos |
 | `0005_quintaval_v4.sql` | Voto visible desde el primero, ranking con 5 votos, tipo de prueba por voto, fichas desde enlaces |
 | `0006_quintaval_v5.sql` | Nota ponderada (con prueba ×10), voto sin prueba con email verificado, tendencia a 7 días (foto diaria con pg_cron), campeonas por pilar |
+| `0007_logo_empresa.sql` | Logo de empresa (lo sube la propia empresa al reclamar su ficha) en «Mejor posicionadas» |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 

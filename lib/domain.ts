@@ -105,6 +105,7 @@ export function provenShare(p: PublicCompany["proofs"]): number {
 /** Mejor empresa de cada pilar (Campeonas por pilar). Solo revela el pilar que lidera. */
 export interface PillarChampion {
   pillar: PillarKey;
-  company: { slug: string; name: string; country: string };
+  /** logo: solo si la empresa ha reclamado su ficha y lo ha subido (perfil de empresa) */
+  company: { slug: string; name: string; country: string; logo?: string | null };
   value: number;
 }

@@ -67,3 +67,17 @@ begin
   raise notice 'OK 4 · campeonas por pilar (anon) y recompute privado';
 end $$;
 reset role;
+
+-- 5. (0007) Logo: solo https y aparece en Mejor posicionadas ----------------------
+do $$
+declare ok boolean := false; j jsonb; leader text;
+begin
+  leader := app.get_pillar_champions('ES') -> 0 -> 'company' ->> 'slug';
+  update app.companies set logo_url = 'https://cdn.quintaval.example/logos/x.svg' where slug = leader;
+  j := app.get_pillar_champions('ES');
+  assert j -> 0 -> 'company' ->> 'logo' = 'https://cdn.quintaval.example/logos/x.svg', 'el logo debería salir: ' || (j -> 0)::text;
+  begin update app.companies set logo_url = 'javascript:alert(1)' where slug = leader;
+  exception when check_violation then ok := true; end;
+  assert ok, 'solo se admiten logos https';
+  raise notice 'OK 5 · logo de empresa (https) en Mejor posicionadas';
+end $$;

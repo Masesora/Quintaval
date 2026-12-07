@@ -13,6 +13,8 @@ import { useI18n } from "@/components/i18n-provider";
  * lenguaje que la ficha de empresa. Cinco barras, una por pilar, a la altura de
  * la nota de la empresa que lo lidera; encima, su nombre y su nota. Cada barra
  * lleva a la ficha de esa empresa. Solo revela el pilar que lidera cada una.
+ * La nota más alta va en azul marino (el rosa se reserva a notas bajas y a Valorar).
+ * Si la empresa ha reclamado su ficha y subido su logo, se muestra el logo en vez del nombre.
  */
 export function PillarChampions({ country, refresh }: { country: string; refresh: number }) {
   const { t, locale } = useI18n();
@@ -47,14 +49,21 @@ export function PillarChampions({ country, refresh }: { country: string; refresh
                 <Link href={`/${locale}/empresa/${c.company.slug}`} className="group flex h-full flex-col justify-end"
                   aria-label={`${t.pillars[c.pillar].label}: ${c.company.name}, ${fmtScore(c.value, locale)}`}>
                   <span className="qv-up mb-2 block px-0.5 text-center" style={{ animationDelay: `${0.5 + i * 0.1}s` }}>
-                    <span className="line-clamp-2 break-words text-[11px] font-bold leading-tight sm:text-sm">{c.company.name}</span>
+                    {c.company.logo ? (
+                      // Logo subido por la propia empresa al reclamar su ficha (perfil de empresa)
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.company.logo} alt={c.company.name} loading="lazy"
+                        className="mx-auto h-8 w-full max-w-[5.5rem] object-contain sm:h-10" />
+                    ) : (
+                      <span className="line-clamp-2 break-words text-xs font-bold leading-tight sm:text-sm">{c.company.name}</span>
+                    )}
                     <span className="text-[11px] sm:text-xs">{flag(c.company.country)}</span>
                     <span className="block font-serif text-[1.7rem] font-light leading-none tabular-nums sm:text-[2.6rem]">{fmtScore(c.value, locale)}</span>
                   </span>
-                  <span className={`qv-grow relative block rounded-t-xl transition-[filter,transform] duration-300 group-hover:-translate-y-1 group-hover:brightness-105 ${c.value === top ? "bg-accent" : "bg-background"}`}
+                  <span className={`qv-grow relative block rounded-t-xl transition-[filter,transform] duration-300 group-hover:-translate-y-1 group-hover:brightness-105 ${c.value === top ? "bg-ink" : "bg-background"}`}
                     style={{ height: `${(c.value / 5) * 62}%`, animationDelay: `${0.2 + i * 0.1}s` }}>
                     <span className="absolute inset-x-0 bottom-3 flex justify-center">
-                      <span className="rotate-180 text-[10px] font-bold tracking-[0.16em] text-ink [writing-mode:vertical-rl] sm:text-xs">
+                      <span className={`rotate-180 text-[10px] font-bold tracking-[0.16em] [writing-mode:vertical-rl] sm:text-xs ${c.value === top ? "text-background" : "text-ink"}`}>
                         {t.pillars[c.pillar].label.toUpperCase()}
                       </span>
                     </span>
