@@ -12,18 +12,19 @@ import { Select } from "@/components/ui/select";
 import { Trend } from "@/components/trend";
 import { PillarChampions } from "@/components/pillar-champions";
 import { flag } from "@/lib/data/catalog";
+import type { HomeData } from "@/lib/server/public-company";
 import { CompanyRow } from "@/components/company-row";
 import { UnlockList } from "@/components/unlock-list";
 import { cn, fmtScore } from "@/lib/utils";
 
-export function RankingPanel({ q = "" }: { q?: string }) {
+export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeData | null }) {
   const { t, f, n, locale, countryName, sectorName } = useI18n();
   const { voted } = useRateFlow();
   const [country, setCountry] = useState("");
   const [sector, setSector] = useState("");
   const [order, setOrder] = useState<RankingOrder>("best");
   const dq = useDebounced(q, 180);
-  const { items, candidates, stats, loading, error, live, flashed, reload } = useRanking({ q: dq, country, sector, order });
+  const { items, candidates, stats, loading, error, live, flashed, reload } = useRanking({ q: dq, country, sector, order }, 10, initial?.ranking);
   const filtered = !!(dq || country || sector);
   const launch = !loading && !error && items.length === 0 && !filtered;
 
@@ -71,7 +72,7 @@ export function RankingPanel({ q = "" }: { q?: string }) {
         ))}
       </nav>
 
-      <PillarChampions country={country} refresh={voted} />
+      <PillarChampions country={country} refresh={voted} initial={initial?.champions} />
 
       {launch && <UnlockList items={candidates} flashed={flashed} />}
 

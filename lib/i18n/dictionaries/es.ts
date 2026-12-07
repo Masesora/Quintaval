@@ -1,8 +1,8 @@
 const es = {
   meta: {
-    title: "Quintaval · ¿Aprueba tu empresa?",
+    title: "¿Aprueba tu empresa? Opiniones de trabajadores · Quintaval",
     description:
-      "La nota que le ponen a cada empresa quienes trabajan o trabajaron en ella. Cinco aspectos, sin opiniones escritas. Los votos con prueba de empleo pesan 10 veces más.",
+      "La nota que ponen a cada empresa quienes trabajan o trabajaron en ella: cinco aspectos, sin opiniones escritas. Las pruebas de empleo pesan 10 veces más.",
   },
   brand: {
     name: "Quintaval",
@@ -226,6 +226,10 @@ const es = {
     colleagues: "Acabo de valorar {name} en Quintaval. Si también trabajaste allí, añade tu nota:",
   },
   company: {
+    relatedTitle: "Otras empresas de {sector} en {country}",
+    workingAt: "Trabajar en",
+    seoTitleNoScore: "Trabajar en {name}: opiniones · Quintaval",
+    seoTitle: "Trabajar en {name}: opiniones y nota {score}/5 · Quintaval",
     provenShare: "El {pct} % de la nota viene de votos con prueba de empleo, que pesan 10 veces más.",
     back: "Volver a la Bolsa",
     rate: "Valorar",
@@ -258,8 +262,8 @@ const es = {
     summaryRank: "Ocupa el puesto {country} de su país en la Bolsa QUIVEX5.",
     summaryNoScore: "{name} todavía no tiene valoraciones en Quintaval.",
     summaryProof: "Es una media ponderada: los votos con prueba de empleo pesan 10 veces más que los votos con solo un email verificado.",
-    metaWithScore: "{name}: {score} de 5 con {votes} votos en Quintaval.",
-    metaNoScore: "{name} aún no tiene valoraciones en Quintaval. Si trabajaste allí, puedes ser la primera persona en votar.",
+    metaWithScore: "{score} de 5 según {votes} personas que trabajan o trabajaron en {name}. Compensación, conciliación, liderazgo, cultura y proyección. ¿Trabajaste allí? Vota.",
+    metaNoScore: "¿Cómo es trabajar en {name}? Aún no tiene votos en Quintaval. Si trabajas o trabajaste allí, puedes ser la primera persona en valorarla.",
   },
   sharePage: {
     title: "Compartir con Quintaval",

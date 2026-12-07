@@ -86,7 +86,10 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
           </div>
 
           <div className="qv-up mt-5">
-            <h1 id="company-title" className="font-serif text-[2.5rem] font-medium leading-none tracking-[-0.03em]">{c.name}</h1>
+            <h1 id="company-title" className="font-serif text-[2.5rem] font-medium leading-none tracking-[-0.03em]">
+              <span className="mb-1 block font-sans text-[11px] font-bold uppercase tracking-[0.16em] opacity-75">{t.company.workingAt}</span>
+              {c.name}
+            </h1>
             {c.overall != null ? (
               <div className="mt-1 flex items-end gap-4">
                 <span className="font-serif text-[10rem] font-light leading-[0.82] tracking-[-0.06em] tabular-nums [animation-delay:.15s]"

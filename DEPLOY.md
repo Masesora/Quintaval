@@ -59,6 +59,7 @@ npx supabase@latest db push
 | `0005_quintaval_v4.sql` | Voto visible desde el primero, ranking con 5 votos, tipo de prueba por voto, fichas desde enlaces |
 | `0006_quintaval_v5.sql` | Nota ponderada (con prueba ×10), voto sin prueba con email verificado, tendencia a 7 días (foto diaria con pg_cron), campeonas por pilar |
 | `0007_logo_empresa.sql` | Logo de empresa (lo sube la propia empresa al reclamar su ficha) en «Mejor posicionadas» |
+| `0008_seo.sql` | Fichas indexables (con al menos un voto) para `sitemap.xml` |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 
@@ -189,7 +190,7 @@ La empresa no aparecerá en el ranking hasta tener 5 votos. Es el umbral de anon
 
    | Variable | Valor |
    |---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://quintaval.com` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://quintaval.com` (obligatoria: canónicas, hreflang, sitemap y robots dependen de ella; se fija al compilar, así que tras cambiarla hay que volver a desplegar) |
    | `NEXT_PUBLIC_SUPABASE_URL` | `https://<REF>.supabase.co` |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key |
 

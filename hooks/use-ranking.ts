@@ -21,9 +21,16 @@ interface State {
  * La nota es pública desde el primer voto: tras un voto se actualiza el
  * contador al momento y se recarga (agrupando ráfagas) para mover la nota y el orden.
  */
-export function useRanking(filters: RankingFilters, limit = 10) {
+export interface RankingInitial {
+  items: PublicCompany[];
+  candidates: PublicCompany[];
+  stats: { companies: number; votes: number } | null;
+}
+
+export function useRanking(filters: RankingFilters, limit = 10, initial?: RankingInitial | null) {
   const [state, setState] = useState<State>({
-    items: [], candidates: [], stats: null, loading: true, error: null, live: false, flashed: new Set(),
+    items: initial?.items ?? [], candidates: initial?.candidates ?? [], stats: initial?.stats ?? null,
+    loading: !initial, error: null, live: false, flashed: new Set(),
   });
   const filtersRef = useRef(filters);
   filtersRef.current = filters;

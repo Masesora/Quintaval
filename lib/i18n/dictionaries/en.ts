@@ -2,9 +2,9 @@ import type { Dictionary } from "./es";
 
 const en: Dictionary = {
   meta: {
-    title: "Quintaval · Does your company pass?",
+    title: "Does your company pass? Employee ratings · Quintaval",
     description:
-      "The score each company gets from the people who work or worked there. Five aspects, no written reviews. Votes with proof of employment weigh 10 times more.",
+      "The score each company gets from people who work or worked there: five aspects, no written reviews. Proof of employment weighs 10 times more.",
   },
   brand: {
     name: "Quintaval",
@@ -228,6 +228,10 @@ const en: Dictionary = {
     colleagues: "I've just rated {name} on Quintaval. If you worked there too, add your score:",
   },
   company: {
+    relatedTitle: "Other {sector} companies in {country}",
+    workingAt: "Working at",
+    seoTitleNoScore: "Working at {name}: ratings · Quintaval",
+    seoTitle: "Working at {name}: ratings and score {score}/5 · Quintaval",
     provenShare: "{pct}% of the score comes from votes with proof of employment, which weigh 10 times more.",
     back: "Back to the index",
     rate: "Rate",
@@ -260,8 +264,8 @@ const en: Dictionary = {
     summaryRank: "It ranks {country} in its country on the QUIVEX5 index.",
     summaryNoScore: "{name} has no ratings on Quintaval yet.",
     summaryProof: "It's a weighted average: votes with proof of employment weigh 10 times more than votes with just a verified email.",
-    metaWithScore: "{name}: {score} out of 5 from {votes} votes on Quintaval.",
-    metaNoScore: "{name} has no ratings on Quintaval yet. If you worked there, you can be the first to vote.",
+    metaWithScore: "{score} out of 5 from {votes} people who work or worked at {name}. Pay, work-life balance, leadership, culture and growth. Worked there? Vote.",
+    metaNoScore: "What is it like to work at {name}? No votes on Quintaval yet. If you work or worked there, you can be the first to rate it.",
   },
   sharePage: {
     title: "Share with Quintaval",

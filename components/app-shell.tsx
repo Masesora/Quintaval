@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { BarChart3, FlaskConical, Plus, Swords } from "lucide-react";
 import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
@@ -31,7 +31,11 @@ export const useRateFlow = () => useContext(RateFlowCtx);
 export function AppShell({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
   const { t, locale } = useI18n();
   const pathname = usePathname();
-  const params = useSearchParams();
+  // La URL se lee en el cliente tras montar: useSearchParams haría que Next.js
+  // renunciase a pintar la página en el servidor (y Google la vería vacía).
+  const [search, setSearch] = useState("");
+  useEffect(() => { setSearch(window.location.search); }, [pathname]);
+  const params = new URLSearchParams(search);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState<RateTarget | null>(null);
@@ -46,7 +50,8 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
     if (params.get("rate") !== "1" || (onCompany && !pageTarget)) return;
     openFlow(onCompany ? pageTarget : null);
     router.replace(pathname, { scroll: false });
-  }, [params, router, pathname, onCompany, pageTarget, openFlow]);
+    setSearch("");
+  }, [search, router, pathname, onCompany, pageTarget, openFlow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const swapLocale = (l: string) => pathname.replace(/^\/(es|en)(?=\/|$)/, `/${l}`) + (params.size ? `?${params}` : "");
   const onCompare = pathname.includes("/comparar");

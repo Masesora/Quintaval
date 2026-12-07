@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
 import { RankingPanel } from "@/components/ranking-panel";
+import type { HomeData } from "@/lib/server/public-company";
 
 /** Nombres de ejemplo que el buscador escribe solo mientras nadie teclea. */
 const SAMPLES: Record<string, string[]> = {
@@ -36,7 +37,7 @@ function useTypewriter(words: string[], enabled: boolean) {
  * Portada: una sola pregunta, a toda pantalla sobre tinta. Debajo, la cinta en
  * vivo y la Bolsa del empleo (el ranking).
  */
-export function Home() {
+export function Home({ initial }: { initial?: HomeData | null }) {
   const { t, locale } = useI18n();
   const [q, setQ] = useState("");
   const typed = useTypewriter(SAMPLES[locale] ?? SAMPLES.es!, q === "");
@@ -60,7 +61,7 @@ export function Home() {
           <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.shareHint}</p>
         </div>
       </section>
-      <RankingPanel q={q} />
+      <RankingPanel q={q} initial={initial} />
     </>
   );
 }

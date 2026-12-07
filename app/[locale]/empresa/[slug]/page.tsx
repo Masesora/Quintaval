@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { fmt, getDictionary, isLocale, LOCALES } from "@/lib/i18n";
-import { getPublicCompany } from "@/lib/server/public-company";
+import Link from "next/link";
+import { getPublicCompany, getRelated } from "@/lib/server/public-company";
+import { flag } from "@/lib/data/catalog";
 import { AppShell } from "@/components/app-shell";
 import { CompanyView } from "@/components/company-view";
 
@@ -21,13 +23,18 @@ export async function generateMetadata(
   const description = c.overall != null
     ? fmt(t.company.metaWithScore, { name: c.name, score: score(c.overall, locale), votes: c.votes })
     : fmt(t.company.metaNoScore, { name: c.name });
-  const title = `${c.name} · ${t.brand.name}`;
+  const title = c.overall != null
+    ? fmt(t.company.seoTitle, { name: c.name, score: score(c.overall, locale) })
+    : fmt(t.company.seoTitleNoScore, { name: c.name });
   return {
-    title,
+    title: { absolute: title },
     description,
-    // Las fichas provisionales (creadas desde un enlace) no se indexan hasta revisarlas
-    robots: c.provisional && c.votes === 0 ? { index: false } : undefined,
-    alternates: { canonical: `/${locale}/empresa/${slug}`, languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/empresa/${slug}`])) },
+    // Sin votos, la ficha es casi vacía: no se indexa hasta el primer voto
+    robots: c.votes === 0 ? { index: false, follow: true } : undefined,
+    alternates: {
+      canonical: `/${locale}/empresa/${slug}`,
+      languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}/empresa/${slug}`])), "x-default": `/es/empresa/${slug}` },
+    },
     openGraph: { title, description, siteName: t.brand.name, locale, type: "website" },
     twitter: { card: "summary", title, description },
   };
@@ -51,30 +58,43 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
     t.company.summaryProof,
   ].filter(Boolean).join(" ");
 
-  // schema.org: EmployerAggregateRating (valoración de empresa como empleadora)
-  const jsonLd = c && {
+  // schema.org: EmployerAggregateRating arriba con itemReviewed, como pide Google
+  // (https://developers.google.com/search/docs/appearance/structured-data/employer-rating)
+  const jsonLd = c && c.overall != null && c.votes > 0 && {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: c.name,
-    url: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/${locale}/empresa/${c.slug}`,
-    ...(c.overall != null && c.votes > 0
-      ? {
-          aggregateRating: {
-            "@type": "EmployerAggregateRating",
-            ratingValue: c.overall,
-            ratingCount: c.votes,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
+    "@type": "EmployerAggregateRating",
+    itemReviewed: { "@type": "Organization", name: c.name },
+    ratingValue: c.overall,
+    ratingCount: c.votes,
+    bestRating: 5,
+    worstRating: 1,
   };
+  const related = c ? await getRelated(c) : [];
+  const locName = (iso2: string) => new Intl.DisplayNames([locale], { type: "region" }).of(iso2) ?? iso2;
+  const secName = (code: string) => (t.sectors as Record<string, string>)[code[0]!] ?? code;
 
   return (
     <Suspense>
       <AppShell>
         <CompanyView slug={slug} initial={r} />
         {summary && <p className="text-sm text-ink-soft">{summary}</p>}
+        {c && related.length > 0 && (
+          <nav aria-labelledby="related-title" className="space-y-2">
+            <h2 id="related-title" className="font-serif text-xl font-medium text-ink">
+              {fmt(t.company.relatedTitle, { sector: secName(c.sector).toLowerCase(), country: locName(c.country) })}
+            </h2>
+            <ul className="divide-y divide-track border-y border-track">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/${locale}/empresa/${r.slug}`} className="flex items-center justify-between gap-3 py-2.5 text-sm hover:bg-surface">
+                    <span className="min-w-0 truncate font-semibold text-ink">{t.company.workingAt} {r.name} <span aria-hidden>{flag(r.country)}</span></span>
+                    <span className="font-serif text-lg tabular-nums text-ink">{r.overall == null ? "–" : score(r.overall, locale)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {jsonLd && (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         )}

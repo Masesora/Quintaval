@@ -16,9 +16,9 @@ import { useI18n } from "@/components/i18n-provider";
  * La nota más alta va en azul marino (el rosa se reserva a notas bajas y a Valorar).
  * Si la empresa ha reclamado su ficha y subido su logo, se muestra el logo en vez del nombre.
  */
-export function PillarChampions({ country, refresh }: { country: string; refresh: number }) {
+export function PillarChampions({ country, refresh, initial }: { country: string; refresh: number; initial?: PillarChampion[] }) {
   const { t, locale } = useI18n();
-  const [items, setItems] = useState<PillarChampion[] | null>(null);
+  const [items, setItems] = useState<PillarChampion[] | null>(initial ?? null);
 
   useEffect(() => {
     let alive = true;

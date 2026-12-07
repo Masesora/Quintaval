@@ -9,7 +9,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
   const title = `${t.versus.title} ${t.versus.titleEm} · ${t.brand.name}`;
-  return { title, description: t.versus.subtitle, openGraph: { title, description: t.versus.subtitle, siteName: t.brand.name } };
+  return {
+    title, description: t.versus.subtitle,
+    // Mientras el duelo dependa de ?a=&b= no se indexa (evita miles de duplicados)
+    robots: { index: false, follow: true },
+    alternates: { canonical: `/${locale}/comparar` },
+    openGraph: { title, description: t.versus.subtitle, siteName: t.brand.name },
+  };
 }
 
 export default function ComparePage() {

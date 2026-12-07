@@ -200,6 +200,13 @@ class Store {
       .map((c) => this.toPublic(c));
   }
 
+  /** Fichas indexables (con al menos un voto) para el sitemap. */
+  sitemap(limit = 50000): { slug: string; updatedAt: string }[] {
+    return [...this.companies.values()].filter((c) => c.votes > 0)
+      .sort((a, b) => b.votes - a.votes).slice(0, limit)
+      .map((c) => ({ slug: c.slug, updatedAt: c.updatedAt }));
+  }
+
   getBySlug(slug: string): PublicCompany | null {
     const id = this.bySlug.get(slug);
     const c = id ? this.companies.get(id) : undefined;
