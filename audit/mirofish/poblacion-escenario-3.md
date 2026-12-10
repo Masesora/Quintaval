@@ -1,0 +1,129 @@
+# Población simulada (120 personas ficticias)
+
+Personas inventadas. Solo datos objetivos: cargo, sector, tamaño de empresa, ciudad y, cuando aplica, la nota de su empresa en Quintaval. Las empresas se describen por sector, sin nombres reales. Ninguna opinión está predefinida.
+
+## Directores y responsables de RR. HH. y comunicación (45)
+- Pilar Vidal, 44 años, responsable de relaciones laborales en una empresa de supermercados de 250 a 1.000 empleados en Oviedo. Nota de su empresa en Quintaval: alta (4,2).
+- Joaquín Gil, 43 años, responsable de comunicación en una empresa de supermercados de más de 10.000 empleados en Sevilla. Nota de su empresa en Quintaval: alta (3,9).
+- Rosa Castro, 45 años, responsable de comunicación en una empresa de banca de 250 a 1.000 empleados en Barcelona. Nota de su empresa en Quintaval: media (3,2).
+- Ignacio Ortega, 58 años, responsable de comunicación en una empresa de banca de 250 a 1.000 empleados en Palma. Nota de su empresa en Quintaval: media (2,9).
+- Pablo Blanco, 50 años, responsable de comunicación en una empresa de supermercados de 250 a 1.000 empleados en Madrid. Nota de su empresa en Quintaval: baja (2,3).
+- Hugo Cruz, 45 años, responsable de RR. HH. en una empresa de sanidad privada de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: baja (1,9).
+- Noelia Moreno, 58 años, responsable de relaciones laborales en una empresa de consultoría de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: alta (4,2).
+- Isabel Cano, 35 años, responsable de comunicación en una empresa de construcción de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: alta (3,9).
+- Pablo Rubio, 38 años, responsable de comunicación en una empresa de energía de más de 10.000 empleados en Zaragoza. Nota de su empresa en Quintaval: media (3,2).
+- Adrián Gallardo, 50 años, responsable de comunicación en una empresa de tecnología de 1.000 a 10.000 empleados en Sevilla. Nota de su empresa en Quintaval: media (2,9).
+- Roberto Cortés, 56 años, responsable de RR. HH. en una empresa de banca de más de 10.000 empleados en Bilbao. Nota de su empresa en Quintaval: baja (2,3).
+- Verónica Calvo, 60 años, responsable de employer branding en una empresa de construcción de 1.000 a 10.000 empleados en Bilbao. Nota de su empresa en Quintaval: baja (1,9).
+- Andrés Herrero, 48 años, responsable de comunicación en una empresa de consultoría de 1.000 a 10.000 empleados en Valencia. Nota de su empresa en Quintaval: alta (4,2).
+- Héctor Montero, 33 años, responsable de relaciones laborales en una empresa de banca de más de 10.000 empleados en Valladolid. Nota de su empresa en Quintaval: alta (3,9).
+- Adrián Lozano, 54 años, responsable de employer branding en una empresa de telecomunicaciones de 1.000 a 10.000 empleados en Valladolid. Nota de su empresa en Quintaval: media (3,2).
+- Emilio Navarro, 58 años, responsable de RR. HH. en una empresa de logística de 1.000 a 10.000 empleados en Murcia. Nota de su empresa en Quintaval: media (2,9).
+- Elena Ortega, 55 años, responsable de relaciones laborales en una empresa de logística de más de 10.000 empleados en Valladolid. Nota de su empresa en Quintaval: baja (2,3).
+- Julia Cruz, 54 años, responsable de comunicación en una empresa de energía de 1.000 a 10.000 empleados en Madrid. Nota de su empresa en Quintaval: baja (1,9).
+- Paula Fuentes, 37 años, responsable de comunicación en una empresa de banca de 1.000 a 10.000 empleados en Madrid. Nota de su empresa en Quintaval: alta (4,2).
+- Alba Aguilar, 41 años, responsable de RR. HH. en una empresa de construcción de 250 a 1.000 empleados en Zaragoza. Nota de su empresa en Quintaval: alta (3,9).
+- Víctor Calvo, 34 años, responsable de RR. HH. en una empresa de retail textil de 1.000 a 10.000 empleados en Alicante. Nota de su empresa en Quintaval: media (3,2).
+- Irene Sanz, 58 años, responsable de comunicación en una empresa de atención al cliente de más de 10.000 empleados en Bilbao. Nota de su empresa en Quintaval: media (2,9).
+- Sonia Fuentes, 53 años, responsable de comunicación en una empresa de hostelería de 250 a 1.000 empleados en Barcelona. Nota de su empresa en Quintaval: baja (2,3).
+- Ana Vidal, 39 años, responsable de relaciones laborales en una empresa de hostelería de 250 a 1.000 empleados en A Coruña. Nota de su empresa en Quintaval: baja (1,9).
+- Roberto Méndez, 41 años, responsable de RR. HH. en una empresa de consultoría de 1.000 a 10.000 empleados en Alicante. Nota de su empresa en Quintaval: alta (4,2).
+- Lorena Rubio, 50 años, responsable de employer branding en una empresa de consultoría de más de 10.000 empleados en Oviedo. Nota de su empresa en Quintaval: alta (3,9).
+- Ainhoa Rubio, 52 años, responsable de relaciones laborales en una empresa de construcción de 250 a 1.000 empleados en A Coruña. Nota de su empresa en Quintaval: media (3,2).
+- Víctor Rey, 44 años, responsable de comunicación en una empresa de banca de 1.000 a 10.000 empleados en Palma. Nota de su empresa en Quintaval: media (2,9).
+- Natalia Ortega, 38 años, responsable de RR. HH. en una empresa de hostelería de 1.000 a 10.000 empleados en Valencia. Nota de su empresa en Quintaval: baja (2,3).
+- Silvia Lozano, 51 años, responsable de RR. HH. en una empresa de banca de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: baja (1,9).
+- Kevin Iglesias, 35 años, responsable de employer branding en una empresa de telecomunicaciones de 250 a 1.000 empleados en Barcelona. Nota de su empresa en Quintaval: alta (4,2).
+- Beatriz Rubio, 44 años, responsable de RR. HH. en una empresa de energía de 1.000 a 10.000 empleados en Málaga. Nota de su empresa en Quintaval: alta (3,9).
+- Gonzalo Vega, 35 años, responsable de RR. HH. en una empresa de atención al cliente de 1.000 a 10.000 empleados en A Coruña. Nota de su empresa en Quintaval: media (3,2).
+- Olga Vega, 41 años, responsable de RR. HH. en una empresa de consultoría de 250 a 1.000 empleados en Murcia. Nota de su empresa en Quintaval: media (2,9).
+- Teresa Soler, 40 años, responsable de comunicación en una empresa de atención al cliente de más de 10.000 empleados en Valencia. Nota de su empresa en Quintaval: baja (2,3).
+- Rafael Molina, 38 años, responsable de comunicación en una empresa de tecnología de 250 a 1.000 empleados en Murcia. Nota de su empresa en Quintaval: baja (1,9).
+- Celia Molina, 56 años, responsable de comunicación en una empresa de logística de más de 10.000 empleados en Oviedo. Nota de su empresa en Quintaval: alta (4,2).
+- Sergio Cortés, 59 años, responsable de employer branding en una empresa de sanidad privada de 1.000 a 10.000 empleados en Valencia. Nota de su empresa en Quintaval: alta (3,9).
+- Inés Aguilar, 39 años, responsable de comunicación en una empresa de sanidad privada de más de 10.000 empleados en Málaga. Nota de su empresa en Quintaval: media (3,2).
+- Jorge Rubio, 57 años, responsable de selección en una empresa de automoción de 250 a 1.000 empleados en Granada. Nota de su empresa en Quintaval: media (2,9).
+- Antonio Rey, 55 años, responsable de selección en una empresa de hostelería de 250 a 1.000 empleados en Alicante. Nota de su empresa en Quintaval: baja (2,3).
+- Lidia Fuentes, 55 años, responsable de RR. HH. en una empresa de supermercados de 1.000 a 10.000 empleados en A Coruña. Nota de su empresa en Quintaval: baja (1,9).
+- Sara Pastor, 54 años, responsable de comunicación en una empresa de tecnología de 1.000 a 10.000 empleados en Granada. Nota de su empresa en Quintaval: alta (4,2).
+- Marcos Cano, 34 años, responsable de RR. HH. en una empresa de banca de 250 a 1.000 empleados en A Coruña. Nota de su empresa en Quintaval: alta (3,9).
+- Tomás Lozano, 38 años, responsable de comunicación en una empresa de telecomunicaciones de más de 10.000 empleados en Oviedo. Nota de su empresa en Quintaval: media (3,2).
+
+## Trabajadores (55)
+- Lucía Vega, 61 años, personal de planta de automoción en Palma, en plantilla actualmente.
+- Raúl Ibáñez, 32 años, personal administrativo de consultoría en Zaragoza, buscando empleo activamente.
+- Rubén Castro, 45 años, personal administrativo de seguros en Murcia, en plantilla actualmente.
+- Fátima Campos, 28 años, persona empleada de consultoría en Valladolid, dejó la empresa hace menos de 3 años.
+- Yolanda Rubio, 58 años, personal administrativo de energía en Málaga, en plantilla actualmente.
+- Patricia Molina, 20 años, persona empleada de sanidad privada en Murcia, en plantilla actualmente.
+- Rocío Pastor, 33 años, persona empleada de logística en Sevilla, en plantilla actualmente.
+- Mario Marín, 57 años, personal de planta de logística en Alicante, dejó la empresa hace menos de 3 años.
+- Patricia Ortega, 42 años, personal administrativo de energía en Valladolid, con contrato temporal.
+- Sonia Domínguez, 28 años, persona en teletrabajo de consultoría en Alicante, con contrato temporal.
+- Carmen Rivas, 31 años, persona en prácticas de supermercados en Granada, en plantilla actualmente.
+- Samuel Rubio, 27 años, persona en teletrabajo de supermercados en Málaga, buscando empleo activamente.
+- Rafael Ramos, 55 años, personal administrativo de automoción en Granada, en plantilla actualmente.
+- Pablo Marín, 32 años, perfil perfil técnico de supermercados en Granada, en plantilla actualmente.
+- Mario Rivas, 55 años, persona empleada de automoción en Barcelona, dejó la empresa hace menos de 3 años.
+- Pilar Rubio, 52 años, persona en prácticas de sanidad privada en Sevilla, buscando empleo activamente.
+- Irene Rivas, 52 años, persona en teletrabajo de automoción en A Coruña, con contrato temporal.
+- Mercedes Cortés, 53 años, perfil perfil técnico de sanidad privada en Sevilla, dejó la empresa hace menos de 3 años.
+- Hugo Montero, 27 años, personal de tienda de retail textil en Málaga, en plantilla actualmente.
+- Antonio Peña, 24 años, perfil técnico de energía en Bilbao, en plantilla actualmente.
+- Kevin Núñez, 61 años, personal de planta de consultoría en Bilbao, en plantilla actualmente.
+- Paula Romero, 26 años, personal de tienda de retail textil en Valencia, buscando empleo activamente.
+- Jorge Campos, 47 años, persona en teletrabajo de seguros en Málaga, dejó la empresa hace menos de 3 años.
+- Tomás Fuentes, 40 años, persona empleada de construcción en Málaga, en plantilla actualmente.
+- Teresa Moreno, 49 años, personal administrativo de construcción en Madrid, dejó la empresa hace menos de 3 años.
+- Rubén Ramos, 59 años, perfil perfil técnico de sanidad privada en Barcelona, en plantilla actualmente.
+- Claudia Gil, 25 años, perfil perfil técnico de logística en Madrid, en plantilla actualmente.
+- Manuel Benítez, 28 años, personal de tienda de atención al cliente en Palma, en plantilla actualmente.
+- Natalia Vidal, 54 años, persona en teletrabajo de telecomunicaciones en A Coruña, buscando empleo activamente.
+- Pilar Castro, 37 años, persona empleada de automoción en Murcia, en plantilla actualmente.
+- Ignacio Navarro, 37 años, persona empleada de energía en Barcelona, en plantilla actualmente.
+- Nuria Torres, 34 años, persona empleada de logística en Oviedo, en plantilla actualmente.
+- Emilio Ferrer, 41 años, persona en teletrabajo de seguros en Bilbao, con contrato temporal.
+- Patricia Ruiz, 53 años, perfil técnico de banca en Valencia, en plantilla actualmente.
+- Marta León, 32 años, perfil perfil técnico de energía en Bilbao, con contrato temporal.
+- Beatriz Cruz, 48 años, persona en teletrabajo de energía en Valencia, en plantilla actualmente.
+- Marcos Molina, 36 años, persona empleada de supermercados en Madrid, buscando empleo activamente.
+- Mario Moreno, 32 años, persona en teletrabajo de retail textil en Sevilla, dejó la empresa hace menos de 3 años.
+- Óscar Santos, 61 años, personal de tienda de energía en A Coruña, con contrato temporal.
+- Víctor Domínguez, 39 años, perfil técnico de hostelería en Málaga, en plantilla actualmente.
+- Hugo Rey, 42 años, persona empleada de atención al cliente en Valencia, en plantilla actualmente.
+- Andrés Medina, 36 años, personal de tienda de consultoría en Madrid, en plantilla actualmente.
+- Diego Domínguez, 62 años, perfil perfil técnico de telecomunicaciones en Sevilla, buscando empleo activamente.
+- Cristina Ruiz, 49 años, mando intermedio de consultoría en Bilbao, dejó la empresa hace menos de 3 años.
+- Lucía Méndez, 43 años, personal de planta de sanidad privada en Málaga, en plantilla actualmente.
+- Rosa Arias, 33 años, personal de planta de consultoría en Madrid, en plantilla actualmente.
+- Diego Castro, 50 años, perfil perfil técnico de sanidad privada en Palma, en plantilla actualmente.
+- Mercedes Domínguez, 20 años, persona empleada de logística en Oviedo, en plantilla actualmente.
+- Yolanda Rey, 57 años, persona empleada de seguros en Madrid, en plantilla actualmente.
+- David Medina, 34 años, persona empleada de telecomunicaciones en Alicante, en plantilla actualmente.
+- Eva Benítez, 40 años, personal administrativo de consultoría en Bilbao, buscando empleo activamente.
+- Yolanda Ruiz, 52 años, personal de tienda de construcción en Murcia, con contrato temporal.
+- Hugo Ramos, 52 años, persona en prácticas de atención al cliente en Oviedo, en plantilla actualmente.
+- Claudia Castro, 21 años, persona empleada de consultoría en Palma, en plantilla actualmente.
+- Óscar Ibáñez, 48 años, persona en teletrabajo de supermercados en Palma, en plantilla actualmente.
+
+## Dirección general y propiedad (20)
+- Joaquín Guerrero, 47 años, responsable de dirección general de una empresa de logística de 250 a 1.000 empleados en A Coruña. Nota de su empresa en Quintaval: alta (4,2).
+- Elena Soler, 56 años, miembro fundador de una empresa de banca de más de 10.000 empleados en Alicante. Nota de su empresa en Quintaval: alta (3,9).
+- Samuel Méndez, 65 años, CEO de una empresa de atención al cliente de 1.000 a 10.000 empleados en Sevilla. Nota de su empresa en Quintaval: media (3,2).
+- Beatriz Romero, 63 años, responsable de operaciones de una empresa de retail textil de 1.000 a 10.000 empleados en Oviedo. Nota de su empresa en Quintaval: media (2,9).
+- Diego Navarro, 55 años, responsable de operaciones de una empresa de logística de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: baja (2,3).
+- Tomás Navarro, 59 años, CEO de una empresa de tecnología de 1.000 a 10.000 empleados en Palma. Nota de su empresa en Quintaval: baja (1,9).
+- David Rubio, 58 años, CEO de una empresa de supermercados de 1.000 a 10.000 empleados en Madrid. Nota de su empresa en Quintaval: alta (4,2).
+- Héctor Serrano, 61 años, CEO de una empresa de construcción de 250 a 1.000 empleados en Palma. Nota de su empresa en Quintaval: alta (3,9).
+- Héctor Cruz, 62 años, miembro fundador de una empresa de logística de 1.000 a 10.000 empleados en A Coruña. Nota de su empresa en Quintaval: media (3,2).
+- Paula Aguilar, 43 años, miembro fundador de una empresa de hostelería de 1.000 a 10.000 empleados en Barcelona. Nota de su empresa en Quintaval: media (2,9).
+- Samuel Molina, 49 años, responsable de dirección general de una empresa de banca de más de 10.000 empleados en A Coruña. Nota de su empresa en Quintaval: baja (2,3).
+- Manuel Ibáñez, 46 años, CEO de una empresa de banca de más de 10.000 empleados en Barcelona. Nota de su empresa en Quintaval: baja (1,9).
+- Yolanda Soler, 56 años, responsable de dirección general de una empresa de tecnología de 250 a 1.000 empleados en Valladolid. Nota de su empresa en Quintaval: alta (4,2).
+- Ainhoa Serrano, 43 años, responsable de operaciones de una empresa de tecnología de 250 a 1.000 empleados en A Coruña. Nota de su empresa en Quintaval: alta (3,9).
+- Héctor Rey, 40 años, CEO de una empresa de supermercados de 1.000 a 10.000 empleados en Palma. Nota de su empresa en Quintaval: media (3,2).
+- Julia Rey, 49 años, responsable de operaciones de una empresa de consultoría de 1.000 a 10.000 empleados en Málaga. Nota de su empresa en Quintaval: media (2,9).
+- Diego Prieto, 43 años, responsable de dirección general de una empresa de supermercados de 1.000 a 10.000 empleados en Granada. Nota de su empresa en Quintaval: baja (2,3).
+- Teresa Rey, 43 años, CEO de una empresa de construcción de 250 a 1.000 empleados en Murcia. Nota de su empresa en Quintaval: baja (1,9).
+- Cristina Méndez, 51 años, CEO de una empresa de seguros de 1.000 a 10.000 empleados en Oviedo. Nota de su empresa en Quintaval: alta (4,2).
+- Andrés Cano, 53 años, responsable de dirección general de una empresa de atención al cliente de 250 a 1.000 empleados en Bilbao. Nota de su empresa en Quintaval: alta (3,9).

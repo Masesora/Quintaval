@@ -1,5 +1,6 @@
 "use client";
 
+import { captureBadgeClick } from "@/lib/client/badge-source";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Info, Scale } from "lucide-react";
@@ -32,6 +33,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
   }, [slug]);
 
   useEffect(() => { void load(); }, [load, voted]);
+  useEffect(() => { captureBadgeClick(slug); }, [slug]);
   useEffect(() => getBackend().subscribe((e) => {
     if (data?.company.id === e.id) void load();
   }, () => {}), [load, data?.company.id]);
@@ -177,6 +179,9 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
       {c.provisional && (
         <p className="flex gap-2 text-xs text-muted-foreground"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {t.company.provisional}</p>
       )}
+      <p className="text-center text-xs">
+        <Link href={`/${locale}/empresa/${c.slug}/etiqueta`} className="font-semibold underline underline-offset-4">{t.company.badgeLink}</Link>
+      </p>
     </article>
   );
 }

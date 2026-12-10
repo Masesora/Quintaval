@@ -8,7 +8,7 @@ Versión completa y editable: https://claude.ai/artifact/UamcgFvuJzZpwnxge97c6L 
 Índice de calidad laboral basado solo en votos con prueba de empleo. Sin texto. La prueba es la más sencilla posible: email corporativo, documento leído en el móvil o, como último recurso, documento leído por IA. Lanzamiento en España (22,5 M de afiliados a la Seguridad Social en noviembre de 2026), con producto global y bilingüe.
 
 ## Producto
-- 5 pilares de 1,0 a 5,0: Compensación, Conciliación, Liderazgo, Cultura, Proyección.
+- 5 pilares de 1,0 a 5,0: Retribución, Conciliación, Liderazgo, Cultura, Proyección.
 - La nota se ve desde el primer voto, con el número de votos. El ranking general solo incluye empresas con 5 votos o más.
 - Un voto sin prueba se guarda, pero no cuenta hasta que llega la prueba.
 - Cuando la IA lee un documento, la verificación es efímera. No usar el término «zero-knowledge».

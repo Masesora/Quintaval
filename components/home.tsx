@@ -34,8 +34,8 @@ function useTypewriter(words: string[], enabled: boolean) {
 }
 
 /**
- * Portada: una sola pregunta, a toda pantalla sobre tinta. Debajo, la cinta en
- * vivo y la Bolsa del empleo (el ranking).
+ * Portada: la primera pantalla solo tiene la pregunta, el buscador y una línea que
+ * explica el producto. La cinta en vivo y la Bolsa empiezan al desplazarse.
  */
 export function Home({ initial }: { initial?: HomeData | null }) {
   const { t, locale } = useI18n();
@@ -44,8 +44,8 @@ export function Home({ initial }: { initial?: HomeData | null }) {
 
   return (
     <>
-      <section className="mx-[calc(50%-50vw)] bg-ink px-4 pb-10 pt-8 text-background">
-        <div className="mx-auto max-w-3xl">
+      <section className="mx-[calc(50%-50vw)] flex min-h-[calc(100svh-9rem)] flex-col justify-center bg-ink px-4 pb-10 pt-8 text-background">
+        <div className="mx-auto w-full max-w-3xl">
           <p className="qv-up text-xs font-semibold tracking-[0.18em] text-background/65">{t.hero.eyebrow}</p>
           <h1 className="qv-up mt-3 font-serif text-[4.2rem] font-normal leading-[0.9] tracking-[-0.04em] [animation-delay:.12s] sm:text-[6rem]">
             {t.hero.question} <em className="font-medium text-accent">{t.hero.questionEm}</em>
@@ -58,7 +58,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
               onChange={(e) => setQ(e.target.value)} placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
               className="w-full border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background outline-none placeholder:text-background/40 focus:border-accent focus-visible:ring-0" />
           </label>
-          <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.shareHint}</p>
+          <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.explain}</p>
         </div>
       </section>
       <RankingPanel q={q} initial={initial} />

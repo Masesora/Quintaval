@@ -60,6 +60,7 @@ npx supabase@latest db push
 | `0006_quintaval_v5.sql` | Nota ponderada (con prueba ×10), voto sin prueba con email verificado, tendencia a 7 días (foto diaria con pg_cron), campeonas por pilar |
 | `0007_logo_empresa.sql` | Logo de empresa (lo sube la propia empresa al reclamar su ficha) en «Mejor posicionadas» |
 | `0008_seo.sql` | Fichas indexables (con al menos un voto) para `sitemap.xml` |
+| `0009_etiqueta.sql` | Etiqueta insertable: eventos (vista, clic, voto) por dominio de origen, sin datos personales |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 

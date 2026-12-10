@@ -1,5 +1,6 @@
 "use client";
 
+import { reportBadgeVote } from "@/lib/client/badge-source";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -287,6 +288,7 @@ export function VerifyFlow({
       }
       setOutcome(r);
       setCompany((c) => c && { ...c, votes: r.company.votes });
+      reportBadgeVote(company.slug);
       go("done");
       onVoted?.();
     } catch (e) {
