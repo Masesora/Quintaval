@@ -1,14 +1,17 @@
 import { getPublicCompany } from "@/lib/server/public-company";
-import { hostOf, logBadge } from "@/lib/server/badge";
+import { bestPillar, hostOf, logBadge } from "@/lib/server/badge";
+import type { PillarKey } from "@/lib/domain";
+
+const PILLAR_ORDER: PillarKey[] = ["compensation", "balance", "leadership", "culture", "growth"];
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const T = {
   es: { votes: (n: number) => (n === 1 ? "1 voto" : `${n.toLocaleString("es-ES")} votos`), none: "Aún sin votos", cta: "¿Trabajas aquí? Valora", of5: "de 5",
-    pillars: "Retribución · Conciliación · Liderazgo · Cultura · Proyección" },
+    names: { compensation: "Retribución", balance: "Conciliación", leadership: "Liderazgo", culture: "Cultura", growth: "Proyección" } },
   en: { votes: (n: number) => (n === 1 ? "1 vote" : `${n.toLocaleString("en-GB")} votes`), none: "No votes yet", cta: "Work here? Rate it", of5: "out of 5",
-    pillars: "Pay · Work-life balance · Leadership · Culture · Prospects" },
+    names: { compensation: "Pay", balance: "Work-life balance", leadership: "Leadership", culture: "Culture", growth: "Prospects" } },
 } as const;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -16,9 +19,9 @@ const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` 
 
 /**
  * Etiqueta Quintaval en SVG para insertar en cualquier web (ofertas, «trabaja con
- * nosotros», firma de correo). Inspirada en la etiqueta energética: escala de cinco
- * bandas de verde a rojo y la nota en el color de su banda. Solo datos públicos: nota
- * global y votos.
+ * nosotros», firma de correo). Inspirada en la etiqueta energética: cinco carriles,
+ * uno por pilar, con su nombre completo. Solo se rellena el pilar en el que destaca la
+ * empresa (con los votos mínimos de la Bolsa); el resto sigue siendo Give-to-Get.
  * Los pilares con nota siguen siendo Give-to-Get. Cada carga cuenta como vista,
  * con el dominio de la web que la muestra (cabecera Referer) y nada más.
  */
@@ -32,45 +35,44 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   void logBadge(slug, "view", hostOf(req.headers.get("referer")));
 
   const score = c.overall == null ? null : c.overall.toLocaleString(lang === "es" ? "es-ES" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  // Escala de la etiqueta energética: 5 bandas, de verde (5) a rojo (1).
-  const BANDS = [
-    { n: 5, color: "#00A651", w: 70 },
-    { n: 4, color: "#8CC63F", w: 92 },
-    { n: 3, color: "#FFD100", w: 114 },
-    { n: 2, color: "#F7941D", w: 136 },
-    { n: 1, color: "#ED1C24", w: 158 },
-  ];
-  const band = c.overall == null ? null : Math.min(5, Math.max(1, Math.round(c.overall)));
-  const tone = BANDS.find((b) => b.n === band)?.color ?? "#F2EADB";
+  const strong = await bestPillar(slug);
   const sans = "Helvetica, Arial, sans-serif";
   const serif = "Georgia, 'Times New Roman', serif";
-  const rows = BANDS.map((b, i) => {
-    const y = 70 + i * 19;
-    const on = b.n === band;
-    return `<g>
-      <path d="M18 ${y} h${b.w} l8 8 l-8 8 h-${b.w} z" fill="${b.color}"/>
-      <text x="26" y="${y + 12}" font-family="${sans}" font-size="11" font-weight="700" fill="${b.n === 5 || b.n === 1 ? "#FFFFFF" : "#0F172A"}">${b.n}</text>
-      ${on ? `<path d="M${b.w + 32} ${y + 8} l12 -8 v16 z" fill="#F2EADB"/><path d="M${b.w + 44} ${y + 4} h14 v8 h-14 z" fill="#F2EADB"/>` : ""}
-    </g>`;
+  const fmt1 = (v: number) => v.toLocaleString(lang === "es" ? "es-ES" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // Cinco carriles, uno por pilar, con su nombre dentro, al estilo de la etiqueta
+  // energética. Solo se rellena el pilar en el que destaca la empresa; los demás
+  // quedan vacíos (Give-to-Get).
+  const TRACK_X = 18, TRACK_W = 188;
+  const rows = PILLAR_ORDER.map((key, i) => {
+    const y = 62 + i * 21;
+    const on = strong?.pillar === key;
+    const arrow = (width: number) => `M${TRACK_X} ${y} h${width} l8 8.5 l-8 8.5 h-${width} z`;
+    const fill = on ? Math.max(70, (strong!.value / 5) * TRACK_W) : 0;
+    return `<path d="${arrow(TRACK_W)}" fill="#1FB2AA" fill-opacity=".12" stroke="#1FB2AA" stroke-opacity=".35"/>
+    ${on ? `<path d="${arrow(fill)}" fill="url(#qv)"/>
+    <text x="${fill > TRACK_W - 34 ? TRACK_X + fill - 4 : TRACK_X + fill + 14}" y="${y + 12.5}" text-anchor="${fill > TRACK_W - 34 ? "end" : "start"}" font-family="${sans}" font-size="11" font-weight="700" fill="#F2EADB">${esc(fmt1(strong!.value))}</text>` : ""}
+    <text x="${TRACK_X + 9}" y="${y + 12.5}" font-family="${sans}" font-size="11" font-weight="700" fill="#FF4FA3">${esc(t.names[key])}</text>`;
   }).join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200" role="img" aria-label="${esc(`Quintaval · ${c.name}${score ? ` · ${score} ${t.of5}` : ""}`)}">
-  <rect width="360" height="200" rx="18" fill="#0F172A"/>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180" role="img" aria-label="${esc(`Quintaval · ${c.name}${score ? ` · ${score} ${t.of5}` : ""}`)}">
+  <defs><linearGradient id="qv" x1="0" x2="1"><stop offset="0" stop-color="#0B625D"/><stop offset="1" stop-color="#1FB2AA"/></linearGradient></defs>
+  <rect width="360" height="180" rx="18" fill="#0F172A"/>
   <g transform="translate(18 14)">
     <circle cx="8" cy="8" r="6.5" fill="none" stroke="#1FB2AA" stroke-width="3"/>
     <path d="M12.6 12.6 L18 18" stroke="#FF4FA3" stroke-width="3.2" stroke-linecap="round"/>
     <text x="26" y="13" font-family="${serif}" font-size="15" fill="#F2EADB">Quintaval</text>
   </g>
   <text x="342" y="27" text-anchor="end" font-family="${sans}" font-size="11" fill="#F2EADB" fill-opacity=".7">${esc(score ? t.votes(c.votes) : t.none)}</text>
-  <text x="18" y="56" font-family="${sans}" font-size="15" font-weight="700" fill="#F2EADB">${esc(cut(c.name, 34))}</text>
+  <text x="18" y="50" font-family="${sans}" font-size="15" font-weight="700" fill="#F2EADB">${esc(cut(c.name, 34))}</text>
   ${rows}
   ${score
-    ? `<text x="342" y="118" text-anchor="end" font-family="${serif}" font-size="56" font-weight="700" fill="${tone}">${esc(score)}</text>
-  <text x="342" y="142" text-anchor="end" font-family="${sans}" font-size="12" fill="#F2EADB" fill-opacity=".75">${esc(t.of5)}</text>`
-    : `<text x="342" y="125" text-anchor="end" font-family="${serif}" font-size="40" fill="#F2EADB">—</text>`}
-  <text x="342" y="166" text-anchor="end" font-family="${sans}" font-size="10.5" font-weight="700" fill="#1FB2AA">${esc(t.cta)} →</text>
-  <line x1="18" y1="174" x2="342" y2="174" stroke="#F2EADB" stroke-opacity=".15"/>
-  <text x="180" y="190" text-anchor="middle" font-family="${sans}" font-size="10" font-weight="700" fill="#FF4FA3">${esc(t.pillars)}</text>
+    ? `<text x="342" y="98" text-anchor="end" font-family="${serif}" font-size="54" font-weight="700" fill="#FF4FA3">${esc(score)}</text>
+  <text x="342" y="124" text-anchor="end" font-family="${sans}" font-size="12" fill="#F2EADB" fill-opacity=".75">${esc(t.of5)}</text>`
+    : `<text x="342" y="104" text-anchor="end" font-family="${serif}" font-size="40" fill="#F2EADB">—</text>`}
+  <g transform="translate(222 138)">
+    <rect width="120" height="28" rx="14" fill="#1FB2AA"/>
+    <text x="60" y="18" text-anchor="middle" font-family="${sans}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(t.cta)}</text>
+  </g>
 </svg>`;
   return new Response(svg, {
     headers: {

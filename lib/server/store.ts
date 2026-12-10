@@ -9,6 +9,7 @@ import {
   UNPROVEN_WEIGHT,
   type CompanyDetail,
   type PillarChampion,
+  type PillarKey,
   type PillarScores,
   type ProofKind,
   type PublicCompany,
@@ -224,6 +225,21 @@ class Store {
       locked: false,
       scores: Object.fromEntries(PILLARS.map(({ key }) => [key, round2(c.sums[key] / c.weight)])) as PillarScores,
     };
+  }
+
+  /**
+   * Pilar en el que destaca una empresa (para su etiqueta). Solo con los votos
+   * mínimos de la Bolsa, igual que «Mejor posicionadas». El resto sigue siendo Give-to-Get.
+   */
+  bestPillar(slug: string): { pillar: PillarKey; value: number } | null {
+    const c = [...this.companies.values()].find((x) => x.slug === slug);
+    if (!c || c.votes < MIN_PUBLIC_VOTES || c.weight <= 0) return null;
+    let best: { pillar: PillarKey; value: number } | null = null;
+    for (const { key } of PILLARS) {
+      const v = round2(c.sums[key] / c.weight);
+      if (!best || v > best.value) best = { pillar: key, value: v };
+    }
+    return best;
   }
 
   /** Campeonas por pilar entre las empresas de la Bolsa (de un país o de todos). */

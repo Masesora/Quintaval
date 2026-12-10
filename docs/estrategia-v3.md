@@ -46,4 +46,4 @@ Reparto: Maite (dominio, marca, consulta legal, cuentas, nicho y primeros votos)
 - El pilar «Compensación» pasa a llamarse **Retribución** en español (en inglés sigue «Pay»). Los pilares nunca se abrevian.
 - Fiabilidad de los votos: cerrado. Cualquier voto cuenta; la prueba de empleo pesa 10 veces más. Sin medidas extra.
 - MiroFish: no sirve para medir comportamiento real. No se repite hasta tener datos reales; la validación es la etapa D.
-- La etiqueta muestra solo la nota global y los votos; las notas por pilar siguen siendo Give-to-Get. Pendiente de decidir si la etiqueta revela el pilar fuerte de la empresa, como hace «Mejor posicionadas».
+- Etiqueta: cinco carriles con el nombre de cada pilar en rosa; solo se rellena el pilar en el que destaca la empresa (con los votos mínimos de la Bolsa), como «Mejor posicionadas». El resto sigue siendo Give-to-Get. Nota global en rosa y botón «¿Trabajas aquí? Valora» en turquesa.

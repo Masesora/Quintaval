@@ -1,4 +1,6 @@
 import "server-only";
+import type { PillarKey } from "@/lib/domain";
+import { store } from "@/lib/server/store";
 
 export type BadgeKind = "view" | "click" | "vote";
 
@@ -40,5 +42,26 @@ export async function logBadge(slug: string, kind: BadgeKind, host: string): Pro
     });
   } catch {
     /* la medición nunca rompe la etiqueta */
+  }
+}
+
+/** Pilar en el que destaca la empresa (o null si no llega a los votos de la Bolsa). */
+export async function bestPillar(slug: string): Promise<{ pillar: PillarKey; value: number } | null> {
+  if (!SUPA_URL || !SUPA_ANON) return store.bestPillar(slug);
+  try {
+    const res = await fetch(`${SUPA_URL}/rest/v1/rpc/company_best_pillar`, {
+      method: "POST",
+      headers: {
+        apikey: SUPA_ANON, Authorization: `Bearer ${SUPA_ANON}`,
+        "Content-Type": "application/json", "Content-Profile": "app", "Accept-Profile": "app",
+      },
+      body: JSON.stringify({ p_slug: slug }),
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return null;
+    const row = ((await res.json()) as { pillar: PillarKey; value: number }[])[0];
+    return row ? { pillar: row.pillar, value: Number(row.value) } : null;
+  } catch {
+    return null;
   }
 }

@@ -42,3 +42,23 @@ revoke all on function app.log_badge_event(text, text, text) from public;
 grant execute on function app.log_badge_event(text, text, text) to anon, authenticated;
 revoke all on function app.badge_summary(text, int) from public;
 grant execute on function app.badge_summary(text, int) to service_role;
+
+-- Pilar en el que destaca una empresa, para su etiqueta. Solo con los votos
+-- mínimos de la Bolsa, como «Mejor posicionadas». El resto sigue siendo Give-to-Get.
+create or replace function app.company_best_pillar(p_slug text)
+returns table (pillar text, value numeric)
+language sql stable security definer set search_path = '' as $$
+  select v.key, v.value
+    from app.companies c
+    cross join lateral (values
+      ('compensation', c.avg_compensation), ('balance', c.avg_balance),
+      ('leadership', c.avg_leadership), ('culture', c.avg_culture), ('growth', c.avg_growth)
+    ) as v(key, value)
+   where c.slug = p_slug
+     and c.votes_count >= private.setting('min_public_votes')
+     and v.value is not null
+   order by v.value desc
+   limit 1
+$$;
+revoke all on function app.company_best_pillar(text) from public;
+grant execute on function app.company_best_pillar(text) to anon, authenticated;
