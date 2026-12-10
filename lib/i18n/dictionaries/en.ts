@@ -14,6 +14,7 @@ const en: Dictionary = {
   nav: { rate: "Rate my employer", compare: "Compare", language: "Language", rateShort: "RATE", bolsa: "Market", search: "Search", duel: "Duel" },
   hero: {
     tickerWeek: "in 7 days",
+    tickerEmpty: "No moves yet. The first vote opens the session.",
     tickerVote: "new vote",
     badge: "Every vote comes with proof of employment",
     eyebrow: "THE SCORE FROM PEOPLE WHO WORK OR WORKED THERE",
@@ -59,7 +60,7 @@ const en: Dictionary = {
     live: "Live",
     connecting: "Connecting…",
     empty: "No results with these filters.",
-    emptyLaunch: "No company has 5 votes yet, which is what it takes to be listed. The ones that already have votes are below.",
+    emptyLaunch: "No company has 5 votes yet, which is what it takes to be listed. The closest ones are shown above.",
     retry: "Try again",
     footer: "{votes} votes · {companies} listed companies · ISIC Rev.4 classification",
     bayesNote:

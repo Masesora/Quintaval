@@ -54,3 +54,7 @@
   .qv-noscroll { scrollbar-width: none; }
   .qv-noscroll::-webkit-scrollbar { display: none; }
 }
+
+/* Las bandas a sangre (mx-[calc(50%-50vw)]) miden 100vw, que incluye la barra de
+   desplazamiento: sin esto aparece un desplazamiento horizontal en ordenador. */
+html, body { overflow-x: clip; }

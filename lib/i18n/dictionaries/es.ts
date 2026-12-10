@@ -12,6 +12,7 @@ const es = {
   nav: { rate: "Valorar mi empresa", compare: "Comparar", language: "Idioma", rateShort: "VALORAR", bolsa: "Bolsa", search: "Buscar", duel: "Duelo" },
   hero: {
     tickerWeek: "en 7 días",
+    tickerEmpty: "Aún no hay movimientos. El primer voto abre la sesión.",
     tickerVote: "nuevo voto",
     badge: "Cada voto, con prueba de empleo",
     eyebrow: "LA NOTA DE QUIENES TRABAJAN O TRABAJARON ALLÍ",
@@ -57,7 +58,7 @@ const es = {
     live: "En vivo",
     connecting: "Conectando…",
     empty: "Sin resultados con estos filtros.",
-    emptyLaunch: "Todavía ninguna empresa tiene 5 votos, que es lo que hace falta para cotizar en la Bolsa. Las que ya tienen votos están debajo.",
+    emptyLaunch: "Todavía ninguna empresa tiene 5 votos, que es lo que hace falta para cotizar en la Bolsa. Las que están más cerca aparecen arriba.",
     retry: "Reintentar",
     footer: "{votes} votos · {companies} empresas cotizan · Clasificación ISIC Rev.4",
     bayesNote:

@@ -46,7 +46,8 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
         <span className="relative z-10 flex shrink-0 items-center gap-1.5 bg-brand-vivid pl-4 pr-3 font-bold tracking-[0.14em] text-ink sm:pl-8">
           <span className={cn("h-2 w-2 rounded-full bg-accent ring-2 ring-ink/15", live && "qv-dot")} aria-hidden />{t.hero.live}
         </span>
-        <div className="min-w-0 flex-1 overflow-hidden" aria-hidden>
+        <div className="min-w-0 flex-1 overflow-hidden" aria-hidden={tape.length > 0}>
+          {tape.length === 0 && <span className="pl-1 text-ink/70">{t.hero.tickerEmpty}</span>}
           {tape.length > 0 && (
             <div className="qv-ticker flex w-max gap-7 whitespace-nowrap">
               {[...tape, ...tape].map((c, i) => (
