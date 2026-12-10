@@ -5,10 +5,10 @@ import { useI18n } from "@/components/i18n-provider";
 import { RankingPanel } from "@/components/ranking-panel";
 import type { HomeData } from "@/lib/server/public-company";
 
-/** Nombres de ejemplo que el buscador escribe solo mientras nadie teclea. */
+/** Empresas reales del directorio que el buscador escribe solo mientras nadie teclea. */
 const SAMPLES: Record<string, string[]> = {
-  es: ["Brisa Software", "Hoteles Faro", "Logística Norte", "Clínica Mar Azul"],
-  en: ["Brisa Software", "Hoteles Faro", "Logística Norte", "Clínica Mar Azul"],
+  es: ["Zara", "Telefónica", "Iberia", "Banco Santander", "Mapfre"],
+  en: ["Zara", "Telefónica", "Iberia", "Banco Santander", "Mapfre"],
 };
 
 function useTypewriter(words: string[], enabled: boolean) {
@@ -44,7 +44,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
 
   return (
     <>
-      <section className="mx-[calc(50%-50vw)] flex min-h-[calc(100svh-9rem)] flex-col justify-center bg-ink px-4 pb-10 pt-8 text-background">
+      <section className="mx-[calc(50%-50vw)] flex min-h-[calc(100svh-3.5rem)] flex-col bg-ink px-4 pb-32 pt-[12svh] text-background">
         <div className="mx-auto w-full max-w-3xl">
           <p className="qv-up text-xs font-semibold tracking-[0.18em] text-background/65">{t.hero.eyebrow}</p>
           <h1 className="qv-up mt-3 font-serif text-[4.2rem] font-normal leading-[0.9] tracking-[-0.04em] [animation-delay:.12s] sm:text-[6rem]">
