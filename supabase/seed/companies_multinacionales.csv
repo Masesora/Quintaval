@@ -1,0 +1,727 @@
+country_iso2,tax_id,legal_name,display_name,sector,aliases,domain,employees,wikidata,source_url
+CN,3003004HNTGCYVG6A618,China National Petroleum Corporation,China National Petroleum Corporation,B,CHINA NATIONAL PETROLEUM CORPORATION,cnpc.com.cn,1589508,Q588786,https://www.wikidata.org/wiki/Q588786
+CN,300300SRCLQKVTFFOM15,State Grid Corporation of China,State Grid Corporation of China,D,STATE GRID CORPORATION OF CHINA,sgcc.com.cn,1581000,Q209078,https://www.wikidata.org/wiki/Q209078
+US,ZXTILKJKG63JELOEG630,"Amazon.com, Inc.","Amazon.com, Inc.",G,"AMAZON|AMAZON.COM, INC.",amazon.com,1500000,Q3884,https://www.wikidata.org/wiki/Q3884
+IE,5493000EWHDSR3MZWH98,Accenture,Accenture,J,ACCENTURE,accenture.com,779000,Q338825,https://www.wikidata.org/wiki/Q338825
+CN,5299005557VL7ULJ7A69,BYD,BYD,C,BYD,bydglobal.com,703500,Q2608329,https://www.wikidata.org/wiki/Q2608329
+DE,529900NNUPAGGOMPXZ31,Grupo Volkswagen,Grupo Volkswagen,C,GRUPO VOLKSWAGEN|VOLKSWAGEN GROUP,volkswagenag.com,672800,Q156578,https://www.wikidata.org/wiki/Q156578
+IN,WD:Q13227919,Tata Consultancy Services,Tata Consultancy Services,J,TATA CONSULTANCY SERVICES,tcs.com,600000,Q13227919,https://www.wikidata.org/wiki/Q13227919
+DE,WD:Q489815,DHL,DHL,H,DHL,dhl.com,590000,Q489815,https://www.wikidata.org/wiki/Q489815
+DE,8ER8GIG7CSMVD8VUFE78,Deutsche Post AG,Deutsche Post AG,H,DEUTSCHE POST AG|DHL GROUP,dpdhl.com,547692,Q157645,https://www.wikidata.org/wiki/Q157645
+CN,WD:Q2667719,China Aviation Industry Corporation,China Aviation Industry Corporation,C,"AVIATION INDUSTRY CORPORATION OF CHINA, LTD.|CHINA AVIATION INDUSTRY CORPORATION",en.avic.com,535942,Q2667719,https://www.wikidata.org/wiki/Q2667719
+CN,529900RPY4YG47TRSV05,PetroChina,PetroChina,B,PETROCHINA|PETROCHINA COMPANY LIMITED,petrochinaintl.com.hk,521566,Q503182,https://www.wikidata.org/wiki/Q503182
+CN,549300E7TSGLCOVSY746,Banco Agrícola de China,Banco Agrícola de China,K,AGRICULTURAL BANK OF CHINA|BANCO AGRÍCOLA DE CHINA,abchina.com,503082,Q26298,https://www.wikidata.org/wiki/Q26298
+DK,213800W6DPUGWBGTD766,ISS A/S,ISS A/S,N,ISS A/S,issworld.com,471056,Q689791,https://www.wikidata.org/wiki/Q689791
+RU,213800FD9J2IHTA7YX78,Gazprom,Gazprom,B,GAZPROM,gazprom.ru,466000,Q102673,https://www.wikidata.org/wiki/Q102673
+BM,2138009KENVUNWOLPK41,Jardine Matheson,Jardine Matheson,K,JARDINE MATHESON,jardines.com,464000,Q1683452,https://www.wikidata.org/wiki/Q1683452
+US,6CPEOKI6OYJ13Q6O7870,Kroger,Kroger,G,KROGER,kroger.com,453000,Q153417,https://www.wikidata.org/wiki/Q153417
+IN,WD:Q3519720,India Post,India Post,H,INDIA POST,indiapost.gov.in,448840,Q3519720,https://www.wikidata.org/wiki/Q3519720
+DE,WD:Q712034,Grupo Schwarz,Grupo Schwarz,H,GRUPO SCHWARZ|SCHWARZ GROUP,gruppe.schwarz,442000,Q712034,https://www.wikidata.org/wiki/Q712034
+CN,5493002ERZU2K9PZDL40,Banco Industrial y Comercial de China Limited,Banco Industrial y Comercial de China Limited,K,BANCO INDUSTRIAL Y COMERCIAL DE CHINA LIMITED|INDUSTRIAL AND COMMERCIAL BANK OF CHINA,icbc.com.cn,439787,Q26463,https://www.wikidata.org/wiki/Q26463
+US,D01LMJZU09ULLNCY6Z23,United Parcel Service,United Parcel Service,H,UNITED PARCEL SERVICE,ups.com,434000,Q155026,https://www.wikidata.org/wiki/Q155026
+GB,2138002P5RNKC5W2JZ46,Tesco,Tesco,G,TESCO,tescoplc.com,423092,Q487494,https://www.wikidata.org/wiki/Q487494
+CN,529900DO9BYZ7VA3K502,Yum China,Yum China,I,YUM CHINA,yumchina.com,420000,Q30645592,https://www.wikidata.org/wiki/Q30645592
+DE,529900F0LT5OP4SV6122,Robert Bosch GmbH,Robert Bosch GmbH,C,ROBERT BOSCH|ROBERT BOSCH GMBH,bosch.com,413000,Q234021,https://www.wikidata.org/wiki/Q234021
+DE,WD:Q701755,Edeka,Edeka,G,EDEKA,edeka.de,413000,Q701755,https://www.wikidata.org/wiki/Q701755
+US,8WDDFXB5T1Z6J0XC1L66,Target Corporation,Target Corporation,G,TARGET CORPORATION,target.com,400000,Q1046951,https://www.wikidata.org/wiki/Q1046951
+US,WD:Q1759032,R. J. Reynolds Tobacco Company,R. J. Reynolds Tobacco Company,C,R. J. REYNOLDS TOBACCO COMPANY,rjrt.com,400000,Q1759032,https://www.wikidata.org/wiki/Q1759032
+US,549300E707U7WNPZN687,FedEx,FedEx,H,FEDEX,fedex.com,400000,Q459477,https://www.wikidata.org/wiki/Q459477
+CN,WD:Q7390019,SF Express,SF Express,H,SF EXPRESS,sf-express.com,400000,Q7390019,https://www.wikidata.org/wiki/Q7390019
+US,QEKMOTMBBKA8I816DO57,The Home Depot,The Home Depot,G,THE HOME DEPOT,homedepot.com,400000,Q864407,https://www.wikidata.org/wiki/Q864407
+RU,213800J17UJJJDGUVF56,X5 Retail Group,X5 Retail Group,G,X5 RETAIL GROUP,x5.ru,372200,Q258748,https://www.wikidata.org/wiki/Q258748
+CN,WD:Q26299,Banco de Construcción de China,Banco de Construcción de China,K,BANCO DE CONSTRUCCIÓN DE CHINA|CHINA CONSTRUCTION BANK,en.ccb.com,369183,Q26299,https://www.wikidata.org/wiki/Q26299
+CN,300300IP9S6FHQPKRN68,Ping An Insurance,Ping An Insurance,K,PING AN INSURANCE,pingan.com,362035,Q1256188,https://www.wikidata.org/wiki/Q1256188
+US,5493000C01ZX7D35SD85,Berkshire Hathaway,Berkshire Hathaway,K,BERKSHIRE HATHAWAY,berkshirehathaway.com,360000,Q217583,https://www.wikidata.org/wiki/Q217583
+JP,5493006W3QUS5LMH6R84,Toyota,Toyota,C,TOYOTA,global.toyota,359542,Q53268,https://www.wikidata.org/wiki/Q53268
+US,VGRQXHF3J8VDLUA7XE92,IBM,IBM,J,IBM,ibm.com,352600,Q37156,https://www.wikidata.org/wiki/Q37156
+US,5493006IEVQEFQO40L83,Cognizant,Cognizant,J,COGNIZANT|COGNIZANT TECHNOLOGY SOLUTIONS,cognizant.com,351600,Q1107035,https://www.wikidata.org/wiki/Q1107035
+CN,529900A2OB24EZ5B3J19,Sinopec,Sinopec,B,SINOPEC,sinopechongkong.com,351019,Q831445,https://www.wikidata.org/wiki/Q831445
+JP,WD:Q183275,Mitsubishi,Mitsubishi,C,MITSUBISHI,mitsubishi.com,350000,Q183275,https://www.wikidata.org/wiki/Q183275
+RU,253400JT3MQWNDKMJE44,Rosneft,Rosneft,B,ROSNEFT,rosneft.com,334600,Q1141123,https://www.wikidata.org/wiki/Q1141123
+US,3C7474T6CDKPR9K6YT90,GE Aerospace,GE Aerospace,C,GE AEROSPACE,geaerospace.com,333000,Q1485061,https://www.wikidata.org/wiki/Q1485061
+DE,529900ZZVLZ93I1AW009,Siemens AG,Siemens AG,J,SIEMENS|SIEMENS AG,siemens.com,320000,Q81230,https://www.wikidata.org/wiki/Q81230
+DE,XDFJ0CYCOO1FXRFTQS51,Fresenius,Fresenius,Q,FRESENIUS|FRESENIUS SE & CO. KGAA,fresenius.de,316920,Q705361,https://www.wikidata.org/wiki/Q705361
+US,29DX7H14B9S6O3FD6V18,Costco,Costco,G,COSTCO,costco.com,316000,Q715583,https://www.wikidata.org/wiki/Q715583
+CN,54930053HGCFWVHYZX42,Banco de China,Banco de China,K,BANCO DE CHINA|BANK OF CHINA,boc.cn,310042,Q790068,https://www.wikidata.org/wiki/Q790068
+CN,WD:Q1073540,China Telecom,China Telecom,J,CHINA TELECOM|CHINA TELECOMMUNICATIONS CORPORATION,ctexcel.com,309799,Q1073540,https://www.wikidata.org/wiki/Q1073540
+US,FJSUNZKFNQ5YPJ5OT455,PepsiCo,PepsiCo,C,PEPSICO,pepsico.com,309000,Q334800,https://www.wikidata.org/wiki/Q334800
+US,549300EJG376EN5NQE29,CVS Health,CVS Health,G,CVS HEALTH,cvshealth.com,300000,Q624375,https://www.wikidata.org/wiki/Q624375
+RU,WD:Q940518,Magnit,Magnit,G,MAGNIT,magnit.ru,297746,Q940518,https://www.wikidata.org/wiki/Q940518
+GB,WD:Q488048,PricewaterhouseCoopers,PricewaterhouseCoopers,M,PRICEWATERHOUSECOOPERS,pwc.com,295371,Q488048,https://www.wikidata.org/wiki/Q488048
+HK,2549006I3Q3M98KHOT11,CITIC Limited,CITIC Limited,C,CITIC LIMITED,citic.com,287910,Q1023763,https://www.wikidata.org/wiki/Q1023763
+JP,549300T6IPOCDWLKC615,Hitachi,Hitachi,C,HITACHI,hitachi.com,287901,Q53238,https://www.wikidata.org/wiki/Q53238
+UA,WD:Q4370821,Planta de procesamiento y minería de Poltava,Planta de procesamiento y minería de Poltava,B,PLANTA DE PROCESAMIENTO Y MINERÍA DE POLTAVA|POLTAVA MINING AND PROCESSING PLANT,ferrexpo.ua,286705,Q4370821,https://www.wikidata.org/wiki/Q4370821
+CN,WD:Q979615,China Railway Group Limited,China Railway Group Limited,F,CHINA RAILWAY GROUP LIMITED,crec.cn,283637,Q979615,https://www.wikidata.org/wiki/Q979615
+IN,WD:Q4982025,BSNL Móvil,BSNL Móvil,J,BSNL MOBILE|BSNL MÓVIL,bsnl.co.in,281635,Q4982025,https://www.wikidata.org/wiki/Q4982025
+RU,549300WE6TAF5EEWQS81,Sberbank,Sberbank,K,SBERBANK,sberbank.ru,281000,Q205012,https://www.wikidata.org/wiki/Q205012
+CN,WD:Q24834296,China Telecom,China Telecom,J,CHINA TELECOM,chinatelecom-h.com,280747,Q24834296,https://www.wikidata.org/wiki/Q24834296
+DE,WD:Q2307760,Sparkassen-Finanzgruppe,Sparkassen-Finanzgruppe,K,SPARKASSEN-FINANZGRUPPE,dsgv.de,280500,Q2307760,https://www.wikidata.org/wiki/Q2307760
+US,8I5DZWZKVSZI1NUHU748,JP Morgan Chase,JP Morgan Chase,K,JP MORGAN CHASE|JPMORGAN CHASE,jpmorganchase.com,271025,Q192314,https://www.wikidata.org/wiki/Q192314
+CH,KY37LUS27QQX7BB93L28,Nestlé,Nestlé,C,NESTLÉ,nestle.com,270000,Q160746,https://www.wikidata.org/wiki/Q160746
+KZ,WD:Q4407014,Samruk-Kazyna,Samruk-Kazyna,H,SAMRUK-KAZYNA,sk.kz,262200,Q4407014,https://www.wikidata.org/wiki/Q4407014
+RU,WD:Q514140,Rosátom,Rosátom,D,ROSATOM|ROSÁTOM,rosatom.ru,256600,Q514140,https://www.wikidata.org/wiki/Q514140
+CN,5493001NTNQJDH60PM02,alibaba.com,alibaba.com,G,ALIBABA GROUP|ALIBABA.COM,alibabagroup.com,251462,Q1359568,https://www.wikidata.org/wiki/Q1359568
+US,WD:Q2831861,Albertsons,Albertsons,G,ALBERTSONS,albertsonscompanies.com,250000,Q2831861,https://www.wikidata.org/wiki/Q2831861
+RU,WD:Q3063197,FGC UES,FGC UES,D,FGC UES,fsk-ees.ru,230000,Q3063197,https://www.wikidata.org/wiki/Q3063197
+US,INR2EJN1ERAN0W5ZP974,Microsoft,Microsoft,J,MICROSOFT,microsoft.com,228000,Q2283,https://www.wikidata.org/wiki/Q2283
+FR,213800WFQ334R8UXUG83,Vinci,Vinci,F,VINCI,vinci.com,222397,Q1475312,https://www.wikidata.org/wiki/Q1475312
+GB,MLU0ZO3ML4LN2LL2TL39,HSBC,HSBC,K,HSBC,hsbc.com,219697,Q190464,https://www.wikidata.org/wiki/Q190464
+US,6SHGI4ZSSLCXXQSBB395,Citigroup,Citigroup,K,CITIGROUP,citigroup.com,219000,Q219508,https://www.wikidata.org/wiki/Q219508
+FR,IOG4E947OATN0KJYSD45,LVMH,LVMH,G,LVMH,lvmh.com,215000,Q504998,https://www.wikidata.org/wiki/Q504998
+US,9DJT3UXIJIZJI4WXO774,Bank of America,Bank of America,K,BANK OF AMERICA,bankofamerica.com,213000,Q487907,https://www.wikidata.org/wiki/Q487907
+US,E1OI0SEUGJMPPTKRDD35,Walgreens,Walgreens,G,WALGREENS,walgreens.com,210500,Q1591889,https://www.wikidata.org/wiki/Q1591889
+IN,5493001JZ37UBBZF6L49,Banco estatal de India,Banco estatal de India,K,BANCO ESTATAL DE INDIA|STATE BANK OF INDIA,sbi.bank.in,209567,Q1340361,https://www.wikidata.org/wiki/Q1340361
+US,WD:Q56324202,Hemisphere Media Group,Hemisphere Media Group,J,HEMISPHERE MEDIA GROUP,hemispheretv.com,208064,Q56324202,https://www.wikidata.org/wiki/Q56324202
+CN,30030001QBC7EXJJGT71,SAIC Motor,SAIC Motor,C,SAIC MOTOR,saicmotor.com,204815,Q910401,https://www.wikidata.org/wiki/Q910401
+CN,WD:Q1538336,Norinco,Norinco,C,CHINA NORTH INDUSTRIES GROUP CORPORATION LIMITED|NORINCO,norincogroup.com.cn,204378,Q1538336,https://www.wikidata.org/wiki/Q1538336
+JP,549300P7ZYCQJ36CCS16,Honda,Honda,C,HONDA,global.honda,204035,Q9584,https://www.wikidata.org/wiki/Q9584
+US,529900PH4ZGUH2MNEU89,HCA Corporation,HCA Corporation,Q,HCA CORPORATION|HCA HEALTHCARE,careers.hcahealthcare.com,204000,Q1630431,https://www.wikidata.org/wiki/Q1630431
+DE,529900A7YD9C0LLXM621,Continental AG,Continental AG,C,CONTINENTAL AG,continental.com,202763,Q163241,https://www.wikidata.org/wiki/Q163241
+US,549300Z40J86GGSTL398,AT&T,AT&T,H,AT&T,att.com,202600,Q35476,https://www.wikidata.org/wiki/Q35476
+US,549300GZKULIZ0WOW665,The Walt Disney Company,The Walt Disney Company,J,THE WALT DISNEY COMPANY,disney.com,201000,Q7414,https://www.wikidata.org/wiki/Q7414
+IN,335800TYLGG93MM7PR89,Infosys,Infosys,J,INFOSYS|INFOSYS LIMITED,infosys.com,200364,Q26989,https://www.wikidata.org/wiki/Q26989
+CH,WD:Q136406124,MSC Group,MSC Group,H,MSC GROUP,mscgroup.com,200000,Q136406124,https://www.wikidata.org/wiki/Q136406124
+DZ,WD:Q1090717,Sonatrach,Sonatrach,B,SONATRACH,sonatrach.com,200000,Q1090717,https://www.wikidata.org/wiki/Q1090717
+US,UE2136O97NLB5BYP9H04,McDonald's,McDonald's,I,MCDONALD'S,mcdonalds.com,200000,Q38076,https://www.wikidata.org/wiki/Q38076
+DE,549300V9QSIG4WX4GJ96,Deutsche Telekom,Deutsche Telekom,J,DEUTSCHE TELEKOM,telekom.com,199652,Q9396,https://www.wikidata.org/wiki/Q9396
+CN,300300G4NLFHF8PDPY52,Huawei,Huawei,J,HUAWEI,huawei.com,197000,Q160120,https://www.wikidata.org/wiki/Q160120
+JP,WD:Q6584353,Yamato Transport,Yamato Transport,H,YAMATO TRANSPORT,kuronekoyamato.co.jp,191172,Q6584353,https://www.wikidata.org/wiki/Q6584353
+US,5493006MHB84DD0ZWV18,Alphabet Inc.,Alphabet Inc.,J,ALPHABET INC.,abc.xyz,190234,Q20800404,https://www.wikidata.org/wiki/Q20800404
+CN,WD:Q2609533,Midea Group,Midea Group,C,MIDEA|MIDEA GROUP,midea.com,190000,Q2609533,https://www.wikidata.org/wiki/Q2609533
+MX,WD:Q482267,América Móvil,América Móvil,J,AMÉRICA MÓVIL,americamovil.com,189448,Q482267,https://www.wikidata.org/wiki/Q482267
+US,20S05OYHG0MQM4VUIC57,Ford Motor Company,Ford Motor Company,C,FORD MOTOR COMPANY,ford.com,186000,Q44294,https://www.wikidata.org/wiki/Q44294
+JP,254900GE1G59KGWPHX32,Panasonic Holdings Corporation,Panasonic Holdings Corporation,J,PANASONIC HOLDINGS CORPORATION,holdings.panasonic,183685,Q53247,https://www.wikidata.org/wiki/Q53247
+US,549300HVGPK36ICB0B89,Hilton Worldwide,Hilton Worldwide,I,HILTON WORLDWIDE,hilton.com,182000,Q1057464,https://www.wikidata.org/wiki/Q1057464
+US,I07WOS4YJ0N7YRFE7309,Raytheon Technologies Corporation,Raytheon Technologies Corporation,C,RAYTHEON TECHNOLOGIES CORPORATION|RTX,rtx.com,182000,Q89368734,https://www.wikidata.org/wiki/Q89368734
+DE,529900EW0ZH7KAZ11H71,Lidl,Lidl,G,LIDL,lidl.de,178741,Q151954,https://www.wikidata.org/wiki/Q151954
+SE,529900O5RR7R39FRDM42,H&M,H&M,G,H&M,www2.hm.com,177000,Q188326,https://www.wikidata.org/wiki/Q188326
+IN,WD:Q631047,HDFC Bank,HDFC Bank,K,HDFC BANK,hdfc.bank.in,177000,Q631047,https://www.wikidata.org/wiki/Q631047
+US,529900NZQ81TIOW3CW52,"Macy's, Inc.","Macy's, Inc.",G,"MACY'S, INC.",macysinc.com,175000,Q5479360,https://www.wikidata.org/wiki/Q5479360
+FR,NFONVGN05Z0FMN5PEC35,Saint-Gobain,Saint-Gobain,C,SAINT-GOBAIN,saint-gobain.com,171000,Q678565,https://www.wikidata.org/wiki/Q678565
+US,RVHJWBXLJ1RFUBSY1F30,Boeing,Boeing,C,BOEING,boeing.com,171000,Q66,https://www.wikidata.org/wiki/Q66
+DE,WD:Q16968817,REWE,REWE,G,REWE,rewe.de,170000,Q16968817,https://www.wikidata.org/wiki/Q16968817
+CN,30030099HATQH2XC0B72,CRRC,CRRC,C,CRRC,crrcgc.cc,168600,Q19840026,https://www.wikidata.org/wiki/Q19840026
+DE,529900R27DL06UVNT076,Mercedes-Benz Group,Mercedes-Benz Group,C,MERCEDES-BENZ GROUP,group.mercedes-benz.com,168336,Q27530,https://www.wikidata.org/wiki/Q27530
+DE,549300UDG16DOYUPR330,thyssenkrupp,thyssenkrupp,C,THYSSENKRUPP|THYSSENKRUPP AG,thyssenkrupp.com,167961,Q137910,https://www.wikidata.org/wiki/Q137910
+US,HWUPKR0MPOU8FGXBT394,Apple Inc.,Apple Inc.,J,APPLE INC.,apple.com,167000,Q312,https://www.wikidata.org/wiki/Q312
+JP,529900JH1GSC035SSP77,Canon Inc.,Canon Inc.,C,CANON INC.,global.canon,165547,Q62621,https://www.wikidata.org/wiki/Q62621
+US,3E70L4WYANTIWWIPHC81,Dell,Dell,J,DELL,dell.com,165000,Q30873,https://www.wikidata.org/wiki/Q30873
+US,54930070NSV60J38I987,General Motors,General Motors,C,GENERAL MOTORS,gm.com,164000,Q81965,https://www.wikidata.org/wiki/Q81965
+US,1Z4GXXU7ZHVWFCD8TV52,Oracle Corporation,Oracle Corporation,J,ORACLE CORPORATION,oracle.com,162000,Q19900,https://www.wikidata.org/wiki/Q19900
+DE,5299000W0HB7SX4P4882,Mercedes-Benz,Mercedes-Benz,C,MERCEDES-BENZ|MERCEDES-BENZ AG,mercedes-benz.de,158000,Q76754241,https://www.wikidata.org/wiki/Q76754241
+DE,529900K9B0N5BT694847,Allianz SE,Allianz SE,K,ALLIANZ SE,allianz.com,157883,Q487292,https://www.wikidata.org/wiki/Q487292
+FR,MINO79WLOO247M1IL051,Airbus Group,Airbus Group,H,AIRBUS|AIRBUS GROUP,airbus.com,156921,Q2311,https://www.wikidata.org/wiki/Q2311
+CH,2138002658CPO9NBH955,Glencore,Glencore,K,GLENCORE,glencore.com,156468,Q169339,https://www.wikidata.org/wiki/Q169339
+US,QXZYQNMR4JZ5RIRN4T31,Cargill,Cargill,C,CARGILL,cargill.com,155000,Q1036056,https://www.wikidata.org/wiki/Q1036056
+FR,T2ZG1WRWZ4BUCMQL9224,Gap Inc.,Gap Inc.,G,GAP INC.,gapinc.com,152000,Q420822,https://www.wikidata.org/wiki/Q420822
+US,PBLD0EJDB5FWOLXP3B76,Wells Fargo,Wells Fargo,K,WELLS FARGO,wellsfargo.com,150500,Q744149,https://www.wikidata.org/wiki/Q744149
+CN,WD:Q4836868,BYD Electronic,BYD Electronic,C,BYD ELECTRONIC,electronics.byd.com,150300,Q4836868,https://www.wikidata.org/wiki/Q4836868
+FR,549300M3VH1A3ER1TB49,EssilorLuxottica,EssilorLuxottica,C,ESSILORLUXOTTICA,essilorluxottica.com,150000,Q56853086,https://www.wikidata.org/wiki/Q56853086
+BR,WD:Q97178896,Carrefour Brazil,Carrefour Brazil,G,CARREFOUR BRAZIL,grupocarrefourbrasil.com.br,150000,Q97178896,https://www.wikidata.org/wiki/Q97178896
+DE,YEH5ZCD6E441RHVHD759,BMW,BMW,C,BMW,bmw.com,149475,Q26678,https://www.wikidata.org/wiki/Q26678
+NL,549300TK7G7NZTVM1Z30,Unilever,Unilever,B,UNILEVER,unilever.com,148000,Q157062,https://www.wikidata.org/wiki/Q157062
+US,549300EAQH74YHD07T53,Flex LTD,Flex LTD,C,FLEX LTD|FLEX LTD.,flex.com,147979,Q1140680,https://www.wikidata.org/wiki/Q1140680
+CN,WD:Q11062219,China Railway Guangzhou Group,China Railway Guangzhou Group,H,CHINA RAILWAY GUANGZHOU GROUP,gzrailway.com.cn,147000,Q11062219,https://www.wikidata.org/wiki/Q11062219
+US,549300PMSTQITB1WHR43,Dollar Tree,Dollar Tree,G,DOLLAR TREE,dollartree.com,145000,Q5289230,https://www.wikidata.org/wiki/Q5289230
+RU,WD:Q1768969,Pyaterochka,Pyaterochka,G,PYATEROCHKA,5ka.ru,141200,Q1768969,https://www.wikidata.org/wiki/Q1768969
+GB,549300WHU4EIHRP28H10,Royal Bank of Scotland,Royal Bank of Scotland,K,ROYAL BANK OF SCOTLAND|THE ROYAL BANK OF SCOTLAND,rbs.co.uk,141000,Q160126,https://www.wikidata.org/wiki/Q160126
+US,54930043XZGB27CTOV49,Tesla,Tesla,C,TESLA,tesla.com,140473,Q478214,https://www.wikidata.org/wiki/Q478214
+UA,WD:Q4153473,DTEK,DTEK,D,DTEK,dtek.com,140000,Q4153473,https://www.wikidata.org/wiki/Q4153473
+MX,WD:Q871308,Petróleos Mexicanos,Petróleos Mexicanos,B,PEMEX|PETRÓLEOS MEXICANOS,pemex.com,138215,Q871308,https://www.wikidata.org/wiki/Q871308
+GB,549300G0CFPGEF6X2043,Johnson & Johnson,Johnson & Johnson,C,JOHNSON & JOHNSON,jnj.com,138200,Q333718,https://www.wikidata.org/wiki/Q333718
+BE,5493008H3828EMEXB082,Anheuser-Busch InBev,Anheuser-Busch InBev,C,ANHEUSER-BUSCH INBEV,ab-inbev.com,136805,Q128738,https://www.wikidata.org/wiki/Q128738
+US,4KF48RN45X1OO8UBLY20,Xerox,Xerox,J,XEROX,xerox.com,136500,Q152433,https://www.wikidata.org/wiki/Q152433
+JP,353800DRBDH1LUTNAY26,Nissan,Nissan,C,NISSAN,nissan-global.com,136134,Q20165,https://www.wikidata.org/wiki/Q20165
+US,FGLT0EWZSUIRRITFOA30,Emerson Electric,Emerson Electric,C,EMERSON ELECTRIC,emerson.com,134900,Q1335585,https://www.wikidata.org/wiki/Q1335585
+US,WD6L6041MNRW1JE49D58,Tyson Foods,Tyson Foods,A,TYSON FOODS,tyson.com,133000,Q1325987,https://www.wikidata.org/wiki/Q1325987
+US,2S72QS2UO2OESLG6Y829,Verizon Communications,Verizon Communications,J,VERIZON|VERIZON COMMUNICATIONS,verizon.com,132200,Q467752,https://www.wikidata.org/wiki/Q467752
+US,IWUQB36BXD6OWD6X4T14,American Airlines Group,American Airlines Group,H,AMERICAN AIRLINES GROUP,aa.com,132100,Q4742937,https://www.wikidata.org/wiki/Q4742937
+DK,5493000HKHWS15XW2C38,A.P. Møller Holding,A.P. Møller Holding,C,A.P. MØLLER HOLDING,apmoller.com,131970,Q26702890,https://www.wikidata.org/wiki/Q26702890
+HK,WD:Q15534494,Sun Art Retail Group,Sun Art Retail Group,G,SUN ART RETAIL GROUP,sunartretail.com,130000,Q15534494,https://www.wikidata.org/wiki/Q15534494
+LU,549300SWTDSNLYQSQR64,Arcelor Mittal,Arcelor Mittal,B,ARCELOR MITTAL|ARCELORMITTAL,corporate.arcelormittal.com,125416,Q27893,https://www.wikidata.org/wiki/Q27893
+DE,549300CP8NY40UP89Q40,Fresenius Medical Care,Fresenius Medical Care,Q,FRESENIUS MEDICAL CARE,fmcna.com,125364,Q650259,https://www.wikidata.org/wiki/Q650259
+CA,WD:Q1143340,sobeys,sobeys,C,SOBEYS,sobeys.com,125000,Q1143340,https://www.wikidata.org/wiki/Q1143340
+HK,549300YS3T1KVQ2SNI84,Geely Auto,Geely Auto,C,GEELY AUTO,geely.com,124846,Q55118127,https://www.wikidata.org/wiki/Q55118127
+KY,549300CUF7B1LAB15T90,Evergrande Group,Evergrande Group,L,EVERGRANDE GROUP,evergrande.com,123276,Q5417145,https://www.wikidata.org/wiki/Q5417145
+RU,WD:Q2116312,Transneft,Transneft,H,TRANSNEFT,transneft.ru,122800,Q2116312,https://www.wikidata.org/wiki/Q2116312
+IT,WD:Q495026,Poste italiane,Poste italiane,K,POSTE ITALIANE,poste.it,121242,Q495026,https://www.wikidata.org/wiki/Q495026
+US,KNX4USFCNGPY45LOCE31,Intel,Intel,C,INTEL,intel.com,121100,Q248,https://www.wikidata.org/wiki/Q248
+FR,5493001EZOOA66PTBR68,Atos SE,Atos SE,J,ATOS SE,atos.net,120000,Q757689,https://www.wikidata.org/wiki/Q757689
+CH,5493007HIVTX6SY6XD66,Novartis,Novartis,C,NOVARTIS,novartis.com,119418,Q507154,https://www.wikidata.org/wiki/Q507154
+JP,549300DHPOF90OYYD780,Bridgestone Corporation,Bridgestone Corporation,C,BRIDGESTONE|BRIDGESTONE CORPORATION,bridgestone.com,115716,Q179433,https://www.wikidata.org/wiki/Q179433
+IN,WD:Q2767170,Life Insurance Corporation of India,Life Insurance Corporation of India,K,LIFE INSURANCE CORPORATION OF INDIA,licindia.in,114498,Q2767170,https://www.wikidata.org/wiki/Q2767170
+JP,529900R5WX9N2OI2N910,Sony,Sony,J,SONY|SONY GROUP,sony.com,112300,Q41187,https://www.wikidata.org/wiki/Q41187
+DE,529900PM64WH8AF1E917,BASF SE,BASF SE,B,BASF|BASF SE,basf.com,111991,Q9401,https://www.wikidata.org/wiki/Q9401
+RU,2138002GZLU65FRAC894,Surgutneftegas,Surgutneftegas,B,SURGUTNEFTEGAS,surgutneftegas.ru,111866,Q680776,https://www.wikidata.org/wiki/Q680776
+BR,QE0Q0253K88YAGNPE356,Banco do Brasil,Banco do Brasil,K,BANCO DO BRASIL|BANK OF BRAZIL,bb.com.br,111628,Q610817,https://www.wikidata.org/wiki/Q610817
+DE,WD:Q474230,DHL Supply Chain,DHL Supply Chain,H,DHL SUPPLY CHAIN,dhl.com,111000,Q474230,https://www.wikidata.org/wiki/Q474230
+FR,F5WCUMTUM4RKZ1MAIE39,AXA,AXA,K,AXA,axa.com,110477,Q160054,https://www.wikidata.org/wiki/Q160054
+CH,5493000LKVGOO9PELI61,Grupo ABB,Grupo ABB,C,ABB GROUP|GRUPO ABB,global.abb,110000,Q52825,https://www.wikidata.org/wiki/Q52825
+US,DPRBOZP0K5RM2YE8UU08,Lockheed Martin,Lockheed Martin,C,LOCKHEED MARTIN,lockheedmartin.com,110000,Q7240,https://www.wikidata.org/wiki/Q7240
+KR,9884007ER46L6N7EI764,Samsung Electronics,Samsung Electronics,C,SAMSUNG ELECTRONICS,samsungsales.co.kr,109541,Q20718,https://www.wikidata.org/wiki/Q20718
+CN,21380033K525E5JLIA77,Meituan,Meituan,G,MEITUAN,meituan.com,108900,Q15907772,https://www.wikidata.org/wiki/Q15907772
+PT,WD:Q1688026,Jerónimo Martins,Jerónimo Martins,G,JERÓNIMO MARTINS,jeronimomartins.com,108560,Q1688026,https://www.wikidata.org/wiki/Q1688026
+CA,95RWVLFZX6VGDZNNTN43,Magna International,Magna International,C,MAGNA INTERNATIONAL,magna.com,108000,Q697311,https://www.wikidata.org/wiki/Q697311
+JP,35380065QWQ4U2V3PA33,Nippon Steel,Nippon Steel,C,NIPPON STEEL|NIPPON STEEL CORPORATION,nipponsteel.com,106528,Q1151693,https://www.wikidata.org/wiki/Q1151693
+DE,529900D6BF99LW9R2E68,SAP SE,SAP SE,J,SAP|SAP SE,sap.com,106043,Q552581,https://www.wikidata.org/wiki/Q552581
+FR,549300U45EBW2GJV2X93,Michelin,Michelin,M,MICHELIN,michelin.com,105700,Q151107,https://www.wikidata.org/wiki/Q151107
+US,2572IBTT8CCZW6AU4141,Procter & Gamble,Procter & Gamble,C,PROCTER & GAMBLE,pg.com,105000,Q212405,https://www.wikidata.org/wiki/Q212405
+DE,529900UIMQRKPFN6SV80,Traton,Traton,C,TRATON,traton.com,105000,Q28228137,https://www.wikidata.org/wiki/Q28228137
+JP,353800V2V8PUY9TK3E06,Mitsubishi UFJ Financial Group,Mitsubishi UFJ Financial Group,K,MITSUBISHI UFJ FINANCIAL GROUP,mufg.jp,104900,Q1542175,https://www.wikidata.org/wiki/Q1542175
+DE,529900PW78JIYOUBSR24,Daimler Truck,Daimler Truck,C,DAIMLER TRUCK,daimlertruck.com,104416,Q1157624,https://www.wikidata.org/wiki/Q1157624
+GB,213800LRO7NS5CYQMN21,BT Group,BT Group,J,BT GROUP,bt.com,104399,Q593786,https://www.wikidata.org/wiki/Q593786
+US,WRJR7GS4GTRECRRTVX92,Caterpillar,Caterpillar,C,CATERPILLAR|CATERPILLAR INC.,caterpillar.com,104000,Q459965,https://www.wikidata.org/wiki/Q459965
+FI,549300A0JPRWG1KI7U06,Nokia,Nokia,J,NOKIA,nokia.com,103083,Q1418,https://www.wikidata.org/wiki/Q1418
+GB,GBQKSY6W7G0OHCQ8OQ72,Associated British Foods,Associated British Foods,C,ASSOCIATED BRITISH FOODS,abf.co.uk,102000,Q117059,https://www.wikidata.org/wiki/Q117059
+SE,549300HGV012CNC8JD22,AB Volvo,AB Volvo,C,AB VOLVO,volvogroup.com,102000,Q163810,https://www.wikidata.org/wiki/Q163810
+GB,WD:Q2357706,Lycamobile,Lycamobile,J,LYCA MOBILE|LYCAMOBILE,lycamobile.com,101542,Q2357706,https://www.wikidata.org/wiki/Q2357706
+FR,529900S21EQ1BO4ESM68,TotalEnergies,TotalEnergies,B,TOTALENERGIES,totalenergies.com,101513,Q154037,https://www.wikidata.org/wiki/Q154037
+RU,549300LCJ1UJXHYBWI24,LUKoil,LUKoil,B,LUKOIL,lukoil.com,101000,Q329347,https://www.wikidata.org/wiki/Q329347
+DE,529900PH63HYJ86ASW55,Lufthansa,Lufthansa,H,LUFTHANSA,lufthansa.com,100290,Q9325,https://www.wikidata.org/wiki/Q9325
+AE,WD:Q1154956,Dubai Ports World,Dubai Ports World,H,DP WORLD|DUBAI PORTS WORLD,dpworld.com,100000,Q1154956,https://www.wikidata.org/wiki/Q1154956
+US,WD:Q1002866,Forever Living,Forever Living,C,FOREVER LIVING|FOREVER LIVING PRODUCTS,foreverliving.com,100000,Q1002866,https://www.wikidata.org/wiki/Q1002866
+US,213800ZUA17OK3QLGM62,Schlumbergerinida,Schlumbergerinida,B,SCHLUMBERGERINIDA|SLB,slb.com,100000,Q1425316,https://www.wikidata.org/wiki/Q1425316
+RU,WD:Q1519572,Transmashholding,Transmashholding,C,TRANSMASHHOLDING,tmholding.ru,100000,Q1519572,https://www.wikidata.org/wiki/Q1519572
+JP,3538004IOK08PDY6I723,Aisin Seiki,Aisin Seiki,C,AISIN SEIKI,aisin.com,100000,Q409907,https://www.wikidata.org/wiki/Q409907
+UA,WD:Q728513,Naftogaz,Naftogaz,B,NAFTOGAZ|NAFTOGAZ OF UKRAINE,naftogaz.com,100000,Q728513,https://www.wikidata.org/wiki/Q728513
+GB,8SVCSVKSGDWMW2QHOH83,BAE Systems,BAE Systems,C,BAE SYSTEMS,baesystems.com,100000,Q739416,https://www.wikidata.org/wiki/Q739416
+CN,549300J6TFLDXGH6S048,China Life Insurance Company,China Life Insurance Company,K,CHINA LIFE INSURANCE COMPANY,chinalife.com.cn,99739,Q1073306,https://www.wikidata.org/wiki/Q1073306
+JP,3538000246DHJLRTUZ24,Fujitsu,Fujitsu,J,FUJITSU,global.fujitsu,99000,Q186394,https://www.wikidata.org/wiki/Q186394
+US,ISRPG12PN4EIEOEMW547,Honeywell,Honeywell,C,HONEYWELL,honeywell.com,99000,Q898208,https://www.wikidata.org/wiki/Q898208
+RU,WD:Q1331507,Almaz-Antey,Almaz-Antey,C,ALMAZ-ANTEY,almaz-antey.ru,98100,Q1331507,https://www.wikidata.org/wiki/Q1331507
+US,5493004JF0SDFLM8GD76,DuPont Corporation,DuPont Corporation,C,DUPONT|DUPONT CORPORATION,dupont.com,98000,Q221062,https://www.wikidata.org/wiki/Q221062
+GB,213800JSUFNZLZLCVJ25,John Lewis Partnership,John Lewis Partnership,G,JOHN LEWIS PARTNERSHIP,johnlewispartnership.co.uk,98000,Q6244782,https://www.wikidata.org/wiki/Q6244782
+SA,WD:Q903219,SABIC,SABIC,C,SABIC,sabic.com,98000,Q903219,https://www.wikidata.org/wiki/Q903219
+GB,5493000HZTVUYLO1D793,GSK,GSK,C,GSK,gsk.com,97921,Q212322,https://www.wikidata.org/wiki/Q212322
+US,549300P7J8F3SSMY3E81,Kodak,Kodak,C,KODAK,kodakmoments.com,97222,Q486269,https://www.wikidata.org/wiki/Q486269
+BR,5493002W2IVG62O3ZJ94,Banco Itaú Unibanco,Banco Itaú Unibanco,K,BANCO ITAÚ UNIBANCO|ITAÚ UNIBANCO,itau.com.br,96219,Q1424293,https://www.wikidata.org/wiki/Q1424293
+RU,253400V1H6ART1UQ0N98,VTB Bank,VTB Bank,K,VTB BANK,vtb.com,96167,Q1549389,https://www.wikidata.org/wiki/Q1549389
+DE,5299005CHJZ14D4FDJ62,Siemens Energy AG,Siemens Energy AG,C,SIEMENS ENERGY AG,siemens-energy.com,96000,Q89189545,https://www.wikidata.org/wiki/Q89189545
+US,529900AS2CYWYFHRS781,Six Flags,Six Flags,I,SIX FLAGS,sixflags.com,95255,Q127324768,https://www.wikidata.org/wiki/Q127324768
+IT,549300UKR289DF4UXQ47,Webuild,Webuild,F,WEBUILD,webuildgroup.com,95000,Q21693482,https://www.wikidata.org/wiki/Q21693482
+US,LUZQVYP4VS22CLWDAR65,3M,3M,B,3M,3m.com,94987,Q159433,https://www.wikidata.org/wiki/Q159433
+DE,5299006EQ03K3SSUYS12,METRO Group,METRO Group,G,METRO GROUP,metroag.de,94944,Q169167,https://www.wikidata.org/wiki/Q169167
+US,GR3KVMWVCR54YWQNXU90,"Bath & Body Works, Inc.","Bath & Body Works, Inc.",G,"BATH & BODY WORKS, INC.",lb.com,94600,Q931354,https://www.wikidata.org/wiki/Q931354
+JP,549300LBHTST91VKHO68,Toshiba,Toshiba,J,TOSHIBA,toshiba.com,94051,Q49125,https://www.wikidata.org/wiki/Q49125
+DE,549300J4U55H3WP1XT59,Bayer,Bayer,C,BAYER,bayer.com,92815,Q152051,https://www.wikidata.org/wiki/Q152051
+US,549300VDIGTMXUNT7H71,Eaton Corporation,Eaton Corporation,C,EATON CORPORATION,eaton.com,92000,Q48872,https://www.wikidata.org/wiki/Q48872
+US,WD:Q1809448,Whole Foods Market,Whole Foods Market,C,WHOLE FOODS MARKET,wholefoodsmarket.com,91000,Q1809448,https://www.wikidata.org/wiki/Q1809448
+KR,988400RMQFTGZIOG0609,LG Electronics,LG Electronics,G,LG ELECTRONICS,lg.com,90578,Q162345,https://www.wikidata.org/wiki/Q162345
+DE,7LTWFZYICNSX8D621K86,Deutsche Bank,Deutsche Bank,K,DEUTSCHE BANK,db.com,90130,Q66048,https://www.wikidata.org/wiki/Q66048
+ZA,WD:Q141685974,Smollan,Smollan,G,SMOLLAN,smollan.com,90000,Q141685974,https://www.wikidata.org/wiki/Q141685974
+GB,21380068P1DRHMJ8KU70,Shell,Shell,B,SHELL,shell.com,90000,Q154950,https://www.wikidata.org/wiki/Q154950
+CA,549300WSRCZY73ZG3090,CGI Group,CGI Group,J,CGI GROUP,cgi.com,90000,Q1798370,https://www.wikidata.org/wiki/Q1798370
+US,549300JE8XHZZ7OHN517,Yum! Brands,Yum! Brands,I,YUM! BRANDS,yum.com,90000,Q668737,https://www.wikidata.org/wiki/Q668737
+KZ,2138001H1M69RFJCSH88,KazMunayGas,KazMunayGas,B,KAZMUNAYGAS,kmg.kz,89909,Q1417227,https://www.wikidata.org/wiki/Q1417227
+CA,L3I9ZG2KFGXZ61BMYR72,Scotiabank,Scotiabank,K,SCOTIABANK,scotiabank.com,89000,Q451476,https://www.wikidata.org/wiki/Q451476
+US,765LHXWGK1KXCLTFYQ30,Pfizer,Pfizer,C,PFIZER,pfizer.com,88300,Q206921,https://www.wikidata.org/wiki/Q206921
+DE,WD:Q41171373,Aldi Nord,Aldi Nord,G,ALDI NORD,aldi-nord.de,88000,Q41171373,https://www.wikidata.org/wiki/Q41171373
+GB,549300S9XF92D1X8ME43,Anglo American,Anglo American,B,ANGLO AMERICAN|ANGLO AMERICAN PLC,angloamerican.com,87000,Q541451,https://www.wikidata.org/wiki/Q541451
+DE,WD:Q679750,Würth,Würth,G,WÜRTH,wuerth.de,87000,Q679750,https://www.wikidata.org/wiki/Q679750
+UA,WD:Q6824111,Metinvest,Metinvest,B,METINVEST,metinvestholding.com,86955,Q6824111,https://www.wikidata.org/wiki/Q6824111
+US,549300LKFJ962MZ46593,Cisco Systems,Cisco Systems,J,CISCO|CISCO SYSTEMS,cisco.com,86200,Q173395,https://www.wikidata.org/wiki/Q173395
+GB,213800CN1RI3UCIZWB95,Marks & Spencer,Marks & Spencer,G,MARKS & SPENCER,marksandspencer.ie,85813,Q714491,https://www.wikidata.org/wiki/Q714491
+GB,U4LOSYZ7YG4W3S5F2G91,Standard Chartered,Standard Chartered,K,STANDARD CHARTERED,sc.com,85000,Q548278,https://www.wikidata.org/wiki/Q548278
+US,JNLUVFYJT1OZSIQ24U47,U.S. Steel,U.S. Steel,C,U.S. STEEL,ussteel.com,85000,Q72539,https://www.wikidata.org/wiki/Q72539
+DE,529900J1PXYSZJVZ3Z09,Audi,Audi,C,AUDI|AUDI AG,audi.fr,84435,Q23317,https://www.wikidata.org/wiki/Q23317
+US,9C1X8XOOTYY2FNYTVH06,General Dynamics,General Dynamics,C,GENERAL DYNAMICS,gd.com,83500,Q502940,https://www.wikidata.org/wiki/Q502940
+CH,894500ZRIX9K13RHXR17,TE Connectivity,TE Connectivity,C,TE CONNECTIVITY,te.com,83000,Q663452,https://www.wikidata.org/wiki/Q663452
+CN,WD:Q1117001,Great Wall Motors,Great Wall Motors,C,GREAT WALL MOTOR|GREAT WALL MOTORS,onegwm.co.za,82439,Q1117001,https://www.wikidata.org/wiki/Q1117001
+ID,WD:Q623042,Banco Rakyat Indonesia,Banco Rakyat Indonesia,K,BANCO RAKYAT INDONESIA|BANK RAKYAT INDONESIA,ib.bri.co.id,81848,Q623042,https://www.wikidata.org/wiki/Q623042
+FR,529900FCMZ4LKXFD0R69,Airbus,Airbus,F,AIRBUS|AIRBUS COMMERCIAL AIRCRAFT,airbus.com,80895,Q67,https://www.wikidata.org/wiki/Q67
+GB,5299003QR1WT0EF88V51,Linde Group,Linde Group,C,LINDE GROUP,linde.com,80820,Q682759,https://www.wikidata.org/wiki/Q682759
+IN,WD:Q963101,Tata Steel,Tata Steel,C,TATA STEEL,tatasteel.com,80391,Q963101,https://www.wikidata.org/wiki/Q963101
+DK,549300D2K6PKKKXVNN73,A.P. Møller-Mærsk,A.P. Møller-Mærsk,H,A.P. MØLLER-MÆRSK|MAERSK,maersk.com,80220,Q18224,https://www.wikidata.org/wiki/Q18224
+FR,96950032TUYMW11FB530,Alstom,Alstom,C,ALSTOM,alstom.com,80183,Q309084,https://www.wikidata.org/wiki/Q309084
+GB,IGJSJL3JD5P30I6NJZ34,Morgan Stanley,Morgan Stanley,K,MORGAN STANLEY,morganstanley.com,80006,Q334204,https://www.wikidata.org/wiki/Q334204
+VN,WD:Q1109534,Viettel Mobile,Viettel Mobile,J,VIETTEL GROUP|VIETTEL MOBILE,viettel.vn,80000,Q1109534,https://www.wikidata.org/wiki/Q1109534
+CN,WD:Q739000,Geely,Geely,C,GEELY,geely.com,80000,Q739000,https://www.wikidata.org/wiki/Q739000
+GB,G5GSEF7VJP5I7OUK5573,Barclays,Barclays,K,BARCLAYS,barclays.co.uk,79900,Q245343,https://www.wikidata.org/wiki/Q245343
+CH,HL3H1H2BGXWVG3BSWR90,Philip Morris International,Philip Morris International,C,PHILIP MORRIS INTERNATIONAL,pmi.com,79800,Q1852556,https://www.wikidata.org/wiki/Q1852556
+BR,WD:Q94849,Organización Odebrecht,Organización Odebrecht,F,NOVONOR|ORGANIZACIÓN ODEBRECHT,novonor.com,79616,Q94849,https://www.wikidata.org/wiki/Q94849
+RU,WD:Q119567763,VTB Group,VTB Group,K,VTB GROUP,,79217,Q119567763,https://www.wikidata.org/wiki/Q119567763
+JP,WD:Q745099,Kyocera,Kyocera,C,KYOCERA,americas.kyocera.com,79185,Q745099,https://www.wikidata.org/wiki/Q745099
+US,XQM2JINI1UL7642TU573,Staples Inc.,Staples Inc.,G,STAPLES INC.,staples.com,79075,Q785943,https://www.wikidata.org/wiki/Q785943
+SA,5586006WD91QHB7J4X50,Saudi Aramco,Saudi Aramco,B,SAUDI ARAMCO,aramco.com,79000,Q679322,https://www.wikidata.org/wiki/Q679322
+RU,253400KXA9P2AN72P004,Gazprom Neft,Gazprom Neft,B,GAZPROM NEFT,gazprom-neft.ru,78800,Q1461799,https://www.wikidata.org/wiki/Q1461799
+IE,WD:Q137023,Primark,Primark,G,PRIMARK,primark.com,78000,Q137023,https://www.wikidata.org/wiki/Q137023
+CN,WD:Q14799,Lenovo,Lenovo,J,LENOVO,lenovo.com,77000,Q14799,https://www.wikidata.org/wiki/Q14799
+JP,353800D83H0V3ZV1SV24,Suzuki Motor Corporation,Suzuki Motor Corporation,C,SUZUKI MOTOR CORPORATION,globalsuzuki.com,76889,Q181642,https://www.wikidata.org/wiki/Q181642
+FR,969500LMWJBG5RHVJV88,Transdev Group,Transdev Group,H,TRANSDEV GROUP,transdevgroup.co.uk,76817,Q104185516,https://www.wikidata.org/wiki/Q104185516
+US,787RXPR0UX0O0XUXPZ81,Nike,Nike,G,NIKE,nike.com,76700,Q483915,https://www.wikidata.org/wiki/Q483915
+US,549300QQXOOYEF89IC56,Western Digital,Western Digital,J,WESTERN DIGITAL,westerndigital.com,76449,Q738770,https://www.wikidata.org/wiki/Q738770
+JP,5299009MXFL34SA71416,Aeon,Aeon,G,AEON,aeon.com.vn,76318,Q271413,https://www.wikidata.org/wiki/Q271413
+DK,529900X41C0BSLK67H70,DSV,DSV,H,DSV,dsv.com,76283,Q1155771,https://www.wikidata.org/wiki/Q1155771
+US,549300K23JPL0SS3LB18,"7-Eleven, Inc.","7-Eleven, Inc.",G,"7-ELEVEN, INC.",corp.7-eleven.com,76029,Q17221821,https://www.wikidata.org/wiki/Q17221821
+CH,529900Q0YED3805QXQ66,Kuehne + Nagel,Kuehne + Nagel,H,KUEHNE + NAGEL,home.kuehne-nagel.com,76000,Q671267,https://www.wikidata.org/wiki/Q671267
+DE,WD:Q552912,DB Schenker,DB Schenker,H,DB SCHENKER,dbschenker.com,75800,Q552912,https://www.wikidata.org/wiki/Q552912
+GB,549300PPXHEU2JF0AM85,Lloyds Banking Group,Lloyds Banking Group,K,LLOYDS BANKING GROUP,lloydsbankinggroup.com,75306,Q1152764,https://www.wikidata.org/wiki/Q1152764
+IT,549300X5UKJVE386ZB61,Assicurazioni Generali,Assicurazioni Generali,K,ASSICURAZIONI GENERALI,generali.com,75000,Q670482,https://www.wikidata.org/wiki/Q670482
+US,J3WHBG0MTS7O8ZVMDC91,ExxonMobil,ExxonMobil,B,EXXONMOBIL,corporate.exxonmobil.com,74900,Q156238,https://www.wikidata.org/wiki/Q156238
+JP,549300NIOFQDR749W206,Epson,Epson,C,EPSON|SEIKO EPSON,corporate.epson,74464,Q159614,https://www.wikidata.org/wiki/Q159614
+GB,959800TZHQRUSH1ESL13,International Airlines Group,International Airlines Group,H,INTERNATIONAL AIRLINES GROUP,iairgroup.com,74378,Q8774,https://www.wikidata.org/wiki/Q8774
+RU,253400JPTEEW143W3E47,MMC Norilsk Nickel,MMC Norilsk Nickel,B,MMC NORILSK NICKEL|NORNICKEL,nornickel.ru,73700,Q1284261,https://www.wikidata.org/wiki/Q1284261
+JP,353800SENYJ2DSM6PS44,East Japan Railway Company,East Japan Railway Company,H,EAST JAPAN RAILWAY COMPANY,jreast.co.jp,73063,Q499071,https://www.wikidata.org/wiki/Q499071
+US,549300S3IZB5P35KNV16,Nordstrom,Nordstrom,G,NORDSTROM,nordstrom.com,72501,Q174310,https://www.wikidata.org/wiki/Q174310
+CN,3003004FBGVVG1CW5U45,ZTE,ZTE,J,ZTE,zte.com.cn,72093,Q136484,https://www.wikidata.org/wiki/Q136484
+DE,WD:Q659379,Mahle GmbH,Mahle GmbH,C,MAHLE GMBH,mahle.com,71947,Q659379,https://www.wikidata.org/wiki/Q659379
+AT,529900TYYSRJH2VJSP60,Strabag SE,Strabag SE,F,STRABAG|STRABAG SE,strabag.de,71839,Q681316,https://www.wikidata.org/wiki/Q681316
+GB,PY6ZZQWO2IZFZC3IOL08,AstraZeneca,AstraZeneca,C,ASTRAZENECA,astrazeneca.com,70600,Q731938,https://www.wikidata.org/wiki/Q731938
+GB,213800LH1BZH3DI6G760,BP,BP,B,BP,bp.com,70100,Q152057,https://www.wikidata.org/wiki/Q152057
+RU,213800JSZ2UUK4QQK694,Sistema,Sistema,K,SISTEMA,sistema.com,70000,Q1781702,https://www.wikidata.org/wiki/Q1781702
+AZ,2549002HARR1VE257O76,SOCAR,SOCAR,B,SOCAR|STATE OIL COMPANY OF AZERBAIJAN REPUBLIC,socarenergy.ch,70000,Q1622293,https://www.wikidata.org/wiki/Q1622293
+US,4YV9Y5M8S0BRK1RP0397,Merck & Co.,Merck & Co.,C,MERCK & CO.,msd.no,70000,Q247489,https://www.wikidata.org/wiki/Q247489
+RU,253400C9GSPBSKERRP65,Mechel,Mechel,C,MECHEL,mechel.ru,70000,Q1915579,https://www.wikidata.org/wiki/Q1915579
+CN,529900A75J4LKKIUAJ17,Maanshan Iron & Steel Company Limited,Maanshan Iron & Steel Company Limited,C,MAANSHAN IRON & STEEL COMPANY LIMITED,magang.com.hk,70000,Q1859119,https://www.wikidata.org/wiki/Q1859119
+DK,549300FQY6MX8USM0112,Salling Group,Salling Group,G,SALLING GROUP,sallinggroup.com,70000,Q492820,https://www.wikidata.org/wiki/Q492820
+CN,WD:Q5177291,Country Garden,Country Garden,L,COUNTRY GARDEN,countrygarden.com.cn,70000,Q5177291,https://www.wikidata.org/wiki/Q5177291
+US,ENYF8GB5SMQZ25S06U51,Halliburton,Halliburton,B,HALLIBURTON,halliburton.com,70000,Q656165,https://www.wikidata.org/wiki/Q656165
+US,UWJKFUJFZ02DKWI3RY53,The Coca-Cola Company,The Coca-Cola Company,C,THE COCA-COLA COMPANY,coca-colacompany.com,69700,Q3295867,https://www.wikidata.org/wiki/Q3295867
+RU,2534005TJN9DX4YWVT97,RusHydro,RusHydro,D,RUSHYDRO,eng.rushydro.ru,69665,Q2035424,https://www.wikidata.org/wiki/Q2035424
+DK,549300DAQ1CVT6CXN342,Novo,Novo,C,NOVO,novonordisk.com,69505,Q818846,https://www.wikidata.org/wiki/Q818846
+ZA,2549003PEZXUT7MDBU41,Standard Bank,Standard Bank,K,STANDARD BANK,standardbank.co.za,69000,Q1576610,https://www.wikidata.org/wiki/Q1576610
+GB,WD:Q494917,Virgin Group,Virgin Group,K,VIRGIN GROUP,virgin.com,69000,Q494917,https://www.wikidata.org/wiki/Q494917
+TW,WD:Q696743,Quanta Computer,Quanta Computer,J,QUANTA COMPUTER,quantatw.com,68720,Q696743,https://www.wikidata.org/wiki/Q696743
+JP,5493003BZYYYCDIO0R13,SoftBank Group,SoftBank Group,J,SOFTBANK GROUP,group.softbank,68402,Q201653,https://www.wikidata.org/wiki/Q201653
+US,N1GZ7BBF3NP8GI976H15,U.S. Bancorp,U.S. Bancorp,K,U.S. BANCORP,usbank.com,68108,Q739084,https://www.wikidata.org/wiki/Q739084
+CH,WD:Q666888,Intersport,Intersport,G,INTERSPORT,intersport.com,68000,Q666888,https://www.wikidata.org/wiki/Q666888
+FR,969500MMPQVHK671GT54,Air Liquide,Air Liquide,C,AIR LIQUIDE,airliquide.com,67800,Q407448,https://www.wikidata.org/wiki/Q407448
+US,WD:Q2007336,State Farm Insurance,State Farm Insurance,K,STATE FARM INSURANCE,statefarm.com,67029,Q2007336,https://www.wikidata.org/wiki/Q2007336
+US,5RGWIFLMGH3YS7KWI652,Sysco,Sysco,G,SYSCO,sysco.com,67001,Q2376711,https://www.wikidata.org/wiki/Q2376711
+US,PWFTNG3EI0Y73OXWDH08,Deere & Company,Deere & Company,C,DEERE & COMPANY,deere.com,67000,Q496302,https://www.wikidata.org/wiki/Q496302
+IT,WOCMU6HCI0OJWNPRZS33,Enel,Enel,D,ENEL,enel.com,66279,Q651222,https://www.wikidata.org/wiki/Q651222
+US,RIMU48P07456QXSO0R61,Northrop Grumman Corporation,Northrop Grumman Corporation,C,NORTHROP GRUMMAN CORPORATION,northropgrumman.com,65600,Q329953,https://www.wikidata.org/wiki/Q329953
+TW,549300KB6NK5SBD14S87,TSMC,TSMC,C,TSMC,tsmc.com,65152,Q713418,https://www.wikidata.org/wiki/Q713418
+PH,WD:Q60775813,McDonald's Philippines,McDonald's Philippines,I,MCDONALD'S PHILIPPINES,mcdonalds.com.ph,65000,Q60775813,https://www.wikidata.org/wiki/Q60775813
+DE,WD:Q659320,MediaMarktSaturn Retail Group,MediaMarktSaturn Retail Group,G,MEDIAMARKTSATURN RETAIL GROUP,mediamarktsaturn.com,65000,Q659320,https://www.wikidata.org/wiki/Q659320
+BR,WD:Q785061,Grupo Camargo Corrêa,Grupo Camargo Corrêa,H,GRUPO CAMARGO CORRÊA|MOVER PARTICIPAÇÕES,moverpar.com.br,65000,Q785061,https://www.wikidata.org/wiki/Q785061
+IN,3358003B573EV4KB4Z02,Mahindra & Mahindra Limited,Mahindra & Mahindra Limited,C,MAHINDRA & MAHINDRA|MAHINDRA & MAHINDRA LIMITED,mahindra.com,64992,Q848059,https://www.wikidata.org/wiki/Q848059
+PL,259400VVMM70CQREJT74,Orlen,Orlen,B,ORLEN,orlen.pl,64494,Q971649,https://www.wikidata.org/wiki/Q971649
+JE,213800WNO9IQTTI4PG55,RUSAL,RUSAL,C,RUSAL,rusal.com,64000,Q1642605,https://www.wikidata.org/wiki/Q1642605
+US,R4PP93JZOLY261QX3811,American Express,American Express,K,AMERICAN EXPRESS,americanexpress.com,64000,Q194360,https://www.wikidata.org/wiki/Q194360
+JP,353800Z0ENYBQO0XRJ31,Japan Tobacco,Japan Tobacco,C,JAPAN TOBACCO,jti.co.jp,63969,Q898568,https://www.wikidata.org/wiki/Q898568
+DE,WD:Q873581,Dussmann,Dussmann,I,DUSSMANN,dussmanngroup.com,63500,Q873581,https://www.wikidata.org/wiki/Q873581
+DE,WTV8QGD5UD7MMD4HS345,Linde,Linde,C,LINDE,linde.com,63487,Q72927795,https://www.wikidata.org/wiki/Q72927795
+CN,300300MEDO70S2VQPE52,Hengli Group,Hengli Group,C,HENGLI GROUP,hengli.com,63420,Q70822135,https://www.wikidata.org/wiki/Q70822135
+RU,2534008FX8EXH1FMJA74,Mobile TeleSystems,Mobile TeleSystems,J,MOBILE TELESYSTEMS,mts.ru,63000,Q1368919,https://www.wikidata.org/wiki/Q1368919
+US,5493002BI0S2ZQUY3437,Goodyear,Goodyear,C,GOODYEAR|GOODYEAR TIRE AND RUBBER COMPANY,goodyear.com,63000,Q620875,https://www.wikidata.org/wiki/Q620875
+CN,254900N4SLUMW4XUYY11,Tencent Holdings,Tencent Holdings,J,TENCENT|TENCENT HOLDINGS,tencent.com,62885,Q860580,https://www.wikidata.org/wiki/Q860580
+IT,529900X4EEX1U9LN3U39,Leonardo,Leonardo,C,LEONARDO,leonardo.com,62762,Q910379,https://www.wikidata.org/wiki/Q910379
+ZA,378900EF3BA9A5F42A59,AngloGold Ashanti,AngloGold Ashanti,B,ANGLOGOLD ASHANTI,anglogoldashanti.com,62046,Q541076,https://www.wikidata.org/wiki/Q541076
+CN,549300HVTWB0GJZ16V92,JD.com,JD.com,G,JD.COM,jd.com,62000,Q3598926,https://www.wikidata.org/wiki/Q3598926
+CH,WD:Q651212,Schindler,Schindler,C,SCHINDLER|SCHINDLER ELEVATOR,group.schindler.com,61019,Q651212,https://www.wikidata.org/wiki/Q651212
+US,549300T12EZ1F6PWWU29,Alcoa,Alcoa,C,ALCOA,alcoa.com,61000,Q135325,https://www.wikidata.org/wiki/Q135325
+JP,353800ZCXKHDPY0N5218,Fast Retailing,Fast Retailing,G,FAST RETAILING,fastretailing.com,60935,Q1397688,https://www.wikidata.org/wiki/Q1397688
+DE,529900OAREIS0MOPTW25,Merck KGaA,Merck KGaA,C,MERCK KGAA,merckgroup.com,60348,Q156959,https://www.wikidata.org/wiki/Q156959
+VN,254900ZRFNB8CRAHHO95,Mobile World Investment Corporation,Mobile World Investment Corporation,G,MOBILE WORLD INVESTMENT CORPORATION,mwg.vn,60000,Q135899451,https://www.wikidata.org/wiki/Q135899451
+RU,253400PAT768SVJMV121,Tatneft,Tatneft,B,TATNEFT,tatneft.ru,60000,Q1616858,https://www.wikidata.org/wiki/Q1616858
+US,549300BX44RGX6ANDV88,Hewlett Packard Enterprise,Hewlett Packard Enterprise,J,HEWLETT PACKARD ENTERPRISE,hpe.com,60000,Q19923099,https://www.wikidata.org/wiki/Q19923099
+US,WD:Q334122,Merrill,Merrill,K,MERRILL,ml.com,60000,Q334122,https://www.wikidata.org/wiki/Q334122
+US,UDTZ87G0STFETI6HGH41,Southwest Airlines,Southwest Airlines,H,SOUTHWEST AIRLINES,espanol.southwest.com,59793,Q503308,https://www.wikidata.org/wiki/Q503308
+US,WD:Q804353,Baker Hughes,Baker Hughes,B,BAKER HUGHES,bakerhughes.com,59400,Q804353,https://www.wikidata.org/wiki/Q804353
+DE,549300JSX0Z4CW0V5023,Adidas AG,Adidas AG,C,ADIDAS AG,adidas.com,59030,Q3895,https://www.wikidata.org/wiki/Q3895
+US,BQ4BKCS1HXDV9HN80Z93,Meta Platforms,Meta Platforms,J,META PLATFORMS,meta.com,58604,Q380,https://www.wikidata.org/wiki/Q380
+US,549300GHBMY8T5GXDE41,UnitedHealth Group,UnitedHealth Group,K,UNITEDHEALTH GROUP,uhc.com,58000,Q2103926,https://www.wikidata.org/wiki/Q2103926
+US,824LMFJDH41EY779Q875,International Paper,International Paper,C,INTERNATIONAL PAPER,internationalpaper.com,58000,Q202972,https://www.wikidata.org/wiki/Q202972
+RU,WD:Q4161561,DIXY,DIXY,G,DIXY,dixy.ru,58000,Q4161561,https://www.wikidata.org/wiki/Q4161561
+US,44WLCTE321JACKS7ED43,Seagate,Seagate,J,SEAGATE|SEAGATE TECHNOLOGY,seagate.com,57900,Q705392,https://www.wikidata.org/wiki/Q705392
+TR,WD:Q902109,Sabancı Holding,Sabancı Holding,C,SABANCI HOLDING,sabanci.com,57556,Q902109,https://www.wikidata.org/wiki/Q902109
+DE,969500WEPS61H6TJM037,Korian,Korian,N,KORIAN,korian.com,57518,Q3198944,https://www.wikidata.org/wiki/Q3198944
+US,549300NWYU96IN4LF680,Parker Hannifin,Parker Hannifin,C,PARKER HANNIFIN,parker.com,57500,Q1470619,https://www.wikidata.org/wiki/Q1470619
+JP,WD:Q962591,JFE Holdings,JFE Holdings,C,JFE HOLDINGS,jfe-holdings.co.jp,56688,Q962591,https://www.wikidata.org/wiki/Q962591
+JP,549300Y7FWSTSHMW5Y57,Daikin,Daikin,C,DAIKIN|DAIKIN INDUSTRIES,daikin.it,56240,Q1157589,https://www.wikidata.org/wiki/Q1157589
+MY,WD:Q1190323,Genting Group,Genting Group,I,GENTING GROUP,genting.com,56000,Q1190323,https://www.wikidata.org/wiki/Q1190323
+CA,5493000G3EFX9S7TDE29,Bell Canada,Bell Canada,J,BELL CANADA,bell.ca,55250,Q815694,https://www.wikidata.org/wiki/Q815694
+JP,3538004LR5NXILJDHY88,Yamaha Motor Company,Yamaha Motor Company,C,YAMAHA MOTOR COMPANY,global.yamaha-motor.com,55176,Q158888,https://www.wikidata.org/wiki/Q158888
+US,WHKXQACZ14C5XRO8LW03,HP Inc.,HP Inc.,J,HP INC.,hp.com,55000,Q21404084,https://www.wikidata.org/wiki/Q21404084
+US,549300CZ8QS1GE53O776,Jacobs Engineering Group,Jacobs Engineering Group,M,JACOBS ENGINEERING GROUP,jacobs.com,55000,Q3157622,https://www.wikidata.org/wiki/Q3157622
+GB,213800FKA5MF17RJKT63,British American Tobacco,British American Tobacco,C,BRITISH AMERICAN TOBACCO,bat.com,55000,Q856411,https://www.wikidata.org/wiki/Q856411
+RU,WD:Q3339447,Tactical Missiles Corporation,Tactical Missiles Corporation,C,TACTICAL MISSILES CORPORATION,ktrv.ru,54575,Q3339447,https://www.wikidata.org/wiki/Q3339447
+GB,X57JK1U580XATGR67572,Rolls-Royce,Rolls-Royce,C,ROLLS-ROYCE,rolls-royce.com,54500,Q243278,https://www.wikidata.org/wiki/Q243278
+DE,WD:Q699532,Boehringer Ingelheim,Boehringer Ingelheim,C,BOEHRINGER INGELHEIM,boehringer-ingelheim.cn,54300,Q699532,https://www.wikidata.org/wiki/Q699532
+ID,WD:Q4201636,Perusahaan Listrik Negara,Perusahaan Listrik Negara,D,PERUSAHAAN LISTRIK NEGARA,web.pln.co.id,54129,Q4201636,https://www.wikidata.org/wiki/Q4201636
+IR,WD:Q1343045,Iran Khodro,Iran Khodro,C,IRAN KHODRO,ikcopress.ir,54000,Q1343045,https://www.wikidata.org/wiki/Q1343045
+JP,3538005O8WNU39U8NX03,TDK,TDK,C,TDK,tdk.com,53923,Q855479,https://www.wikidata.org/wiki/Q855479
+US,7ZW8QJWVPR4P1J1KQY45,Google,Google,J,GOOGLE,about.google,53861,Q95,https://www.wikidata.org/wiki/Q95
+AU,MSFSBD3QN1GSN7Q6C537,Commonwealth Bank,Commonwealth Bank,K,COMMONWEALTH BANK,commbank.com.au,53754,Q285328,https://www.wikidata.org/wiki/Q285328
+DE,LZ2C6E0W5W7LQMX5ZI37,Heidelberg Materials,Heidelberg Materials,B,HEIDELBERG MATERIALS,heidelbergmaterials.com,53122,Q632233,https://www.wikidata.org/wiki/Q632233
+CH,529900QVNRBND50TXP03,Zurich Insurance Group,Zurich Insurance Group,K,ZURICH INSURANCE GROUP,zurich.com,52930,Q230426,https://www.wikidata.org/wiki/Q230426
+US,CFGNEKW0P8842LEUIA51,PNC Financial Services,PNC Financial Services,K,PNC FINANCIAL SERVICES,pnc.com,52906,Q38928,https://www.wikidata.org/wiki/Q38928
+US,549300XCR4R530HJP604,EPAM Systems,EPAM Systems,J,EPAM SYSTEMS,epam.com,52650,Q1275613,https://www.wikidata.org/wiki/Q1275613
+DE,549300VZCL1HTH4O4Y49,Henkel,Henkel,C,HENKEL|HENKEL KGAA,henkel.it,52600,Q276507,https://www.wikidata.org/wiki/Q276507
+CN,WD:Q11452539,Baoshan Iron & Steel,Baoshan Iron & Steel,C,BAOSHAN IRON & STEEL,baosteel.com,52323,Q11452539,https://www.wikidata.org/wiki/Q11452539
+CA,5493001I9203PRB5KR45,BCE Inc.,BCE Inc.,J,BCE INC.,bce.ca,52100,Q24525746,https://www.wikidata.org/wiki/Q24525746
+BR,5493000J801JZRCMFE49,Petrobras,Petrobras,B,PETROBRAS,petrobras.com.br,52000,Q210047,https://www.wikidata.org/wiki/Q210047
+CH,WD:Q661869,EF,EF,P,EF,ef.com,52000,Q661869,https://www.wikidata.org/wiki/Q661869
+US,529900YLDW34GJAO4J06,Humana Inc.,Humana Inc.,K,HUMANA|HUMANA INC.,humana.com,51600,Q910866,https://www.wikidata.org/wiki/Q910866
+TW,WD:Q6059838,Inventec,Inventec,C,INVENTEC,inventec.com,51380,Q6059838,https://www.wikidata.org/wiki/Q6059838
+CH,984500C1CEE9D475BC11,STMicroelectronics,STMicroelectronics,C,STMICROELECTRONICS,st.com,51370,Q661845,https://www.wikidata.org/wiki/Q661845
+US,76NA4I14SZCFAYMNSV04,Illinois Tool Works,Illinois Tool Works,C,ILLINOIS TOOL WORKS,itw.com,51000,Q1510378,https://www.wikidata.org/wiki/Q1510378
+TW,254900DIEONKUALBFM06,Wistron,Wistron,C,WISTRON,wistron.com,50733,Q441821,https://www.wikidata.org/wiki/Q441821
+RU,213800OMCE8QATH73N15,Lenta,Lenta,G,LENTA,lenta.com,50500,Q4258608,https://www.wikidata.org/wiki/Q4258608
+BE,549300DV5KJ23OKVTW34,D'Ieteren,D'Ieteren,C,D'IETEREN|D'IETEREN GROUP,dieterengroup.com,50464,Q1139707,https://www.wikidata.org/wiki/Q1139707
+RU,WD:Q1809133,Trubnaya Metallurgicheskaya Kompaniya,Trubnaya Metallurgicheskaya Kompaniya,C,TRUBNAYA METALLURGICHESKAYA KOMPANIYA,tmk-group.ru,50000,Q1809133,https://www.wikidata.org/wiki/Q1809133
+DE,WD:Q2430466,TK Elevator,TK Elevator,C,TK ELEVATOR,tkelevator.com,50000,Q2430466,https://www.wikidata.org/wiki/Q2430466
+AT,9ZHRYM6F437SQJ6OUG95,Raiffeisen Bank International,Raiffeisen Bank International,K,RAIFFEISEN BANK INTERNATIONAL,rbinternational.com,50000,Q2127528,https://www.wikidata.org/wiki/Q2127528
+CN,WD:Q4390358,Sinochem Group,Sinochem Group,B,SINOCHEM GROUP,sinochem.com,50000,Q4390358,https://www.wikidata.org/wiki/Q4390358
+CN,WD:Q733958,TCL Technology,TCL Technology,C,TCL TECHNOLOGY,tcl.com,50000,Q733958,https://www.wikidata.org/wiki/Q733958
+RU,WD:Q638448,Severstal,Severstal,B,SEVERSTAL,severstal.com,50000,Q638448,https://www.wikidata.org/wiki/Q638448
+ZA,5299003KXIBJQYCBBD72,Gold Fields,Gold Fields,B,GOLD FIELDS,goldfields.co.za,49715,Q1534597,https://www.wikidata.org/wiki/Q1534597
+US,549300QKBENKLBXQ8968,Aetna,Aetna,K,AETNA,aetna.com,49500,Q26049,https://www.wikidata.org/wiki/Q26049
+US,549300DSFX2IE88NSX47,BorgWarner,BorgWarner,C,BORGWARNER,borgwarner.com,49000,Q825943,https://www.wikidata.org/wiki/Q825943
+JP,52990044YZJLICDQKK92,Mazda,Mazda,C,MAZDA,mazda.com,48750,Q35996,https://www.wikidata.org/wiki/Q35996
+IT,WD:Q269792,Ferrero,Ferrero,C,FERRERO|FERRERO SPA,ferrero.com,48697,Q269792,https://www.wikidata.org/wiki/Q269792
+US,VA8TZDWPEZYU430RZ444,Chevron Corporation,Chevron Corporation,B,CHEVRON CORPORATION,chevron.com,48600,Q319642,https://www.wikidata.org/wiki/Q319642
+CN,WD:Q675867,HBIS Group,HBIS Group,C,HBIS GROUP,hbisco.com,48101,Q675867,https://www.wikidata.org/wiki/Q675867
+CN,300300F08E6VWZVSVM95,Chery,Chery,C,CHERY,cheryinternational.com,48000,Q591001,https://www.wikidata.org/wiki/Q591001
+DE,529900C3EX1FZGE48X78,Delivery Hero,Delivery Hero,H,DELIVERY HERO,deliveryhero.com,47981,Q23384493,https://www.wikidata.org/wiki/Q23384493
+SE,549300Y3HHZB1ZGFPJ93,Electrolux,Electrolux,C,ELECTROLUX,electroluxgroup.com,47543,Q505922,https://www.wikidata.org/wiki/Q505922
+GB,5299009RQTXYWZ3SFW04,Arriva,Arriva,H,ARRIVA,arriva.nl,47499,Q680991,https://www.wikidata.org/wiki/Q680991
+SE,549300YECS8HKCIMMB67,Assa Abloy,Assa Abloy,C,ASSA ABLOY,assaabloy.com,47426,Q738421,https://www.wikidata.org/wiki/Q738421
+AU,WZE1WSENV6JSZFK0JC28,BHP Billiton,BHP Billiton,B,BHP BILLITON|BHP GROUP,bhp.com,47044,Q625713,https://www.wikidata.org/wiki/Q625713
+BR,254900YDV6SEQQPZVG24,Gerdau,Gerdau,C,GERDAU,gerdau.com.br,47000,Q1511043,https://www.wikidata.org/wiki/Q1511043
+JP,529900KS87U6EY7PWG26,Toyota Boshoku,Toyota Boshoku,C,TOYOTA BOSHOKU,toyota-boshoku.co.jp,46972,Q7830755,https://www.wikidata.org/wiki/Q7830755
+CA,NQQ6HPCNCCU6TUTQYE16,Banco de Montreal,Banco de Montreal,K,BANCO DE MONTREAL|BANK OF MONTREAL,bmo.com,46778,Q806693,https://www.wikidata.org/wiki/Q806693
+UA,WD:Q4514054,Chornomornaftogaz,Chornomornaftogaz,B,CHORNOMORNAFTOGAZ,chornomornaftogaz.com.ua,46752,Q4514054,https://www.wikidata.org/wiki/Q4514054
+DE,TSI2PJM6EPETEQ4X1U25,Infineon,Infineon,C,INFINEON|INFINEON TECHNOLOGIES,infineon.com,46700,Q311394,https://www.wikidata.org/wiki/Q311394
+US,549300LMMRSZZCZ8CL11,Union Pacific Corporation,Union Pacific Corporation,H,UNION PACIFIC CORPORATION,up.com,46445,Q20183163,https://www.wikidata.org/wiki/Q20183163
+US,549300X2937PB0CJ7I56,Corning Inc.,Corning Inc.,C,CORNING INC.,corning.com,46200,Q5842736,https://www.wikidata.org/wiki/Q5842736
+GB,549300FLMVQFAZRFS627,Willis Towers Watson,Willis Towers Watson,K,WILLIS TOWERS WATSON,wtwco.com,46100,Q21189883,https://www.wikidata.org/wiki/Q21189883
+RU,WD:Q4108170,Helicópteros de Rusia,Helicópteros de Rusia,C,HELICÓPTEROS DE RUSIA|RUSSIAN HELICOPTERS,rhc.aero,46000,Q4108170,https://www.wikidata.org/wiki/Q4108170
+SE,213800T8PC8Q4FYJZR07,Atlas Copco,Atlas Copco,C,ATLAS COPCO,atlascopco.com,45781,Q757164,https://www.wikidata.org/wiki/Q757164
+IN,WD:Q2004439,Banco de la india,Banco de la india,K,BANCO DE LA INDIA|BANK OF INDIA,bankofindia.bank.in,45613,Q2004439,https://www.wikidata.org/wiki/Q2004439
+CN,WD:Q3138458,Shagang Group,Shagang Group,C,SHAGANG GROUP,sha-steel.com,45398,Q3138458,https://www.wikidata.org/wiki/Q3138458
+RU,WD:Q30636556,Techmash,Techmash,C,TECHMASH,tecmash.ru,45226,Q30636556,https://www.wikidata.org/wiki/Q30636556
+US,WD:Q465751,Chipotle Mexicano A La Parrilla,Chipotle Mexicano A La Parrilla,I,CHIPOTLE MEXICAN GRILL|CHIPOTLE MEXICANO A LA PARRILLA,chipotle.com,45200,Q465751,https://www.wikidata.org/wiki/Q465751
+US,6X064LF7Y6B4DKF2GZ26,Fidelity Investments,Fidelity Investments,K,FIDELITY INVESTMENTS,fidelity.com,45000,Q1411292,https://www.wikidata.org/wiki/Q1411292
+GE,WD:Q118792780,Magniti,Magniti,G,MAGNITI,magniti.ge,45000,Q118792780,https://www.wikidata.org/wiki/Q118792780
+US,H1J8DDZKZP6H7RWC0H53,Qualcomm,Qualcomm,J,QUALCOMM,qualcomm.com,45000,Q544847,https://www.wikidata.org/wiki/Q544847
+RU,WD:Q4448860,TAIF,TAIF,C,TAIF,taif.ru,45000,Q4448860,https://www.wikidata.org/wiki/Q4448860
+LT,WD:Q1460895,Vilniaus prekyba,Vilniaus prekyba,G,VILNIAUS PREKYBA,vilniausprekyba.eu,44000,Q1460895,https://www.wikidata.org/wiki/Q1460895
+US,AI8GXW8LG5WK7E9UD086,Cencora,Cencora,C,CENCORA,cencora.com,44000,Q470156,https://www.wikidata.org/wiki/Q470156
+US,A2351DQ25OUUH2Q6RR89,Bechtel,Bechtel,F,BECHTEL,bechtel.com,44000,Q813639,https://www.wikidata.org/wiki/Q813639
+US,CQ7WZ4NOFWT7FAE6Q943,Fluor Corporation,Fluor Corporation,F,FLUOR CORPORATION,fluor.com,43717,Q653581,https://www.wikidata.org/wiki/Q653581
+NO,5493000FY3LKWUKUP045,Reitan AS,Reitan AS,K,REITAN AS,reitan.no,43500,Q3357065,https://www.wikidata.org/wiki/Q3357065
+UA,WD:Q1505321,Ukrtelecom,Ukrtelecom,J,UKRTELECOM,ukrtelecom.ua,43495,Q1505321,https://www.wikidata.org/wiki/Q1505321
+SE,5299000EAMGGBEYP7J33,Volvo Cars,Volvo Cars,C,VOLVO CARS,volvocars.com,43000,Q215293,https://www.wikidata.org/wiki/Q215293
+US,549300YX8JIID70NFS41,"Waste Management, Inc","Waste Management, Inc",E,"WASTE MANAGEMENT, INC",wm.com,43000,Q2552219,https://www.wikidata.org/wiki/Q2552219
+US,549300WZWOM80UCFSF54,McKesson Corporation,McKesson Corporation,Q,MCKESSON CORPORATION,mckesson.com,43000,Q570473,https://www.wikidata.org/wiki/Q570473
+DE,Q9MAIUP40P25UFBFG033,E.ON,E.ON,D,E.ON,eon.se,42699,Q270223,https://www.wikidata.org/wiki/Q270223
+JP,5299006ZTN6MO1N5BR16,Mitsubishi Motors,Mitsubishi Motors,C,MITSUBISHI MOTORS,mitsubishi-motors.com,42625,Q36033,https://www.wikidata.org/wiki/Q36033
+IL,549300BAFGM4RC74ZJ94,Teva,Teva,C,TEVA|TEVA PHARMACEUTICAL INDUSTRIES LTD.,teva.co.il,42535,Q898750,https://www.wikidata.org/wiki/Q898750
+CN,WD:Q10874559,China Hongqiao,China Hongqiao,C,CHINA HONGQIAO,hongqiaochina.com,42445,Q10874559,https://www.wikidata.org/wiki/Q10874559
+CH,WD:Q680990,Expert,Expert,G,EXPERT,expert.org,42264,Q680990,https://www.wikidata.org/wiki/Q680990
+CN,529900WU0SMVKMPG4V21,Huaneng Power International,Huaneng Power International,D,HUANENG POWER INTERNATIONAL,hpi.com.cn,42210,Q1507642,https://www.wikidata.org/wiki/Q1507642
+JP,5493006HTHC5ZN0POY11,All Nippon Airways,All Nippon Airways,H,ALL NIPPON AIRWAYS,ana.co.jp,42196,Q204284,https://www.wikidata.org/wiki/Q204284
+UA,WD:Q4043856,McDonald's Ukraine,McDonald's Ukraine,I,MCDONALD'S UKRAINE,mcdonalds.com,42104,Q4043856,https://www.wikidata.org/wiki/Q4043856
+JP,529900PWNU4ASLY9VI90,Alps Alpine,Alps Alpine,C,ALPS ALPINE,alpsalpine.com,42053,Q1611033,https://www.wikidata.org/wiki/Q1611033
+US,549300S4KLFTLO7GSQ80,Nvidia,Nvidia,C,NVIDIA,nvidia.com,42000,Q182477,https://www.wikidata.org/wiki/Q182477
+DE,529900GPSHA3B7WHR331,Obi,Obi,G,OBI,obi.com,42000,Q300518,https://www.wikidata.org/wiki/Q300518
+DE,WD:Q571934,Ford of Europe,Ford of Europe,C,FORD OF EUROPE,ford.eu,42000,Q571934,https://www.wikidata.org/wiki/Q571934
+AE,WD:Q4783497,Arabtec,Arabtec,F,ARABTEC,arabtecuae.com,42000,Q4783497,https://www.wikidata.org/wiki/Q4783497
+US,5PRBRS5FEH7NREC8OR45,Prudential Financial,Prudential Financial,K,PRUDENTIAL FINANCIAL,prudential.com,41671,Q2114414,https://www.wikidata.org/wiki/Q2114414
+JP,549300CSY4INHEHQQT13,Kubota,Kubota,C,KUBOTA,kubota.com,41605,Q1514221,https://www.wikidata.org/wiki/Q1514221
+DE,529900Y25S8NZIYTT924,Hochtief,Hochtief,F,HOCHTIEF,hochtief.de,41575,Q136542,https://www.wikidata.org/wiki/Q136542
+PL,259400MP9VXR0E69MJ89,PGE Polska Grupa Energetyczna,PGE Polska Grupa Energetyczna,D,PGE POLSKA GRUPA ENERGETYCZNA,pgesa.pl,41442,Q787714,https://www.wikidata.org/wiki/Q787714
+US,WD:Q4834524,BAE Systems Inc.,BAE Systems Inc.,C,BAE SYSTEMS INC.,baesystems.com,41000,Q4834524,https://www.wikidata.org/wiki/Q4834524
+JP,3538001KQ5SAOZSQTT44,ENEOS Holdings,ENEOS Holdings,B,ENEOS HOLDINGS,hd.eneos.co.jp,40695,Q128577,https://www.wikidata.org/wiki/Q128577
+DK,5493007I2KABJNYPD639,Danfoss,Danfoss,C,DANFOSS,danfoss.com,40678,Q1159510,https://www.wikidata.org/wiki/Q1159510
+FR,969500E35QZFDE7TVG55,OPmobility,OPmobility,C,OPMOBILITY,opmobility.com,40300,Q3391735,https://www.wikidata.org/wiki/Q3391735
+UA,WD:Q61374519,Kyiv Vitamin Plant,Kyiv Vitamin Plant,C,KYIV VITAMIN PLANT,vitamin.com.ua,40279,Q61374519,https://www.wikidata.org/wiki/Q61374519
+AT,529900Q4SDRO8QNBBJ33,Österreichische Bundesbahnen,Österreichische Bundesbahnen,H,AUSTRIAN FEDERAL RAILWAYS|ÖSTERREICHISCHE BUNDESBAHNEN,oebb.at,40265,Q83822,https://www.wikidata.org/wiki/Q83822
+TR,789000EV8M3BL7ZPFB03,Turkish Airlines,Turkish Airlines,H,TURKISH AIRLINES,turkishairlines.com,40245,Q4548,https://www.wikidata.org/wiki/Q4548
+JP,2NRSB4GOU9DD6CNW5R48,Mitsui & Co.,Mitsui & Co.,H,MITSUI & CO.,mitsui.com,40026,Q904240,https://www.wikidata.org/wiki/Q904240
+GB,WD:Q1095857,Clarks,Clarks,G,C. & J. CLARK INTERNATIONAL LTD|CLARKS,clarks.com,40000,Q1095857,https://www.wikidata.org/wiki/Q1095857
+AU,WD:Q1674371,Toll Group,Toll Group,H,TOLL GROUP,tollgroup.com,40000,Q1674371,https://www.wikidata.org/wiki/Q1674371
+US,3PPKBHUG1HD6BO7RNR87,Textron,Textron,C,TEXTRON,textron.com,40000,Q2140315,https://www.wikidata.org/wiki/Q2140315
+LT,259400Z5DFISQ00QN727,"Maxima Grupė, UAB","Maxima Grupė, UAB",G,"MAXIMA GRUPĖ, UAB",maximagrupe.eu,40000,Q1881222,https://www.wikidata.org/wiki/Q1881222
+CN,WD:Q18301787,vivo,vivo,C,VIVO,vivo.com,40000,Q18301787,https://www.wikidata.org/wiki/Q18301787
+HR,WD:Q397347,Agrokor,Agrokor,C,AGROKOR,agrokor.hr,40000,Q397347,https://www.wikidata.org/wiki/Q397347
+GB,E26EDV109X6EEPBKVH76,Centrica,Centrica,D,CENTRICA,centrica.com,40000,Q259013,https://www.wikidata.org/wiki/Q259013
+US,KRXXK3K6ZU5I4X4VTH24,McKinsey & Company,McKinsey & Company,M,MCKINSEY & COMPANY,mckinsey.com,40000,Q310207,https://www.wikidata.org/wiki/Q310207
+MX,WD:Q749474,Grupo Financiero Banamex,Grupo Financiero Banamex,K,FINANCIAL GROUP BANAMEX|GRUPO FINANCIERO BANAMEX,banamex.com,40000,Q749474,https://www.wikidata.org/wiki/Q749474
+GB,WD:Q6122893,Jaguar Land Rover,Jaguar Land Rover,C,JAGUAR LAND ROVER,jlr.com,39787,Q6122893,https://www.wikidata.org/wiki/Q6122893
+CN,3003005N7A6HYZ4Z0K39,Yanzhou Coal Mining Company,Yanzhou Coal Mining Company,B,YANZHOU COAL MINING COMPANY,yanzhoucoal.com.cn,39785,Q850451,https://www.wikidata.org/wiki/Q850451
+KZ,WD:Q649715,Kazakhmys,Kazakhmys,B,KAZAKHMYS,mykazakhmys.kz,39748,Q649715,https://www.wikidata.org/wiki/Q649715
+AU,F8SB4JFBSYQFRQEH3Z21,National Australia Bank,National Australia Bank,K,NATIONAL AUSTRALIA BANK,nab.com.au,39048,Q1430985,https://www.wikidata.org/wiki/Q1430985
+DK,5299001O0WJQYB5GYZ19,Grupo Carlsberg,Grupo Carlsberg,C,CARLSBERG GROUP|GRUPO CARLSBERG,carlsberggroup.com,38906,Q113215,https://www.wikidata.org/wiki/Q113215
+DE,851WYGNLUQLFZBSYGB56,Commerzbank,Commerzbank,K,COMMERZBANK|COMMERZBANK AG,commerzbank.de,38565,Q157617,https://www.wikidata.org/wiki/Q157617
+DK,213800AWZ8U3FVALIO26,Coop Danmark,Coop Danmark,G,COOP DANMARK,info.coop.dk,38527,Q12306665,https://www.wikidata.org/wiki/Q12306665
+RU,WD:Q4036922,DNS,DNS,G,DNS|DNS (STORE CHAIN),dns-shop.ru,38455,Q4036922,https://www.wikidata.org/wiki/Q4036922
+US,FRDRIPF3EKNDJ2CQJL29,Eli Lilly and Company,Eli Lilly and Company,C,ELI LILLY AND COMPANY,lilly.com,38350,Q632240,https://www.wikidata.org/wiki/Q632240
+DE,WD:Q391895,Siemens Mobility,Siemens Mobility,C,SIEMENS MOBILITY,mobility.siemens.com,38200,Q391895,https://www.wikidata.org/wiki/Q391895
+TW,391200L7PIS4QXYJUQ72,AUO Corporation,AUO Corporation,C,AUO CORPORATION,auo.com,38000,Q300120,https://www.wikidata.org/wiki/Q300120
+US,549300QHIJYOHPACPG31,T-Mobile US,T-Mobile US,J,T-MOBILE US,t-mobile.com,38000,Q3511885,https://www.wikidata.org/wiki/Q3511885
+IR,WD:Q3192149,Kalleh Dairy,Kalleh Dairy,C,KALLEH DAIRY,kalleh.com,38000,Q3192149,https://www.wikidata.org/wiki/Q3192149
+CN,WD:Q3481346,Shandong Iron and Steel Group Co Ltd,Shandong Iron and Steel Group Co Ltd,C,SHANDONG IRON AND STEEL GROUP CO LTD,shansteelgroup.com,38000,Q3481346,https://www.wikidata.org/wiki/Q3481346
+DE,WD:Q514108,Danzas,Danzas,H,DANZAS|DHL GLOBAL FORWARDING,dhl.com,38000,Q514108,https://www.wikidata.org/wiki/Q514108
+TH,WD:Q1524008,Minor Food Group,Minor Food Group,I,MINOR FOOD GROUP,minorfood.com,37972,Q1524008,https://www.wikidata.org/wiki/Q1524008
+JP,549300N244BVAEE6HH86,Subaru Corporation,Subaru Corporation,C,SUBARU CORPORATION,subaru.co.jp,37866,Q1051297,https://www.wikidata.org/wiki/Q1051297
+US,529900SSBV5I4LWSK313,Dick's Sporting Goods,Dick's Sporting Goods,G,DICK'S SPORTING GOODS,dickssportinggoods.com,37600,Q5272601,https://www.wikidata.org/wiki/Q5272601
+DE,529900PLX4ADJFWIY024,Hella,Hella,C,HELLA,hella.com,37448,Q452726,https://www.wikidata.org/wiki/Q452726
+KR,988400E5HRVX81AYLM04,POSCO,POSCO,C,POSCO,posco.com,37225,Q483946,https://www.wikidata.org/wiki/Q483946
+AU,EN5TNI6CI43VEPAMHL14,Westpac,Westpac,K,WESTPAC,westpac.com.au,37032,Q2031726,https://www.wikidata.org/wiki/Q2031726
+GB,549300D5I93QWCJTCK36,TechnipFMC,TechnipFMC,B,TECHNIPFMC,technipfmc.com,37000,Q30324333,https://www.wikidata.org/wiki/Q30324333
+DE,529900EWEX125AULXI58,Porsche,Porsche,C,PORSCHE,porsche.com,36996,Q40993,https://www.wikidata.org/wiki/Q40993
+US,5493007RY69UEB1F1B45,"Avon Products, Inc.","Avon Products, Inc.",C,"AVON PRODUCTS INC.|AVON PRODUCTS, INC.",avonworldwide.com,36700,Q791285,https://www.wikidata.org/wiki/Q791285
+AU,PCTXNQGRJVR3OG33JG65,Telstra,Telstra,J,TELSTRA,telstra.com.au,36165,Q721162,https://www.wikidata.org/wiki/Q721162
+BE,213800X3Q9LSAKRUWY91,KBC Bank,KBC Bank,K,KBC BANK|KBC GROUP,kbc.com,36030,Q29560723,https://www.wikidata.org/wiki/Q29560723
+JP,549300SVK6KRUOL1A740,Konica Minolta,Konica Minolta,C,KONICA MINOLTA,kmbs.konicaminolta.us,36000,Q118911,https://www.wikidata.org/wiki/Q118911
+GB,9845007488EC87F5AF14,Kraft Heinz,Kraft Heinz,C,KRAFT HEINZ,kraftheinzcompany.com,36000,Q19681433,https://www.wikidata.org/wiki/Q19681433
+AT,D1HEB8VEU6D9M8ZUXG17,Bank Austria,Bank Austria,K,BANK AUSTRIA,bankaustria.at,35919,Q697619,https://www.wikidata.org/wiki/Q697619
+JP,WD:Q11257037,Akindo Sushiro,Akindo Sushiro,I,AKINDO SUSHIRO,sushirohk.com.hk,35509,Q11257037,https://www.wikidata.org/wiki/Q11257037
+GB,549300PUBCRLBPB2UF68,Imperial Brands,Imperial Brands,C,IMPERIAL BRANDS,imperialbrandsplc.com,35300,Q1471161,https://www.wikidata.org/wiki/Q1471161
+JP,529900NTHOQWZAW95H82,Nippon Express,Nippon Express,H,NIPPON EXPRESS,nipponexpress.com,35174,Q1993298,https://www.wikidata.org/wiki/Q1993298
+BR,WD:Q20059505,Telefônica Brasil,Telefônica Brasil,J,TELEFÔNICA BRASIL,telefonica.com.br,35000,Q20059505,https://www.wikidata.org/wiki/Q20059505
+DE,WD:Q320111,Deutsche Vermögensberatung,Deutsche Vermögensberatung,K,DEUTSCHE VERMÖGENSBERATUNG,dvag.de,35000,Q320111,https://www.wikidata.org/wiki/Q320111
+KR,WD:Q497860,Hanwha Ocean,Hanwha Ocean,C,HANWHA OCEAN,hanwhaocean.com,35000,Q497860,https://www.wikidata.org/wiki/Q497860
+IR,WD:Q5711025,Defense Industries Organization,Defense Industries Organization,C,DEFENSE INDUSTRIES ORGANIZATION,mod.gov.ir,35000,Q5711025,https://www.wikidata.org/wiki/Q5711025
+DE,WD:Q701338,C&A,C&A,G,C&A,c-and-a.com,35000,Q701338,https://www.wikidata.org/wiki/Q701338
+US,2TGYMUGI08PO8X8L6150,General Mills,General Mills,C,GENERAL MILLS,generalmills.com,35000,Q629998,https://www.wikidata.org/wiki/Q629998
+US,RCGZFPDMRW58VJ54VR07,Salesforce,Salesforce,J,SALESFORCE,salesforce.com,35000,Q941127,https://www.wikidata.org/wiki/Q941127
+US,Y6X4K52KMJMZE7I7MY94,S&P Global,S&P Global,K,S&P GLOBAL,spglobal.com,35000,Q868587,https://www.wikidata.org/wiki/Q868587
+MY,WD:Q1584297,Tenaga Nasional,Tenaga Nasional,D,TENAGA NASIONAL,tnb.com.my,34938,Q1584297,https://www.wikidata.org/wiki/Q1584297
+JP,353800GPI4Z3MGDGN142,Asahi Kasei,Asahi Kasei,C,ASAHI KASEI,asahi-kasei.co.jp,34670,Q720489,https://www.wikidata.org/wiki/Q720489
+JP,353800X4VR3BHEUCJB42,Hoya Corporation,Hoya Corporation,C,HOYA CORPORATION,hoya.com,34635,Q368777,https://www.wikidata.org/wiki/Q368777
+JP,353800YEPK9PD7QO3449,Sharp Corporation,Sharp Corporation,C,SHARP CORPORATION,corporate.jp.sharp,34549,Q53227,https://www.wikidata.org/wiki/Q53227
+CH,549300R3N69ECGYPU434,Sika AG,Sika AG,F,SIKA AG,sika.com,34476,Q691382,https://www.wikidata.org/wiki/Q691382
+US,784F5XWPLTWKTBV3E584,Goldman Sachs,Goldman Sachs,K,GOLDMAN SACHS,goldmansachs.com,34400,Q193326,https://www.wikidata.org/wiki/Q193326
+CZ,529900I8XOZDM4ZQSQ21,Škoda,Škoda,C,ŠKODA|ŠKODA AUTO,skoda-auto.com,34006,Q29637,https://www.wikidata.org/wiki/Q29637
+US,5493006XZOVPY83VHP23,Exelon Corporation,Exelon Corporation,D,EXELON|EXELON CORPORATION,exeloncorp.com,34000,Q1383669,https://www.wikidata.org/wiki/Q1383669
+US,549300BUDHS3LRWBE814,VMware,VMware,J,VMWARE,vmware.com,34000,Q11407,https://www.wikidata.org/wiki/Q11407
+US,549300ZO77UNR6NRBR11,AMC Theatres,AMC Theatres,J,AMC THEATRES,amctheatres.com,34000,Q294721,https://www.wikidata.org/wiki/Q294721
+US,549300KTTIRAOGXCRV69,Vertiv,Vertiv,C,VERTIV,vertiv.com,34000,Q5370909,https://www.wikidata.org/wiki/Q5370909
+MY,5493003RZQYJM7QGNE15,Petronas,Petronas,B,PETRONAS,petronasgas.com,33944,Q221692,https://www.wikidata.org/wiki/Q221692
+DE,5493008UU4WZCTFX0294,ALSTOM Transportation Germany,ALSTOM Transportation Germany,H,ALSTOM TRANSPORTATION GERMANY,,33800,Q688893,https://www.wikidata.org/wiki/Q688893
+US,549300ZFEEJ2IP5VME73,State Street Corporation,State Street Corporation,K,STATE STREET CORPORATION,statestreet.com,33783,Q2037125,https://www.wikidata.org/wiki/Q2037125
+HR,529900VVXGAWG6MCDO69,Müller,Müller,G,MÜLLER,mueller.si,33635,Q1958759,https://www.wikidata.org/wiki/Q1958759
+CZ,529900S5R9YHJHYKKG94,ČEZ,ČEZ,D,ČEZ|ČEZ GROUP,cez.cz,33617,Q336735,https://www.wikidata.org/wiki/Q336735
+GB,WD:Q4897114,Bestway,Bestway,G,BESTWAY,bestwaygroup.co.uk,33600,Q4897114,https://www.wikidata.org/wiki/Q4897114
+US,LONOZNOJYIBXOHXWDB86,Kellogg's,Kellogg's,C,KELLOGG'S,kelloggcompany.com,33577,Q856897,https://www.wikidata.org/wiki/Q856897
+PL,G30CO71KTT9JDYJESN22,KGHM Polska Miedź,KGHM Polska Miedź,B,KGHM POLSKA MIEDŹ,kghm.com,33568,Q1476710,https://www.wikidata.org/wiki/Q1476710
+RU,WD:Q4418250,Siberian Coal Energy Company,Siberian Coal Energy Company,B,SIBERIAN COAL ENERGY COMPANY,suek.ru,33500,Q4418250,https://www.wikidata.org/wiki/Q4418250
+PL,259400TOMPUOLS65II22,Orange Polska,Orange Polska,J,ORANGE POLSKA,orange.pl,33421,Q1465005,https://www.wikidata.org/wiki/Q1465005
+US,AR5L2ODV9HN37376R084,Mastercard,Mastercard,K,MASTERCARD,mastercard.com,33400,Q489921,https://www.wikidata.org/wiki/Q489921
+DE,5299001GRRO0Z25YZT52,Knorr-Bremse,Knorr-Bremse,H,KNORR-BREMSE,knorr-bremse.com,33319,Q256290,https://www.wikidata.org/wiki/Q256290
+BR,WD:Q3064573,Marfrig S.A.,Marfrig S.A.,C,MARFRIG S.A.,marfrig.com.br,33318,Q3064573,https://www.wikidata.org/wiki/Q3064573
+JP,5299000Y52IFDI1I2A21,Olympus,Olympus,C,OLYMPUS|OLYMPUS CORPORATION,olympus-global.com,33300,Q688619,https://www.wikidata.org/wiki/Q688619
+IT,529900X0H1IO3RS1A464,Prysmian Group,Prysmian Group,C,PRYSMIAN GROUP,prysmian.com,33161,Q1964784,https://www.wikidata.org/wiki/Q1964784
+CH,WD:Q671216,Triumph International,Triumph International,G,TRIUMPH INTERNATIONAL,uk.triumph.com,33000,Q671216,https://www.wikidata.org/wiki/Q671216
+JP,5493008FFSI8SQ74AT93,Kawasaki Heavy Industries,Kawasaki Heavy Industries,C,KAWASAKI HEAVY INDUSTRIES,khi.co.jp,32706,Q748148,https://www.wikidata.org/wiki/Q748148
+RU,894500DKUWVBYZLLE651,Alrosa,Alrosa,B,ALROSA,alrosa.ru,32475,Q294508,https://www.wikidata.org/wiki/Q294508
+IT,BUCRF72VH5RBN7X3VL35,Eni,Eni,B,ENI,eni.com,32349,Q565594,https://www.wikidata.org/wiki/Q565594
+DE,WD:Q2130754,Randstad Deutschland,Randstad Deutschland,N,RANDSTAD DEUTSCHLAND,randstad.de,32200,Q2130754,https://www.wikidata.org/wiki/Q2130754
+GB,2138001E12GWLLDQQF16,Dixons Carphone,Dixons Carphone,G,CURRYS PLC|DIXONS CARPHONE,dixonscarphone.com,32000,Q16980420,https://www.wikidata.org/wiki/Q16980420
+US,C77OMXDER63WLJCSKT03,Virtusa,Virtusa,J,VIRTUSA,virtusa.com,32000,Q2516971,https://www.wikidata.org/wiki/Q2516971
+DE,WD:Q884975,Remondis,Remondis,E,REMONDIS,remondis.de,32000,Q884975,https://www.wikidata.org/wiki/Q884975
+US,529900ZBUWWUV7BKGX39,Bed Bath & Beyond,Bed Bath & Beyond,G,BED BATH & BEYOND|BED BATH & BEYOND INC.,,32000,Q813782,https://www.wikidata.org/wiki/Q813782
+IN,WD:Q2003611,Banco indio de ultramar,Banco indio de ultramar,K,BANCO INDIO DE ULTRAMAR|INDIAN OVERSEAS BANK,iob.bank.in,31846,Q2003611,https://www.wikidata.org/wiki/Q2003611
+HU,213800RME8DSSB1XGC68,Magyar Posta,Magyar Posta,H,MAGYAR POSTA,posta.hu,31843,Q145614,https://www.wikidata.org/wiki/Q145614
+DE,529900BSVWL1G7CV5J16,DB Cargo,DB Cargo,H,DB CARGO,dbcargo.com,31770,Q44353,https://www.wikidata.org/wiki/Q44353
+US,549300JZ4OKEHW3DPJ59,Visa Inc.,Visa Inc.,K,VISA INC.,corporate.visa.com,31600,Q328840,https://www.wikidata.org/wiki/Q328840
+US,549300LO13MQ9HYSTR83,Archer Daniels Midland Company,Archer Daniels Midland Company,C,ARCHER DANIELS MIDLAND|ARCHER DANIELS MIDLAND COMPANY,adm.com,31600,Q632694,https://www.wikidata.org/wiki/Q632694
+US,549300GGJCRSI2TIEJ46,Nucor,Nucor,C,NUCOR,nucor.com,31400,Q1645081,https://www.wikidata.org/wiki/Q1645081
+DE,41GUOJQTALQHLF39XJ34,Evonik Industries,Evonik Industries,C,EVONIK INDUSTRIES,evonik.com,31053,Q473513,https://www.wikidata.org/wiki/Q473513
+CN,254900AL64IANZYI1E02,Baidu,Baidu,J,BAIDU,baidu.com,31000,Q14772,https://www.wikidata.org/wiki/Q14772
+US,WDJNR2L6D8RWOEB8T652,Texas Instruments,Texas Instruments,C,TEXAS INSTRUMENTS,ti.com,31000,Q193412,https://www.wikidata.org/wiki/Q193412
+AU,WD:Q4997829,Bunnings Group,Bunnings Group,G,BUNNINGS GROUP,bunnings.com.au,31000,Q4997829,https://www.wikidata.org/wiki/Q4997829
+NO,549300N1SDN71ZZ8BO45,Norsk Hydro,Norsk Hydro,C,NORSK HYDRO,hydro.com,31000,Q511031,https://www.wikidata.org/wiki/Q511031
+US,5493002J2SVENP0PVK27,Anheuser-Busch,Anheuser-Busch,C,ANHEUSER-BUSCH,anheuser-busch.com,30849,Q125074,https://www.wikidata.org/wiki/Q125074
+ID,WD:Q12471462,Alfamidi,Alfamidi,G,ALFAMIDI,alfamidiku.com,30558,Q12471462,https://www.wikidata.org/wiki/Q12471462
+RU,253400MSLG0NS4C3NB96,Aeroflot,Aeroflot,H,AEROFLOT,aeroflot.com,30328,Q58707,https://www.wikidata.org/wiki/Q58707
+US,0XOOAY5P5J7Q734SEC89,Precision Castparts Corp.,Precision Castparts Corp.,C,PRECISION CASTPARTS CORP.,precast.com,30100,Q7239519,https://www.wikidata.org/wiki/Q7239519
+LI,529900J9F41PU70ANE36,Hilti,Hilti,C,HILTI,hilti.group,30000,Q1361530,https://www.wikidata.org/wiki/Q1361530
+DK,WD:Q138913,JYSK,JYSK,G,JYSK,jysk.com,30000,Q138913,https://www.wikidata.org/wiki/Q138913
+RU,WD:Q1762250,Uralvagonzavod,Uralvagonzavod,C,URALVAGONZAVOD,uralvagonzavod.ru,30000,Q1762250,https://www.wikidata.org/wiki/Q1762250
+GB,WD:Q2000610,Specsavers,Specsavers,G,SPECSAVERS,specsavers.com,30000,Q2000610,https://www.wikidata.org/wiki/Q2000610
+US,WD:Q2471622,UST Global,UST Global,J,UST|UST GLOBAL,ust.com,30000,Q2471622,https://www.wikidata.org/wiki/Q2471622
+JP,3538001NOZ9CR8H1YZ84,UNIQLO,UNIQLO,G,UNIQLO,uniqlo.com,30000,Q26070,https://www.wikidata.org/wiki/Q26070
+TW,WD:Q4215912,Maxxis,Maxxis,C,MAXXIS,maxxis.com,30000,Q4215912,https://www.wikidata.org/wiki/Q4215912
+US,HLYYNH7UQUORYSJQCN42,Bristol-Myers Squibb,Bristol-Myers Squibb,C,BRISTOL-MYERS SQUIBB,bms.com,30000,Q266423,https://www.wikidata.org/wiki/Q266423
+US,WD:Q5133094,Cleveland-Cliffs,Cleveland-Cliffs,C,CLEVELAND-CLIFFS,clevelandcliffs.com,30000,Q5133094,https://www.wikidata.org/wiki/Q5133094
+JP,549300ZHW0TR2QZ0NY83,Omron,Omron,C,OMRON,omron.co.jp,30000,Q501376,https://www.wikidata.org/wiki/Q501376
+CH,WD:Q688082,Bata,Bata,G,BATA|BATA LIMITED,bata.com,30000,Q688082,https://www.wikidata.org/wiki/Q688082
+BR,WD:Q6729763,Magazine Luiza,Magazine Luiza,G,MAGAZINE LUIZA,magazineluiza.com.br,30000,Q6729763,https://www.wikidata.org/wiki/Q6729763
+MX,WD:Q6142853,Ternium México,Ternium México,C,TERNIUM MÉXICO,hylsaternium.com.mx,30000,Q6142853,https://www.wikidata.org/wiki/Q6142853
+TR,789000748KTQCUMJ0R25,Arçelik,Arçelik,C,ARÇELIK,arcelik.com.tr,30000,Q640497,https://www.wikidata.org/wiki/Q640497
+TW,WD:Q643271,AOC International,AOC International,C,AOC INTERNATIONAL,aoc.com,30000,Q643271,https://www.wikidata.org/wiki/Q643271
+US,JJKC32MCHWDI71265Z06,Truist Financial,Truist Financial,K,TRUIST FINANCIAL,truist.com,30000,Q795486,https://www.wikidata.org/wiki/Q795486
+BE,5493000O0NZ1BCXO8K39,Colruyt,Colruyt,G,COLRUYT|COLRUYT GROUP,colruytgroup.com,29956,Q1111963,https://www.wikidata.org/wiki/Q1111963
+GB,213800ZVIELEA55JMJ32,Diageo,Diageo,C,DIAGEO,diageo.com,29860,Q161140,https://www.wikidata.org/wiki/Q161140
+RS,485100D6O75BH8V9F768,Elektroprivreda Srbije,Elektroprivreda Srbije,D,ELEKTROPRIVREDA SRBIJE,eps.rs,29799,Q1327532,https://www.wikidata.org/wiki/Q1327532
+CO,54930052NWJRPNMP1W58,Bancolombia,Bancolombia,K,BANCOLOMBIA,bancolombia.com,29731,Q806206,https://www.wikidata.org/wiki/Q806206
+CH,WD:Q672043,Bauhaus,Bauhaus,G,BAUHAUS,bauhaus.info,29600,Q672043,https://www.wikidata.org/wiki/Q672043
+US,DS830JTTZQN6GK0I2E41,LKQ Corporation,LKQ Corporation,C,LKQ CORPORATION,lkqcorp.com,29500,Q20711490,https://www.wikidata.org/wiki/Q20711490
+JP,353800TWQ62HNEKBPW95,Nippon Sheet Glass,Nippon Sheet Glass,C,NIPPON SHEET GLASS,nsg.co.jp,29340,Q326700,https://www.wikidata.org/wiki/Q326700
+SG,WD:Q2042423,Oversea-Chinese Banking Corporation,Oversea-Chinese Banking Corporation,K,OVERSEA-CHINESE BANKING CORPORATION,ocbc.com,29174,Q2042423,https://www.wikidata.org/wiki/Q2042423
+SE,549300W4IYQJIBX9XR63,PostNord,PostNord,H,POSTNORD,postnord.fi,29000,Q3181430,https://www.wikidata.org/wiki/Q3181430
+UA,WD:Q491289,ArcelorMittal Kryvyi Rih,ArcelorMittal Kryvyi Rih,C,ARCELORMITTAL KRYVYI RIH,ukraine.arcelormittal.com,29000,Q491289,https://www.wikidata.org/wiki/Q491289
+TH,WD:Q962865,Banco Krung Thai,Banco Krung Thai,K,BANCO KRUNG THAI|KRUNGTHAI BANK,krungthai.com,29000,Q962865,https://www.wikidata.org/wiki/Q962865
+GR,WD:Q7536037,Sklavenitis,Sklavenitis,C,SKLAVENITIS,sklavenitis.gr,29000,Q7536037,https://www.wikidata.org/wiki/Q7536037
+FI,529900ODI3047E2LIV03,Nordea,Nordea,K,NORDEA,nordea.se,28989,Q1123823,https://www.wikidata.org/wiki/Q1123823
+CZ,31570010000000033560,Agrofert,Agrofert,C,AGROFERT,agrofert.cz,28969,Q5374450,https://www.wikidata.org/wiki/Q5374450
+PH,WD:Q45208078,Jollibee Group,Jollibee Group,I,JOLLIBEE GROUP,jollibeegroup.com,28946,Q45208078,https://www.wikidata.org/wiki/Q45208078
+JP,5299008QCD0YDT5OF506,Shiseido,Shiseido,C,SHISEIDO,corp.shiseido.com,28793,Q728185,https://www.wikidata.org/wiki/Q728185
+RU,253400C0ETXZ1NMZ3W36,VimpelCom,VimpelCom,J,VIMPELCOM,about.beeline.ru,28500,Q1562664,https://www.wikidata.org/wiki/Q1562664
+ID,WD:Q750303,Astra Agro Lestari,Astra Agro Lestari,A,ASTRA AGRO LESTARI,astra-agro.co.id,28465,Q750303,https://www.wikidata.org/wiki/Q750303
+RU,WD:Q4310722,Vysokotochnye Kompleksy,Vysokotochnye Kompleksy,C,VYSOKOTOCHNYE KOMPLEKSY,,28278,Q4310722,https://www.wikidata.org/wiki/Q4310722
+PL,259400D4E0H5BGXNIK97,Jastrzębska Spółka Węglowa,Jastrzębska Spółka Węglowa,B,JASTRZĘBSKA SPÓŁKA WĘGLOWA,jsw.pl,28268,Q3507748,https://www.wikidata.org/wiki/Q3507748
+NG,WD:Q4672418,Banco de acceso,Banco de acceso,K,ACCESS BANK|BANCO DE ACCESO,accessbankplc.com,28121,Q4672418,https://www.wikidata.org/wiki/Q4672418
+DE,5299001OU9CSE29O6S05,Rheinmetall,Rheinmetall,C,RHEINMETALL|RHEINMETALL AG,rheinmetall.com,28054,Q161544,https://www.wikidata.org/wiki/Q161544
+CA,L2TEUTQ8OSHMJWVLCE40,Telus,Telus,J,TELUS|TELUS COMMUNICATIONS,telus.com,28000,Q165858,https://www.wikidata.org/wiki/Q165858
+EG,WD:Q16245812,Asfour crystal,Asfour crystal,C,ASFOUR CRYSTAL,asfourcrystal.com,28000,Q16245812,https://www.wikidata.org/wiki/Q16245812
+NO,5967007LIEEXZXGHY826,NorgesGruppen,NorgesGruppen,G,NORGESGRUPPEN,norgesgruppen.no,28000,Q2575956,https://www.wikidata.org/wiki/Q2575956
+NO,54930050TPKOLSE1ZZ71,Wilh. Wilhelmsen,Wilh. Wilhelmsen,H,WILH. WILHELMSEN,wilhelmsen.com,28000,Q947372,https://www.wikidata.org/wiki/Q947372
+IN,335800BO2LHWJJ8TZI32,Tata Motors Cars,Tata Motors Cars,C,TATA MOTORS CARS|TATA MOTORS PASSENGER VEHICLES,tata.cars,27948,Q7687819,https://www.wikidata.org/wiki/Q7687819
+DE,529900JSFZ4TS59HKD79,EnBW,EnBW,D,ENBW,enbw.com,27899,Q644304,https://www.wikidata.org/wiki/Q644304
+GB,YF0Y5B0IB8SM0ZFG9G81,Aviva,Aviva,K,AVIVA,aviva.com,27873,Q791179,https://www.wikidata.org/wiki/Q791179
+JP,353800TVPXCGWDZIIU09,NTT Docomo,NTT Docomo,J,NTT DOCOMO,docomo.ne.jp,27558,Q853958,https://www.wikidata.org/wiki/Q853958
+UA,WD:Q1515015,PrivatBank,PrivatBank,K,PRIVATBANK,privatbank.ua,27507,Q1515015,https://www.wikidata.org/wiki/Q1515015
+US,529900TACNVLY9DCR586,Progressive Corporation,Progressive Corporation,K,PROGRESSIVE CORPORATION,progressive.com,27250,Q7248721,https://www.wikidata.org/wiki/Q7248721
+FR,969500N6AVPA51648T62,Rexel,Rexel,G,REXEL,rexel.com,27086,Q962489,https://www.wikidata.org/wiki/Q962489
+DE,984500883BA5AQ14C037,Synlab,Synlab,Q,SYNLAB|SYNLAB GROUP,synlab.com,27000,Q2376015,https://www.wikidata.org/wiki/Q2376015
+RU,WD:Q4173198,Eurosibenergo,Eurosibenergo,D,EUROSIBENERGO,eurosib.ru,27000,Q4173198,https://www.wikidata.org/wiki/Q4173198
+US,254900OFQDXZRKRCV808,"KBR, Inc.","KBR, Inc.",F,"KBR, INC.",kbr.com,27000,Q596499,https://www.wikidata.org/wiki/Q596499
+CN,WD:Q88313722,Jingye Group,Jingye Group,C,JINGYE GROUP,jingyesteel.com.cn,27000,Q88313722,https://www.wikidata.org/wiki/Q88313722
+DK,5299007OWYZ6I1E46843,Pandora,Pandora,G,PANDORA,pandoragroup.com,26985,Q2241604,https://www.wikidata.org/wiki/Q2241604
+UA,WD:Q937993,Motor Sich,Motor Sich,C,MOTOR SICH,motorsich.com,26985,Q937993,https://www.wikidata.org/wiki/Q937993
+LU,WD:Q642106,Tenaris,Tenaris,B,TENARIS,tenaris.com,26980,Q642106,https://www.wikidata.org/wiki/Q642106
+ID,WD:Q806626,Banco Central Asia,Banco Central Asia,K,BANCO CENTRAL ASIA|BANK CENTRAL ASIA,bca.co.id,26915,Q806626,https://www.wikidata.org/wiki/Q806626
+IT,549300W384M3RI3VXU42,Gruppo TIM,Gruppo TIM,J,GRUPPO TIM|TIM GROUP,gruppotim.it,26874,Q144617,https://www.wikidata.org/wiki/Q144617
+RU,253400QS6NB20B1EVG74,Yandex,Yandex,J,YANDEX,yandex.com,26700,Q5281,https://www.wikidata.org/wiki/Q5281
+UA,WD:Q4281587,Illich Steel & Iron Works,Illich Steel & Iron Works,C,ILLICH STEEL & IRON WORKS,ilyich.com.ua,26682,Q4281587,https://www.wikidata.org/wiki/Q4281587
+US,ZV20P4CNJVT8V1ZGJ064,ON Semiconductor,ON Semiconductor,C,ON SEMICONDUCTOR|ONSEMI,onsemi.com,26400,Q1671509,https://www.wikidata.org/wiki/Q1671509
+GB,213800LOZA69QFDC9N34,Mondi Group,Mondi Group,C,MONDI GROUP,mondigroup.com,26300,Q779252,https://www.wikidata.org/wiki/Q779252
+US,ODVCVCQG2BP6VHV36M30,American International Group,American International Group,K,AMERICAN INTERNATIONAL GROUP,aig.com,26200,Q212235,https://www.wikidata.org/wiki/Q212235
+ZA,529900GES0BUVJEDKF90,Telkom,Telkom,J,TELKOM,telkom.co.za,26133,Q1818970,https://www.wikidata.org/wiki/Q1818970
+DK,5493005XXPWUMR2E5305,Kirkbi,Kirkbi,C,KIRKBI,kirkbi.com,26086,Q12321895,https://www.wikidata.org/wiki/Q12321895
+SE,WD:Q18287037,Ambea,Ambea,Q,AMBEA,ambea.se,26000,Q18287037,https://www.wikidata.org/wiki/Q18287037
+DE,WD:Q990692,Brose Fahrzeugteile,Brose Fahrzeugteile,C,BROSE FAHRZEUGTEILE,brose.com,26000,Q990692,https://www.wikidata.org/wiki/Q990692
+US,WD:Q794565,Aéropostale,Aéropostale,G,AÉROPOSTALE,aeropostale.com,26000,Q794565,https://www.wikidata.org/wiki/Q794565
+US,FU4LY2G4933NH2E1CP29,Adobe Inc.,Adobe Inc.,J,ADOBE|ADOBE INC.,adobe.com,25988,Q11463,https://www.wikidata.org/wiki/Q11463
+SE,549300UINV5RINHGMG07,Skanska,Skanska,F,SKANSKA,skanska.com,25900,Q1537811,https://www.wikidata.org/wiki/Q1537811
+IT,J4CP7MHCXR8DAQMKIL78,Monte dei Paschi di Siena,Monte dei Paschi di Siena,K,BANCA MONTE DEI PASCHI DI SIENA|MONTE DEI PASCHI DI SIENA,mps.it,25781,Q46730,https://www.wikidata.org/wiki/Q46730
+ID,WD:Q2882611,Banco Negara Indonesia,Banco Negara Indonesia,K,BANCO NEGARA INDONESIA|BANK NEGARA INDONESIA,bni.co.id,25344,Q2882611,https://www.wikidata.org/wiki/Q2882611
+IT,WD:Q1757237,Riva Group,Riva Group,C,RIVA GROUP,rivagroup.com,25167,Q1757237,https://www.wikidata.org/wiki/Q1757237
+DK,WD:Q1063455,The Lego Group,The Lego Group,J,THE LEGO GROUP,lego.com,25136,Q1063455,https://www.wikidata.org/wiki/Q1063455
+CN,WD:Q105169385,Pharmaron,Pharmaron,C,PHARMARON,pharmaron.cn,25088,Q105169385,https://www.wikidata.org/wiki/Q105169385
+RU,213800HE6VDVJWT85874,MegaFon,MegaFon,J,MEGAFON,moscow.megafon.ru,25000,Q1720713,https://www.wikidata.org/wiki/Q1720713
+AZ,WD:Q25542791,Veyseloglu Group of Companies,Veyseloglu Group of Companies,H,VEYSELOGLU GROUP OF COMPANIES,veyseloglu.az,25000,Q25542791,https://www.wikidata.org/wiki/Q25542791
+GB,213800TSKOLX4EU6L377,Babcock International,Babcock International,C,BABCOCK INTERNATIONAL,babcockinternational.com,25000,Q385426,https://www.wikidata.org/wiki/Q385426
+RU,WD:Q4244747,Kuzbassrazrezugol,Kuzbassrazrezugol,B,KUZBASSRAZREZUGOL,kru.ru,25000,Q4244747,https://www.wikidata.org/wiki/Q4244747
+DK,549300CZQ7M256JLCF80,Falck,Falck,Q,FALCK,falck.dk,25000,Q602168,https://www.wikidata.org/wiki/Q602168
+BR,WD:Q6108936,JSL S.A.,JSL S.A.,C,JSL S.A.,,25000,Q6108936,https://www.wikidata.org/wiki/Q6108936
+RU,WD:Q809985,Bashneft,Bashneft,B,BASHNEFT,bashneft.com,25000,Q809985,https://www.wikidata.org/wiki/Q809985
+FR,969500Y4IJGHJE2MTJ13,Hermès,Hermès,C,HERMÈS,hermes.com,25000,Q843887,https://www.wikidata.org/wiki/Q843887
+HU,WD:Q549181,Grupo MOL,Grupo MOL,B,GRUPO MOL|MOL GROUP,molgroup.info,24986,Q549181,https://www.wikidata.org/wiki/Q549181
+JP,5299009QN2NZ191KLS29,Tokio Marine,Tokio Marine,K,TOKIO MARINE,tokiomarinehd.com,24959,Q1812086,https://www.wikidata.org/wiki/Q1812086
+TR,789000FIRX9MDN0KTM91,Turquía Banco de Negocios,Turquía Banco de Negocios,K,TURQUÍA BANCO DE NEGOCIOS|İŞBANK,isbank.com.tr,24887,Q909613,https://www.wikidata.org/wiki/Q909613
+PL,2594008YSYXYOTBSQL93,Polskie Górnictwo Naftowe i Gazownictwo,Polskie Górnictwo Naftowe i Gazownictwo,B,POLSKIE GÓRNICTWO NAFTOWE I GAZOWNICTWO,pgnig.pl,24763,Q673670,https://www.wikidata.org/wiki/Q673670
+DE,529900HNOAA1KXQJUQ27,DZ Bank,DZ Bank,K,DZ BANK,dzbank.de,24642,Q524424,https://www.wikidata.org/wiki/Q524424
+KR,WD:Q483231,Hyundai Heavy Industries,Hyundai Heavy Industries,C,HD HYUNDAI HEAVY INDUSTRIES|HYUNDAI HEAVY INDUSTRIES,hhi.co.kr,24400,Q483231,https://www.wikidata.org/wiki/Q483231
+KY,8368006Y2DHY77ADSY31,DiDi Global,DiDi Global,H,DIDI GLOBAL,,24396,Q113153195,https://www.wikidata.org/wiki/Q113153195
+MX,549300O4AF0C816ILN62,Grupo Televisa,Grupo Televisa,J,GRUPO TELEVISA,televisa.com,24362,Q47099,https://www.wikidata.org/wiki/Q47099
+PL,259400O79EWIK4XZPL40,Asseco,Asseco,J,ASSECO|ASSECO POLAND,asseco.pl,24302,Q740032,https://www.wikidata.org/wiki/Q740032
+GR,5UMCZOEYKCVFAW8ZLO05,Banco Nacional de Grecia,Banco Nacional de Grecia,K,BANCO NACIONAL DE GRECIA|NATIONAL BANK OF GREECE,nbg.gr,24187,Q1816028,https://www.wikidata.org/wiki/Q1816028
+SG,WD:Q705417,DBS Bank,DBS Bank,K,DBS BANK,dbs.com.sg,24174,Q705417,https://www.wikidata.org/wiki/Q705417
+TR,WD:Q696003,Banco Agrícola,Banco Agrícola,K,BANCO AGRÍCOLA|ZIRAAT BANK,ziraatbank.com.tr,24092,Q696003,https://www.wikidata.org/wiki/Q696003
+PL,259400NUS7MKGPJL4752,LPP,LPP,G,LPP,lppsa.com,24000,Q11752350,https://www.wikidata.org/wiki/Q11752350
+IT,8156005BDF49128B6239,Fincantieri,Fincantieri,C,FINCANTIERI,fincantieri.com,24000,Q1327429,https://www.wikidata.org/wiki/Q1327429
+CA,549300561UZND4C7B569,Thomson Reuters,Thomson Reuters,J,THOMSON REUTERS,thomsonreuters.com,24000,Q1141267,https://www.wikidata.org/wiki/Q1141267
+FI,549300EW2KM4KROKQV31,TietoEVRY,TietoEVRY,J,TIETOEVRY,tieto.com,24000,Q1423707,https://www.wikidata.org/wiki/Q1423707
+RU,WD:Q4760297,Kurganmashzavod,Kurganmashzavod,C,KURGANMASHZAVOD,kmz.ru,24000,Q4760297,https://www.wikidata.org/wiki/Q4760297
+IN,WD:Q1967805,NTPC Limited,NTPC Limited,D,NTPC LIMITED,ntpc.co.in,23860,Q1967805,https://www.wikidata.org/wiki/Q1967805
+AT,WD:Q2003025,Novomatic,Novomatic,R,NOVOMATIC,novomatic.at,23849,Q2003025,https://www.wikidata.org/wiki/Q2003025
+CA,WD:Q1436921,Ford Motor Company of Canada,Ford Motor Company of Canada,C,FORD MOTOR COMPANY OF CANADA,ford.ca,23500,Q1436921,https://www.wikidata.org/wiki/Q1436921
+DE,529900BU5B7N9GE4XU15,Fielmann,Fielmann,G,FIELMANN,fielmann.de,23412,Q457822,https://www.wikidata.org/wiki/Q457822
+GB,549300HOGQ7E0TY86138,The Sun Insurance Office,The Sun Insurance Office,K,RSA INSURANCE GROUP|THE SUN INSURANCE OFFICE,rsagroup.com,23330,Q1780407,https://www.wikidata.org/wiki/Q1780407
+GB,213800MJL6IPZS3ASA11,Smiths Group,Smiths Group,C,SMITHS GROUP,smiths-group.com,23250,Q2295406,https://www.wikidata.org/wiki/Q2295406
+BY,WD:Q115873822,Belpalivagaz,Belpalivagaz,H,BELPALIVAGAZ,topgas.by,23000,Q115873822,https://www.wikidata.org/wiki/Q115873822
+IE,635400TLVVBNXLFHWC59,Kerry Group,Kerry Group,C,KERRY GROUP,kerrygroup.com,23000,Q253967,https://www.wikidata.org/wiki/Q253967
+US,WD:Q5317253,Café Bros Holandés,Café Bros Holandés,G,CAFÉ BROS HOLANDÉS|DUTCH BROS. COFFEE,dutchbros.com,23000,Q5317253,https://www.wikidata.org/wiki/Q5317253
+DE,52990087UKA0U2TO8412,Airbus Helicopters,Airbus Helicopters,F,AIRBUS HELICOPTERS,airbus.com,22899,Q155573,https://www.wikidata.org/wiki/Q155573
+BR,WD:Q10752027,General Motors do Brasil,General Motors do Brasil,C,GENERAL MOTORS DO BRASIL,gm.com.br,22894,Q10752027,https://www.wikidata.org/wiki/Q10752027
+US,KDTEY8BWE486IKZ3CC07,Paccar,Paccar,C,PACCAR,paccar.com,22800,Q1477661,https://www.wikidata.org/wiki/Q1477661
+PL,259400CXXTS5M4SKB438,PKP Cargo,PKP Cargo,H,PKP CARGO,pkpcargo.com,22711,Q742422,https://www.wikidata.org/wiki/Q742422
+US,5493007M0RIN8HY3MM77,Bunge Limited,Bunge Limited,C,BUNGE LIMITED,bunge.com,22706,Q1009458,https://www.wikidata.org/wiki/Q1009458
+JP,529900VJ2Q0182B3J852,Oki Electric Industry,Oki Electric Industry,C,OKI ELECTRIC INDUSTRY,oki.com,22640,Q786947,https://www.wikidata.org/wiki/Q786947
+GB,2138009TF1SYOMQLBJ60,Go-Ahead Group plc,Go-Ahead Group plc,H,GO-AHEAD GROUP PLC,go-ahead.com,22570,Q1166056,https://www.wikidata.org/wiki/Q1166056
+AT,549300V62YJ9HTLRI486,OMV AG,OMV AG,B,OMV|OMV AG,omv.com,22544,Q168238,https://www.wikidata.org/wiki/Q168238
+US,V1BYR0MM295ZFWYYS367,Kraft Foods Group,Kraft Foods Group,C,KRAFT FOODS GROUP,,22500,Q327751,https://www.wikidata.org/wiki/Q327751
+GB,5493001Z3ZE83NGK8Y12,Prudential plc,Prudential plc,K,PRUDENTIAL PLC,prudentialplc.com,22308,Q1374135,https://www.wikidata.org/wiki/Q1374135
+AR,549300MKPIRSJD8SB782,Telecom Argentina,Telecom Argentina,J,TELECOM ARGENTINA,telecom.com.ar,22014,Q1544312,https://www.wikidata.org/wiki/Q1544312
+US,WD:Q18150640,"Fanatics, Inc.","Fanatics, Inc.",J,"FANATICS, INC.",fanaticsinc.com,22000,Q18150640,https://www.wikidata.org/wiki/Q18150640
+SE,549300ZHO4JCQQI13M69,Saab,Saab,H,SAAB|SAAB GROUP,saab.com,22000,Q219501,https://www.wikidata.org/wiki/Q219501
+US,LYOM0B2GCF1JWXK5ZG04,AGCO Corporation,AGCO Corporation,C,AGCO|AGCO CORPORATION,agcocorp.com,22000,Q292292,https://www.wikidata.org/wiki/Q292292
+GB,529900IJ6T4P1O10R377,Arla Foods,Arla Foods,C,ARLA FOODS,arla.com,22000,Q674575,https://www.wikidata.org/wiki/Q674575
+RU,WD:Q899012,Sibur,Sibur,C,SIBUR,sibur.ru,22000,Q899012,https://www.wikidata.org/wiki/Q899012
+DE,5299006ZIILJ6VJVSJ32,Talanx,Talanx,K,TALANX,talanx.com,21965,Q2389856,https://www.wikidata.org/wiki/Q2389856
+DE,L47NHHI0Z9X22DV46U41,Beiersdorf,Beiersdorf,B,BEIERSDORF,beiersdorf.com,21743,Q201691,https://www.wikidata.org/wiki/Q201691
+DK,529900C0U279ORGJC950,ECCO,ECCO,G,ECCO,ecco.com,21712,Q1280255,https://www.wikidata.org/wiki/Q1280255
+US,WD:Q5401059,Estes Express Lines,Estes Express Lines,H,ESTES EXPRESS LINES,estes-express.com,21700,Q5401059,https://www.wikidata.org/wiki/Q5401059
+KZ,WD:Q1590386,Kazatomprom,Kazatomprom,B,KAZATOMPROM,kazatomprom.kz,21554,Q1590386,https://www.wikidata.org/wiki/Q1590386
+CZ,31570010000000034336,České dráhy,České dráhy,H,ČESKÉ DRÁHY,cd.cz,21550,Q304944,https://www.wikidata.org/wiki/Q304944
+DE,WD:Q320785,Franz Haniel & Cie.,Franz Haniel & Cie.,H,FRANZ HANIEL & CIE.,haniel.com,21519,Q320785,https://www.wikidata.org/wiki/Q320785
+DE,WD:Q31920439,Apleona,Apleona,L,APLEONA,apleona.com,21508,Q31920439,https://www.wikidata.org/wiki/Q31920439
+US,5299009TWK32WE417T96,Old Dominion Freight Line,Old Dominion Freight Line,H,OLD DOMINION FREIGHT LINE,odfl.com,21279,Q7083862,https://www.wikidata.org/wiki/Q7083862
+DK,213800YZFZSL5YVJ5P04,Heartland A/S,Heartland A/S,C,HEARTLAND A/S,heartland.co,21208,Q28172433,https://www.wikidata.org/wiki/Q28172433
+JP,5299000EPC47VJQOFB81,Renesas Technology,Renesas Technology,C,RENESAS ELECTRONICS|RENESAS TECHNOLOGY,renesas.com,21204,Q1196269,https://www.wikidata.org/wiki/Q1196269
+CH,5493005SL9HHOXS3B739,Swisscom,Swisscom,J,SWISSCOM,swisscom.ch,21125,Q644324,https://www.wikidata.org/wiki/Q644324
+CZ,3157008QV41DG6VBIM91,Česká pošta,Česká pošta,H,ČESKÁ POŠTA,ceskaposta.cz,21113,Q341090,https://www.wikidata.org/wiki/Q341090
+GR,ELPUFM0XZRZO4LFXW404,OTE,OTE,J,OTE|TELEKOM (GREECE),ote.gr,21086,Q206678,https://www.wikidata.org/wiki/Q206678
+RU,WD:Q1377835,Alfa Bank,Alfa Bank,K,ALFA BANK|ALFA-BANK,alfabank.ru,21036,Q1377835,https://www.wikidata.org/wiki/Q1377835
+DK,MAES062Z21O4RZ2U7M96,Danske Bank,Danske Bank,K,DANSKE BANK,danskebank.com,21022,Q1636974,https://www.wikidata.org/wiki/Q1636974
+US,GI7UBEJLXYLGR2C7GV83,Fiserv,Fiserv,K,FISERV,fiserv.com,21000,Q1420513,https://www.wikidata.org/wiki/Q1420513
+US,WD:Q16247191,Carvana,Carvana,G,CARVANA,carvana.com,21000,Q16247191,https://www.wikidata.org/wiki/Q16247191
+US,549300U0EXXFAQFAD785,Tenneco,Tenneco,C,TENNECO,tenneco.com,21000,Q1509038,https://www.wikidata.org/wiki/Q1509038
+AU,YLXNW6TI6QSK1H8H0N82,Qantas,Qantas,H,QANTAS|QANTAS AIRWAYS,qantas.com,21000,Q32491,https://www.wikidata.org/wiki/Q32491
+KR,WD:Q493094,Hankook Tire,Hankook Tire,C,HANKOOK TIRE|HANKOOK TIRE & TECHNOLOGY,hankooktire.com,21000,Q493094,https://www.wikidata.org/wiki/Q493094
+DE,529900PHZORTU6FSXE73,Jungheinrich,Jungheinrich,C,JUNGHEINRICH|JUNGHEINRICH AG,jungheinrich.dk,21000,Q536228,https://www.wikidata.org/wiki/Q536228
+US,549300WZN9I2QKLS0O94,Corteva Agriscience,Corteva Agriscience,B,CORTEVA|CORTEVA AGRISCIENCE,corteva.com,21000,Q63197674,https://www.wikidata.org/wiki/Q63197674
+KR,988400QG33WS7JEIV602,Korea Electric Power Corporation,Korea Electric Power Corporation,D,KOREA ELECTRIC POWER CORPORATION,home.kepco.co.kr,20957,Q486737,https://www.wikidata.org/wiki/Q486737
+KR,9884003WEA1PHW006037,SK Telecom,SK Telecom,J,SK TELECOM,sktelecom.com,20955,Q493145,https://www.wikidata.org/wiki/Q493145
+DE,WD:Q695230,Miele,Miele,C,MIELE,miele.com,20944,Q695230,https://www.wikidata.org/wiki/Q695230
+US,549300U68JXSOE16IN60,Northern Trust,Northern Trust,K,NORTHERN TRUST,northerntrust.com,20900,Q970695,https://www.wikidata.org/wiki/Q970695
+SE,549300ZQH0FIF1P0MX67,Nibe Industrier AB,Nibe Industrier AB,C,NIBE INDUSTRIER AB,nibe.eu,20884,Q10600414,https://www.wikidata.org/wiki/Q10600414
+RU,2534008CWTSB8JAUM458,Uralkali,Uralkali,B,URALKALI,uralkali.com,20800,Q904594,https://www.wikidata.org/wiki/Q904594
+SE,213800FSR9RNDUOTXO25,Telia Company,Telia Company,J,TELIA COMPANY,teliacompany.com,20800,Q862303,https://www.wikidata.org/wiki/Q862303
+DK,213800VIH5AL9VOSRF63,Bestseller,Bestseller,G,BESTSELLER,bestseller.com,20704,Q594721,https://www.wikidata.org/wiki/Q594721
+US,HZYLD3DK5XOX0WBVNB56,Papa John's,Papa John's,I,PAPA JOHN'S,papajohns.com,20700,Q2759586,https://www.wikidata.org/wiki/Q2759586
+JP,353800PFUKP5ONPJNZ86,Kansai Electric Power Company,Kansai Electric Power Company,D,KANSAI ELECTRIC POWER COMPANY,kepco.co.jp,20628,Q1365015,https://www.wikidata.org/wiki/Q1365015
+US,5493006F09YYUZLWC372,Perdue,Perdue,C,PERDUE|PERDUE FARMS,corporate.perduefarms.com,20590,Q7167716,https://www.wikidata.org/wiki/Q7167716
+DK,213800RM6L9LN78BVA56,Demant A/S,Demant A/S,Q,DEMANT A/S,demant.com,20500,Q2578453,https://www.wikidata.org/wiki/Q2578453
+CN,WD:Q105976216,"Ningxia Baofeng Energy Group Co., Ltd.","Ningxia Baofeng Energy Group Co., Ltd.",B,"NINGXIA BAOFENG ENERGY GROUP CO., LTD.",,20413,Q105976216,https://www.wikidata.org/wiki/Q105976216
+JP,549300F1YB9ARLPUKB67,DIC Corporation,DIC Corporation,C,DIC CORPORATION,dic-global.com,20411,Q15731340,https://www.wikidata.org/wiki/Q15731340
+JP,529900S5TENP3IJS7S02,Yamaha Corporation,Yamaha Corporation,C,YAMAHA|YAMAHA CORPORATION,jp.yamaha.com,20348,Q188454,https://www.wikidata.org/wiki/Q188454
+TG,WD:Q930225,Ecobank,Ecobank,K,ECOBANK,ecobank.com,20331,Q930225,https://www.wikidata.org/wiki/Q930225
+DE,529900GM211U62AM8Q82,Stihl,Stihl,C,STIHL,stihl.com,20246,Q239372,https://www.wikidata.org/wiki/Q239372
+US,WD:Q5012359,CKE Restaurants,CKE Restaurants,I,CKE RESTAURANTS,ckr.com,20200,Q5012359,https://www.wikidata.org/wiki/Q5012359
+DK,WD:Q1550517,Grundfos,Grundfos,C,GRUNDFOS,grundfos.com,20154,Q1550517,https://www.wikidata.org/wiki/Q1550517
+IN,WD:Q2003789,Indian Bank,Indian Bank,K,INDIAN BANK,indianbank.bank.in,20140,Q2003789,https://www.wikidata.org/wiki/Q2003789
+AU,4ZHCHI4KYZG2WVRT8631,Macquarie Group,Macquarie Group,K,MACQUARIE GROUP,macquarie.com,20105,Q1200904,https://www.wikidata.org/wiki/Q1200904
+CN,WD:Q814825,Foton Motor,Foton Motor,C,FOTON MOTOR,foton.com.cn,20043,Q814825,https://www.wikidata.org/wiki/Q814825
+TW,WD:Q717531,Chunghwa Telecom,Chunghwa Telecom,J,CHUNGHWA TELECOM,cht.com.tw,20008,Q717531,https://www.wikidata.org/wiki/Q717531
+DK,5299004T3M08D1IB2F28,VKR Holding,VKR Holding,F,VKR HOLDING,vkr-holding.com,20007,Q10711838,https://www.wikidata.org/wiki/Q10711838
+US,254900I70403OSGY4M28,Solventum,Solventum,J,SOLVENTUM,solventum.com,20000,Q124795355,https://www.wikidata.org/wiki/Q124795355
+CN,WD:Q1374128,Xi'an Aircraft Industrial Corporation,Xi'an Aircraft Industrial Corporation,C,XI'AN AIRCRAFT INDUSTRIAL CORPORATION,xac.com.cn,20000,Q1374128,https://www.wikidata.org/wiki/Q1374128
+IL,529900Q9CB1REUMZSS32,Elbit Systems,Elbit Systems,C,ELBIT SYSTEMS|ELBIT SYSTEMS LTD.,elbitsystems.com,20000,Q1325369,https://www.wikidata.org/wiki/Q1325369
+CH,549300Y5XD0883W6DC96,Chiquita Brands International,Chiquita Brands International,C,CHIQUITA BRANDS INTERNATIONAL,chiquita.com,20000,Q1074666,https://www.wikidata.org/wiki/Q1074666
+US,969500BB5ZH7LFB2BL43,CACI,CACI,J,CACI,caci.com,20000,Q1022711,https://www.wikidata.org/wiki/Q1022711
+US,549300B56MD0ZC402L06,Bloomberg L.P.,Bloomberg L.P.,J,BLOOMBERG L.P.,bloomberg.com,20000,Q13977,https://www.wikidata.org/wiki/Q13977
+US,549300F71ZY7A3B85J57,Hearst Communications,Hearst Communications,J,HEARST COMMUNICATIONS,hearst.com,20000,Q1065024,https://www.wikidata.org/wiki/Q1065024
+NO,OW6OFBNCKXC4US5C7523,Equinor,Equinor,B,EQUINOR|EQUINOR ASA,equinorstorage.de,20000,Q1776022,https://www.wikidata.org/wiki/Q1776022
+CN,WD:Q17380679,CEFC China Energy,CEFC China Energy,B,CEFC CHINA ENERGY,cefc.co,20000,Q17380679,https://www.wikidata.org/wiki/Q17380679
+SE,549300T5RZ1HA5HZ3109,Vattenfall,Vattenfall,D,VATTENFALL,vattenfall.se,20000,Q157675,https://www.wikidata.org/wiki/Q157675
+CN,WD:Q1579888,Neusoft,Neusoft,J,NEUSOFT,neusoft.com,20000,Q1579888,https://www.wikidata.org/wiki/Q1579888
+RU,WD:Q2448492,Concern Tractor Plants,Concern Tractor Plants,C,CONCERN TRACTOR PLANTS,,20000,Q2448492,https://www.wikidata.org/wiki/Q2448492
+DE,WD:Q2052213,Douglas Holding,Douglas Holding,G,DOUGLAS HOLDING,douglas.pl,20000,Q2052213,https://www.wikidata.org/wiki/Q2052213
+TH,WD:Q2038986,Banco Comercial de Siam,Banco Comercial de Siam,K,BANCO COMERCIAL DE SIAM|SIAM COMMERCIAL BANK,scb.co.th,20000,Q2038986,https://www.wikidata.org/wiki/Q2038986
+AT,WD:Q537781,Billa,Billa,G,BILLA,billa.at,20000,Q537781,https://www.wikidata.org/wiki/Q537781
+CN,WD:Q600178,HSBC (Hong Kong),HSBC (Hong Kong),K,HSBC (HONG KONG)|THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED,hsbc.com.hk,20000,Q600178,https://www.wikidata.org/wiki/Q600178
+DE,WD:Q671990,Kempinski,Kempinski,I,KEMPINSKI,kempinski.com,20000,Q671990,https://www.wikidata.org/wiki/Q671990
+VN,WD:Q7928543,Vietnam Posts and Telecommunications Group,Vietnam Posts and Telecommunications Group,J,VIETNAM POSTS AND TELECOMMUNICATIONS GROUP,vnpt.com.vn,20000,Q7928543,https://www.wikidata.org/wiki/Q7928543
+US,549300J0DYC0N31V7G13,"Workday, Inc.","Workday, Inc.",J,"WORKDAY, INC.",workday.com,20000,Q8034666,https://www.wikidata.org/wiki/Q8034666
+US,549300J4OQ973AEQEG06,Steak 'n Shake,Steak 'n Shake,C,STEAK 'N SHAKE,steaknshake.com,20000,Q7605233,https://www.wikidata.org/wiki/Q7605233
+FR,WD:Q762953,Perenco,Perenco,B,PERENCO,perenco.com,20000,Q762953,https://www.wikidata.org/wiki/Q762953
+SG,549300WV6GIDOZJTV909,Broadcom,Broadcom,C,BROADCOM,broadcom.com,20000,Q790060,https://www.wikidata.org/wiki/Q790060
+NO,549300IM1QSBY4SLPM26,Telenor,Telenor,J,TELENOR,telenor.com,20000,Q845632,https://www.wikidata.org/wiki/Q845632
