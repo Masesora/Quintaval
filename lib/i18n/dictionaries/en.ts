@@ -215,7 +215,7 @@ const en: Dictionary = {
   demo: { banner: "Demo mode: companies and votes are fictional." },
   unlock: {
     title: "Close to being listed",
-    subtitle: "Their score is already visible. With 5 votes they're listed on the QUIVEX5 index.",
+    subtitle: "The score shows from the first vote. With 5 votes, the company is listed on the QUIVEX5 index.",
     remaining: "{n} more votes to be listed",
     remainingOne: "1 more vote to be listed",
     progress: "{votes} of {min} votes",

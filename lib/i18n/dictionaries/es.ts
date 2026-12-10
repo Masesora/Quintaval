@@ -213,7 +213,7 @@ const es = {
   demo: { banner: "Modo demo: las empresas y los votos son ficticios." },
   unlock: {
     title: "Cerca de cotizar en la Bolsa",
-    subtitle: "Ya se puede ver su nota. Con 5 votos entran en la Bolsa QUIVEX5.",
+    subtitle: "La nota se ve desde el primer voto. Con 5 votos, la empresa entra en la Bolsa QUIVEX5.",
     remaining: "Faltan {n} votos para cotizar",
     remainingOne: "Falta 1 voto para cotizar",
     progress: "{votes} de {min} votos",

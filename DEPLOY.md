@@ -61,6 +61,8 @@ npx supabase@latest db push
 | `0007_logo_empresa.sql` | Logo de empresa (lo sube la propia empresa al reclamar su ficha) en «Mejor posicionadas» |
 | `0008_seo.sql` | Fichas indexables (con al menos un voto) para `sitemap.xml` |
 | `0009_etiqueta.sql` | Etiqueta insertable: eventos (vista, clic, voto) por dominio de origen, sin datos personales |
+| `0010_pg_cron_foto_diaria.sql` | Activa pg_cron y programa la foto diaria de la tendencia |
+| `0011_busqueda_por_marca.sql` | El buscador encuentra por marca o alias (Zara → Inditex) |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 
