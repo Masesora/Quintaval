@@ -13,6 +13,9 @@ const es = {
   hero: {
     tickerWeek: "en 7 días",
     tickerEmpty: "Aún no hay movimientos. El primer voto abre la sesión.",
+    noVotesYet: "Sin votos aún",
+    notListed: "¿No está tu empresa? Añádela y valórala",
+    addMissing: "No encontramos «{name}». Añádela con un enlace y valórala",
     tickerVote: "nuevo voto",
     badge: "Cada voto, con prueba de empleo",
     eyebrow: "LA NOTA DE QUIENES TRABAJAN O TRABAJARON ALLÍ",

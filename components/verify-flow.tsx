@@ -350,7 +350,7 @@ export function VerifyFlow({
       {step === "company" && (
         <div className="space-y-4">
           <Heading title={t.flow.company.title} subtitle={t.flow.company.subtitle} />
-          <CompanyPicker label={t.flow.company.title} value={null} onChange={(c) => void pickCompany(c)} accent="brand"
+          <CompanyPicker label={t.flow.company.title} value={null} onChange={(c) => void pickCompany(c)} accent="brand" inline
             onAddByLink={(name) => { setLinkName(name); setLink(""); go("addLink"); }} />
           {busy && <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
           {backend.documentProof && (

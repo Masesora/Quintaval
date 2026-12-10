@@ -10,7 +10,7 @@ import { useI18n } from "@/components/i18n-provider";
 
 /** Selector con búsqueda (combobox accesible). */
 export function CompanyPicker({
-  label, value, onChange, accent, onAddByLink,
+  label, value, onChange, accent, onAddByLink, inline,
 }: {
   label: string;
   value: PublicCompany | null;
@@ -18,6 +18,8 @@ export function CompanyPicker({
   accent: "brand" | "accent";
   /** Si no hay coincidencias, ofrece añadir la empresa con un enlace (web, Maps o LinkedIn). */
   onAddByLink?: (name: string) => void;
+  /** Dentro de un diálogo: la lista ocupa su sitio en vez de flotar (si flota, el diálogo la recorta). */
+  inline?: boolean;
 }) {
   const { f } = useI18n();
   const { t } = useI18n();
@@ -61,7 +63,7 @@ export function CompanyPicker({
         placeholder={t.versus.search} autoComplete="off" maxLength={80}
         className="h-11 w-full rounded-full border border-ink/20 bg-background pl-9 pr-3 text-sm text-ink placeholder:text-muted-foreground" />
       {open && dq.trim() && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-ink/15 bg-background shadow-lg">
+        <ul id={`${id}-list`} role="listbox" className={inline ? "mt-2 w-full overflow-hidden rounded-xl border border-ink/15 bg-background" : "absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-ink/15 bg-background shadow-lg"}>
           {results.length === 0 && !onAddByLink && (
             <li className="px-3 py-2 text-sm text-muted-foreground">{t.versus.noResults}</li>
           )}

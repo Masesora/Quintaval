@@ -15,6 +15,9 @@ const en: Dictionary = {
   hero: {
     tickerWeek: "in 7 days",
     tickerEmpty: "No moves yet. The first vote opens the session.",
+    noVotesYet: "No votes yet",
+    notListed: "Company not listed? Add it and rate it",
+    addMissing: "We couldn't find “{name}”. Add it with a link and rate it",
     tickerVote: "new vote",
     badge: "Every vote comes with proof of employment",
     eyebrow: "THE SCORE FROM PEOPLE WHO WORK OR WORKED THERE",
