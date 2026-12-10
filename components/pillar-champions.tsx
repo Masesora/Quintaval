@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { PillarChampion } from "@/lib/domain";
+import { PILLARS, type PillarChampion } from "@/lib/domain";
 import { getBackend } from "@/lib/client/backend";
 import { flag } from "@/lib/data/catalog";
 import { fmtScore } from "@/lib/utils";
@@ -26,7 +26,31 @@ export function PillarChampions({ country, refresh, initial }: { country: string
     return () => { alive = false; };
   }, [country, refresh]);
 
-  if (items && items.length === 0) return null;
+  if (items && items.length === 0) {
+    // Sin empresas en la Bolsa todavía: los cinco pilares siguen a la vista, con su carril vacío.
+    return (
+      <section aria-labelledby="champions-title" className="space-y-5">
+        <h2 id="champions-title" className="text-center font-serif text-[3.1rem] font-medium leading-[0.95] tracking-[-0.04em] text-ink sm:text-[4.4rem]">
+          {t.ranking.championsTitle}{" "}
+          <em className="font-normal text-brand">{t.ranking.championsEm}</em>
+        </h2>
+        <div className="rounded-[1.75rem] bg-brand-vivid px-4 py-5 text-ink sm:px-6">
+          <ol className="space-y-3">
+            {PILLARS.map(({ key }) => (
+              <li key={key}>
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-bold">{t.pillars[key].label}</span>
+                  <span className="text-xs text-ink/60">—</span>
+                </span>
+                <span className="mt-1.5 block h-3 rounded-full bg-ink/10" />
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-center text-sm">{t.ranking.championsEmpty}</p>
+        </div>
+      </section>
+    );
+  }
   const top = items?.length ? Math.max(...items.map((c) => c.value)) : null;
 
   return (
