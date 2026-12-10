@@ -74,7 +74,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
             </span>
             <input type="search" inputMode="search" autoComplete="off" maxLength={80} value={q}
               onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onEnter(); } }} enterKeyHint="search" placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
-              className="w-full appearance-none rounded-none border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background shadow-none outline-none placeholder:text-background/40 focus:border-accent focus:outline-none focus-visible:outline-none focus-visible:ring-0 [&::-webkit-search-cancel-button]:hidden" />
+              className="w-full appearance-none rounded-none border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background shadow-none outline-none placeholder:text-background/40 focus:border-accent focus:outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:shadow-none [&::-webkit-search-cancel-button]:hidden" />
           </label>
           {q.trim() ? <HeroResults q={q} onFirst={setFirst} /> : (
             <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.explain}</p>
