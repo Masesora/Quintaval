@@ -63,6 +63,7 @@ npx supabase@latest db push
 | `0009_etiqueta.sql` | Etiqueta insertable: eventos (vista, clic, voto) por dominio de origen, sin datos personales |
 | `0010_pg_cron_foto_diaria.sql` | Activa pg_cron y programa la foto diaria de la tendencia |
 | `0011_busqueda_por_marca.sql` | El buscador encuentra por marca o alias (Zara → Inditex) |
+| `0012_setting_search_path.sql` | Fija el search_path de private.setting (aviso de seguridad) |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 
