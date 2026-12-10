@@ -60,6 +60,13 @@ export function CompanyPicker({
       <Search className="pointer-events-none absolute left-3 top-[2.2rem] h-4 w-4 text-muted-foreground" aria-hidden />
       <input id={id} role="combobox" aria-expanded={open && results.length > 0} aria-controls={`${id}-list`}
         value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          const first = results[0];
+          if (first) { onChange(first); setQ(""); setOpen(false); }
+          else if (onAddByLink && q.trim()) onAddByLink(q.trim());
+        }}
         placeholder={t.versus.search} autoComplete="off" maxLength={80}
         className="h-11 w-full rounded-full border border-ink/20 bg-background pl-9 pr-3 text-sm text-ink placeholder:text-muted-foreground" />
       {open && dq.trim() && (

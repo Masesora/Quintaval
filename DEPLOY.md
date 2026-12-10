@@ -64,6 +64,7 @@ npx supabase@latest db push
 | `0010_pg_cron_foto_diaria.sql` | Activa pg_cron y programa la foto diaria de la tendencia |
 | `0011_busqueda_por_marca.sql` | El buscador encuentra por marca o alias (Zara → Inditex) |
 | `0012_setting_search_path.sql` | Fija el search_path de private.setting (aviso de seguridad) |
+| `0013_directorio_ampliado.sql` | 25 empleadores más (supermercados, hoteles, consultoría, servicios) con dominio corporativo |
 
 **Comprobación:** en el panel, **SQL Editor**, ejecuta:
 

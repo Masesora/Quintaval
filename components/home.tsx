@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { RankingPanel } from "@/components/ranking-panel";
 import { useRateFlow } from "@/components/app-shell";
@@ -49,6 +50,15 @@ export function Home({ initial }: { initial?: HomeData | null }) {
   const { t, locale } = useI18n();
   const [q, setQ] = useState("");
   const typed = useTypewriter(SAMPLES[locale] ?? SAMPLES.es!, q === "");
+  const router = useRouter();
+  const rate = useRateFlow();
+  const [first, setFirst] = useState<PublicCompany | null>(null);
+  // Intro: abre la primera empresa encontrada; si no hay ninguna, el flujo para añadirla.
+  const onEnter = () => {
+    if (!q.trim()) return;
+    if (first) router.push(`/${locale}/empresa/${first.slug}`);
+    else rate.open(null);
+  };
 
   return (
     <>
@@ -63,10 +73,10 @@ export function Home({ initial }: { initial?: HomeData | null }) {
               {t.hero.searchLabel} <span className="qv-caret inline-block h-3 w-2 bg-accent" aria-hidden />
             </span>
             <input type="search" inputMode="search" autoComplete="off" maxLength={80} value={q}
-              onChange={(e) => setQ(e.target.value)} placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
+              onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onEnter(); } }} enterKeyHint="search" placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
               className="w-full appearance-none rounded-none border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background shadow-none outline-none placeholder:text-background/40 focus:border-accent focus:outline-none focus-visible:outline-none focus-visible:ring-0 [&::-webkit-search-cancel-button]:hidden" />
           </label>
-          {q.trim() ? <HeroResults q={q} /> : (
+          {q.trim() ? <HeroResults q={q} onFirst={setFirst} /> : (
             <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.explain}</p>
           )}
         </div>
@@ -80,7 +90,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
  * Resultados del buscador de portada, justo debajo del campo: así quien busca ve
  * enseguida su empresa (o cómo añadirla) sin tener que bajar hasta la Bolsa.
  */
-function HeroResults({ q }: { q: string }) {
+function HeroResults({ q, onFirst }: { q: string; onFirst: (c: PublicCompany | null) => void }) {
   const { t, f, locale } = useI18n();
   const rate = useRateFlow();
   const dq = useDebounced(q.trim(), 180);
@@ -90,7 +100,7 @@ function HeroResults({ q }: { q: string }) {
     if (!dq) { setItems(null); return; }
     const ac = new AbortController();
     getBackend().listCompanies({ q: dq, country: "", sector: "", order: "best", limit: 6 }, ac.signal)
-      .then((r) => setItems(r.items)).catch(() => { if (!ac.signal.aborted) setItems([]); });
+      .then((r) => { setItems(r.items); onFirst(r.items[0] ?? null); }).catch(() => { if (!ac.signal.aborted) { setItems([]); onFirst(null); } });
     return () => ac.abort();
   }, [dq]);
 
