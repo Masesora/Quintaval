@@ -66,7 +66,8 @@ export function Home({ initial }: { initial?: HomeData | null }) {
         <div className="mx-auto w-full max-w-3xl">
           <p className="qv-up text-xs font-semibold tracking-[0.18em] text-background/65">{t.hero.eyebrow}</p>
           <h1 className="qv-up mt-3 font-serif text-[4.2rem] font-normal leading-[0.9] tracking-[-0.04em] [animation-delay:.12s] sm:text-[6rem]">
-            {t.hero.question} <em className="font-medium text-accent">{t.hero.questionEm}</em>
+            {t.hero.question}{" "}
+            <em className="block font-medium text-accent">{t.hero.questionEm}</em>
           </h1>
           <label className="qv-up mt-9 block [animation-delay:.25s]">
             <span className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-background/65">
