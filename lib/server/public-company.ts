@@ -119,7 +119,7 @@ export async function getRelated(c: PublicCompany, limit = 6): Promise<PublicCom
   }
 }
 
-/** Fichas indexables (con al menos un voto) para sitemap.xml. */
+/** Fichas indexables para sitemap.xml: todo el directorio y las provisionales con algún voto. */
 export async function getSitemapCompanies(): Promise<{ slug: string; updatedAt: string }[]> {
   if (!SUPA_URL || !SUPA_ANON) return store.sitemap(25000);
   try {

@@ -201,9 +201,9 @@ class Store {
       .map((c) => this.toPublic(c));
   }
 
-  /** Fichas indexables (con al menos un voto) para el sitemap. */
+  /** Fichas indexables para el sitemap: todo el directorio y las provisionales con algún voto. */
   sitemap(limit = 50000): { slug: string; updatedAt: string }[] {
-    return [...this.companies.values()].filter((c) => c.votes > 0)
+    return [...this.companies.values()].filter((c) => c.votes > 0 || !c.provisional)
       .sort((a, b) => b.votes - a.votes).slice(0, limit)
       .map((c) => ({ slug: c.slug, updatedAt: c.updatedAt }));
   }

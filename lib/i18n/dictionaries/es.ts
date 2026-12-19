@@ -276,7 +276,7 @@ const es = {
     notFound: "No encontramos esta empresa.",
     summaryScore: "{name} tiene una nota de {score} sobre 5 con {votes}.",
     summaryRank: "Ocupa el puesto {country} de su país en la Bolsa QUIVEX5.",
-    summaryNoScore: "{name} todavía no tiene valoraciones en Quintaval.",
+    summaryNoScore: "{name} todavía no tiene valoraciones en Quintaval. Aquí la nota la ponen quienes trabajan o trabajaron en la empresa, del 1 al 5, en cinco pilares: retribución, conciliación, liderazgo, cultura y proyección. Ninguna empresa paga por su nota ni puede retirarla.",
     summaryProof: "Es una media ponderada: los votos con prueba de empleo pesan 10 veces más que los votos con solo un email verificado.",
     metaWithScore: "{score} de 5 según {votes} personas que trabajan o trabajaron en {name}. Retribución, conciliación, liderazgo, cultura y proyección. ¿Trabajaste allí? Vota.",
     metaNoScore: "¿Cómo es trabajar en {name}? Aún no tiene votos en Quintaval. Si trabajas o trabajaste allí, puedes ser la primera persona en valorarla.",

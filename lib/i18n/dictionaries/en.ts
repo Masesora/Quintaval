@@ -278,7 +278,7 @@ const en: Dictionary = {
     notFound: "We couldn't find this company.",
     summaryScore: "{name} has a score of {score} out of 5 from {votes}.",
     summaryRank: "It ranks {country} in its country on the QUIVEX5 index.",
-    summaryNoScore: "{name} has no ratings on Quintaval yet.",
+    summaryNoScore: "{name} has no ratings on Quintaval yet. Here the score is given by people who work or worked at the company, from 1 to 5, on five pillars: pay, work-life balance, leadership, culture and growth. No company pays for its score or can remove it.",
     summaryProof: "It's a weighted average: votes with proof of employment weigh 10 times more than votes with just a verified email.",
     metaWithScore: "{score} out of 5 from {votes} people who work or worked at {name}. Pay, work-life balance, leadership, culture and growth. Worked there? Vote.",
     metaNoScore: "What is it like to work at {name}? No votes on Quintaval yet. If you work or worked there, you can be the first to rate it.",

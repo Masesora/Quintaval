@@ -29,8 +29,9 @@ export async function generateMetadata(
   return {
     title: { absolute: title },
     description,
-    // Sin votos, la ficha es casi vacía: no se indexa hasta el primer voto
-    robots: c.votes === 0 ? { index: false, follow: true } : undefined,
+    // Se indexan todas las fichas del directorio, también sin votos: son la puerta de entrada desde Google.
+    // Solo las fichas provisionales (creadas por enlace o documento) esperan al primer voto.
+    robots: c.votes === 0 && c.provisional ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `/${locale}/empresa/${slug}`,
       languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}/empresa/${slug}`])), "x-default": `/es/empresa/${slug}` },
