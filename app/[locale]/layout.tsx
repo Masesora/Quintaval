@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { getDictionary, isLocale, LOCALES } from "@/lib/i18n";
 import { I18nProvider } from "@/components/i18n-provider";
 import "@fontsource-variable/inter";
@@ -36,6 +37,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale}>
       <body>
         <I18nProvider locale={locale}>{children}</I18nProvider>
+        {/* Medición de visitas de Vercel (Web Analytics): sin cookies ni datos personales. Solo en despliegues de Vercel. */}
+        {process.env.VERCEL === "1" && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

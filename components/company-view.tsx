@@ -112,6 +112,10 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
               <div className="mt-4 space-y-1 pb-2">
                 <p className="text-lg">{t.company.noVotes}</p>
                 <p className="text-sm opacity-80">{t.company.firstVote}</p>
+                <button type="button" onClick={() => target && open(target)}
+                  className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-bold text-ink hover:opacity-90">
+                  {t.company.firstVoteCta}
+                </button>
               </div>
             )}
           </div>

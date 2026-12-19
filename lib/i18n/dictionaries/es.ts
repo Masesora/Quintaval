@@ -254,6 +254,7 @@ const es = {
     voteOne: "1 voto",
     noVotes: "Nadie la ha valorado todavía.",
     firstVote: "Si trabajas o trabajaste aquí, puedes ser la primera persona en hacerlo.",
+    firstVoteCta: "Valorar esta empresa",
     lowVotes: "Con tan pocos votos, la nota puede cambiar mucho con cada valoración.",
     proofsTitle: "Peso de los votos",
     proofs: {

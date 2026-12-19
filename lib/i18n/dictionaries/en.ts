@@ -256,6 +256,7 @@ const en: Dictionary = {
     voteOne: "1 vote",
     noVotes: "Nobody has rated it yet.",
     firstVote: "If you work or worked here, you can be the first.",
+    firstVoteCta: "Rate this company",
     lowVotes: "With so few votes, the score can change a lot with each rating.",
     proofsTitle: "Vote weight",
     proofs: {
