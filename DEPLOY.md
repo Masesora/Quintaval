@@ -10,7 +10,7 @@ Necesitas:
 - Una cuenta en [supabase.com](https://supabase.com) y otra en [vercel.com](https://vercel.com).
 - Una **API key de Anthropic** ([console.anthropic.com](https://console.anthropic.com)) para el verificador con IA.
 - Un **proveedor de email (SMTP)**, por ejemplo [Resend](https://resend.com). Es obligatorio: el servidor de correo que trae Supabase solo envía a los miembros de tu equipo y con un límite muy bajo, así que no sirve para usuarios reales.
-- El dominio `quintaval.com` (o el que uses) con acceso a su DNS.
+- El dominio `quintaval.es` (o el que uses) con acceso a su DNS.
 
 Abre una terminal en la carpeta del proyecto. Todos los comandos se ejecutan desde ahí.
 
@@ -96,7 +96,7 @@ Edita `supabase/functions/.env`:
 ANTHROPIC_API_KEY=sk-ant-...
 VERIFY_PEPPER=<el generado>
 VOTE_TOKEN_SECRET=<el generado>
-ALLOWED_ORIGINS=https://quintaval.com,https://www.quintaval.com,http://localhost:3000
+ALLOWED_ORIGINS=https://quintaval.es,https://www.quintaval.es,http://localhost:3000
 ```
 
 Súbelos a Supabase:
@@ -134,10 +134,10 @@ done
 
 **Authentication → URL Configuration**:
 
-- **Site URL:** `https://quintaval.com`
+- **Site URL:** `https://quintaval.es`
 - **Redirect URLs**, añade las tres:
-  - `https://quintaval.com/auth/callback`
-  - `https://www.quintaval.com/auth/callback`
+  - `https://quintaval.es/auth/callback`
+  - `https://www.quintaval.es/auth/callback`
   - `http://localhost:3000/auth/callback`
 
 ### 6.2 Proveedor de email
@@ -146,10 +146,10 @@ done
 
 ### 6.3 SMTP propio (ejemplo con Resend)
 
-1. En Resend, añade el dominio `quintaval.com` y crea en tu DNS los registros que te indique (SPF, DKIM). Espera a que aparezca como *Verified*.
+1. En Resend, añade el dominio `quintaval.es` y crea en tu DNS los registros que te indique (SPF, DKIM). Espera a que aparezca como *Verified*.
 2. Crea una API key en Resend.
 3. En Supabase, **Authentication → Emails → SMTP Settings**, activa **Enable custom SMTP**:
-   - **Sender email:** `acceso@quintaval.com`
+   - **Sender email:** `hola@quintaval.es`
    - **Sender name:** `Quintaval`
    - **Host:** `smtp.resend.com` · **Port:** `465`
    - **Username:** `resend` · **Password:** la API key de Resend
@@ -197,13 +197,13 @@ La empresa no aparecerá en el ranking hasta tener 5 votos. Es el umbral de anon
 
    | Variable | Valor |
    |---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://quintaval.com` (obligatoria: canónicas, hreflang, sitemap y robots dependen de ella; se fija al compilar, así que tras cambiarla hay que volver a desplegar) |
+   | `NEXT_PUBLIC_SITE_URL` | `https://quintaval.es` (obligatoria: canónicas, hreflang, sitemap y robots dependen de ella; se fija al compilar, así que tras cambiarla hay que volver a desplegar) |
    | `NEXT_PUBLIC_SUPABASE_URL` | `https://<REF>.supabase.co` |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key |
 
    No añadas `VERIFY_PEPPER`, `VOTE_TOKEN_SECRET` ni la `service_role`: con Supabase activo, esos secretos viven solo en las Edge Functions.
 4. **Deploy**.
-5. **Settings → Domains**: añade `quintaval.com` y `www.quintaval.com` y crea los registros DNS que indique Vercel.
+5. **Settings → Domains**: añade `quintaval.es` y `www.quintaval.es` y crea los registros DNS que indique Vercel.
 
 ## 9. Fase 4: voto visible, prueba por email y fichas desde enlaces
 
@@ -280,7 +280,7 @@ curl -s "$URL/rest/v1/rpc/refresh_global_mean" -H "apikey: $KEY" -H "Content-Pro
 curl -s "$URL/rest/v1/rpc/get_company_detail" -H "apikey: $KEY" -H "Content-Profile: app" -H "Content-Type: application/json" -d '{"p_slug":"es-inditex"}'
 
 # Las rutas de demo deben estar apagadas (404)
-curl -s -o /dev/null -w "%{http_code}\n" https://quintaval.com/api/companies
+curl -s -o /dev/null -w "%{http_code}\n" https://quintaval.es/api/companies
 ```
 
 ## 11. Pendiente antes de abrir al público

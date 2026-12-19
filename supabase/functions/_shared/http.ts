@@ -1,4 +1,4 @@
-// CORS + respuestas JSON. ALLOWED_ORIGINS = "https://quintaval.com,https://www.quintaval.com,http://localhost:3000"
+// CORS + respuestas JSON. ALLOWED_ORIGINS = "https://quintaval.es,https://www.quintaval.es,http://localhost:3000"
 const allowed = (Deno.env.get("ALLOWED_ORIGINS") ?? "http://localhost:3000").split(",").map((s) => s.trim());
 
 export function cors(req: Request): Record<string, string> {
