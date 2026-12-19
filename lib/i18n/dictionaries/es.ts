@@ -20,7 +20,7 @@ const es = {
     badge: "Cada voto, con prueba de empleo",
     eyebrow: "LA NOTA DE QUIENES TRABAJAN O TRABAJARON ALLÍ",
     question: "Tu trabajo",
-    questionEm: "también se vota",
+    questionEm: "se vota",
     searchLabel: "¿QUÉ EMPRESA BUSCAS?",
     explain: "Cinco notas del 1 al 5, sin texto: Retribución, Conciliación, Liderazgo, Cultura y Proyección.",
     shareHint: "O compártela con Quintaval desde Google Maps, LinkedIn o una oferta de empleo.",

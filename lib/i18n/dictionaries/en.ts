@@ -22,7 +22,7 @@ const en: Dictionary = {
     badge: "Every vote comes with proof of employment",
     eyebrow: "THE SCORE FROM PEOPLE WHO WORK OR WORKED THERE",
     question: "Your work",
-    questionEm: "gets a vote too",
+    questionEm: "gets a vote",
     searchLabel: "WHICH COMPANY ARE YOU LOOKING FOR?",
     explain: "Five scores from 1 to 5, no text: Pay, Work-life balance, Leadership, Culture and Prospects.",
     shareHint: "Or share it with Quintaval from Google Maps, LinkedIn or a job ad.",
