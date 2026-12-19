@@ -1,95 +1,52 @@
-# Quintaval · Plan de negocio 2027
+# Quintaval · Plan de negocio
 
-Versión editable (Claude Docs): https://claude.ai/artifact/NmL5CiFccQ8F5uDNdrBRLN — 19 de diciembre de 2026. Sustituye a todas las versiones anteriores (plan v2, plan v4 y estrategia v3).
+Versión editable (Claude Docs): https://claude.ai/artifact/U9Hud54Fzb2KaTa36iX4xP — 19 de diciembre de 2026. Es el único plan vigente.
 
-> En revisión: falta añadir la descripción del proyecto y rehacer el apartado de competencia con el posicionamiento «la nota la ponen los trabajadores, no un comité».
+## Qué es Quintaval
 
-## Resumen
+La nota que la gente pone a las empresas como lugar de trabajo. La nota la ponen los trabajadores, no un comité, y la empresa ni paga ni pide nada. Cinco pilares (Retribución, Conciliación, Liderazgo, Cultura, Proyección) del 1 al 5, sin texto y anónimo. Vota cualquiera que quiera, con un voto por correo y empresa.
 
-Quintaval S.L.U. vende a hoteles y restaurantes de la Marina Baixa un informe anual con la nota que les ponen sus propios trabajadores en cinco pilares: Retribución, Conciliación, Liderazgo, Cultura y Proyección. Lo compran para atraer y retener personal, que es hoy su principal problema.
+Reglas del juego limpio:
+1. Ninguna empresa paga por su nota ni por su posición.
+2. Ninguna empresa puede pedir que se cambie, se oculte o se retire su nota.
+3. Cada ficha muestra cuántos votos tiene y desde cuándo.
+4. El cálculo de la nota es público.
 
-- **Primer mercado:** hostelería de la Marina Baixa (Benidorm y alrededores). En 2028, el resto de la provincia de Alicante y un segundo sector.
-- **Producto de pago:** el Informe Quintaval, de 390 a 1.900 € al año según el tamaño de la empresa. La ficha, la nota y la etiqueta son gratis.
-- **Segunda fuente de ingresos:** los Premios Quintaval Marina Baixa, pagados por patrocinadores, nunca por los premiados.
-- **Objetivo 2027:** 800 votos, 6 empresas de pago y cubrir los costes (unos 5.000 €). En 2027 no da sueldo.
-- **Criterio de corte:** si el 30 de septiembre de 2027 hay menos de 300 votos, se para el gasto.
-- **Lo que nunca se vende:** notas, posiciones en el ranking, datos individuales ni publicidad.
+Factura Quintaval S.L.U., que no vende ningún servicio a las empresas valoradas, tampoco a través de MASESORA.
 
-## El problema
+## De dónde sale el dinero
 
-La hostelería de Benidorm no encuentra personal, y las empresas que tratan bien a su plantilla no tienen una forma creíble de demostrarlo.
+| Fuente | Quién paga | Desde cuándo |
+| --- | --- | --- |
+| Ofertas de empleo junto a la nota | Agregadores de empleo (Talent.com, Jooble…), por clic | Cuando haya tráfico |
+| Rankings locales patrocinados (Ranking Quintaval Marina Baixa) | Patrocinadores que no son empresas valoradas | 2027 |
 
-- El presidente de Hosbec reconoce falta de personal en recepción, sala, cocina y pisos.
-- Abreca calculó que 7 de cada 9 bares de Benidorm necesitaban trabajadores antes de Semana Santa.
-- En España, el 75 % de los negocios de hostelería tiene dificultades para contratar en 2026 (ManpowerGroup).
-- A la vez, Benidorm tenía 773 demandantes de empleo en hostelería en julio de 2025: hay personas disponibles, y eligen dónde trabajar.
-- Los camareros señalan la falta de conciliación como uno de los motivos para dejar el sector.
-
-Benidorm pasó de 27.144 cotizantes en enero de 2025 a 36.866 en julio. Cada temporada, miles de personas eligen empresa, y hoy lo hacen por el boca a boca.
-
-Hipótesis que hay que comprobar en 2027: de los hoteles familiares, que son la mayoría en Benidorm, no hay información pública sobre cómo se trabaja en ellos.
-
-## Qué se vende
-
-**Gratis:** valorar la empresa (cinco pilares, sin texto, anónimo) y ver otras notas después de votar; ficha, nota global y etiqueta para la web y las ofertas de empleo de la empresa.
-
-**De pago: Informe Quintaval (anual)**
-
-| Tamaño de la empresa | Precio anual, sin IVA |
-| --- | --- |
-| Hasta 49 trabajadores | 390 € |
-| De 50 a 249 | 890 € |
-| 250 o más | 1.900 € |
-
-Incluye los cinco pilares comparados con la media de su sector y su comarca, la evolución mes a mes, un aviso cuando un pilar baja, la etiqueta completa y una sesión al año para leer los resultados. Solo se entrega con 10 votos o más.
-
-**Premios Quintaval Marina Baixa** (noviembre): mejor empresa en cada pilar, decidida solo por los votos y financiada por 2 o 3 patrocinadores locales (1.000–2.000 € cada uno).
-
-El Informe aún no existe en la web: construir el panel de empresa es el principal trabajo de producto de 2027.
-
-## Mercado
-
-| Ámbito | Dato |
-| --- | --- |
-| Hoteles de Benidorm | 122 hoteles con 6.024 empleos |
-| Bares y restaurantes de Benidorm | Más de 5.000 empleados en verano (Abreca) |
-| Cotizantes en la Comunitat Valenciana | 2.318.138 en julio |
-
-Techo en Benidorm: 24 de 122 hoteles a 700 € de media = 16.800 € al año. Por eso 2027 valida en la Marina Baixa y 2028 repite en la provincia de Alicante y en un segundo sector.
+Decisión pendiente: si una empresa puede pagar por destacar sus ofertas en su ficha sin tocar la nota.
 
 ## Cuentas
 
-| Concepto | € en 2027 |
-| --- | --- |
-| Constitución de Quintaval S.L.U. | 600 |
-| Marca en la OEPM (2 clases) | 250 |
-| Consulta legal | 1.500 |
-| Web (Vercel Pro, Supabase Pro, correo, dominio, IA) | 720 |
-| Gestoría y seguro de responsabilidad civil | 1.500 |
-| Organización de los premios | 500 |
-| **Total** | **5.070** |
+Ingreso por visita: 15 % de clics en ofertas × 0,10 € por clic = 0,015 €. Por tanto, 1.000 €/mes ≈ 67.000 visitas/mes, y un sueldo de 2.500 €/mes ≈ 167.000 visitas/mes.
+
+Costes de 2027: 5.070 € (sociedad 600, marca 250, consulta legal 1.500, web 720, gestoría y seguro 1.500, ranking 500).
 
 | | Corte | Base | Optimista |
 | --- | --- | --- | --- |
-| Votos | menos de 300 a 30 sep | 800 | 2.000 |
-| Empresas de pago | 0 | 6 | 15 |
-| Ingresos 2027 | 0 € | 5.700 € | 15.000 € |
-| Resultado 2027 | −3.500 € | +630 € | +9.500 € |
-| Ingresos 2028 | — | 30.000 € | 75.000 € |
+| Votos a 31 dic 2027 | menos de 300 a 30 sep | 1.500 | 5.000 |
+| Visitas/mes a final de 2027 | menos de 2.000 | 10.000 | 40.000 |
+| Resultado 2027 | −3.500 € | −2.770 € | +2.430 € |
+| Ingresos 2028 | — | 10.000 € | 28.000 € |
 
-Factura Quintaval S.L.U., por adelantado y una vez al año, con un 21 % de IVA.
+## Dónde empieza
 
-## Calendario 2027
+Votos y patrocinio en la Marina Baixa (hostelería de Benidorm). Las multinacionales se quedan en el directorio para atraer tráfico de búsqueda. En 2028, el resto de la provincia de Alicante.
+
+## Calendario y cortes
 
 | Cuándo | Qué se hace | Criterio para seguir |
 | --- | --- | --- |
-| Enero | Dominio y correo; constituir la S.L.U.; marca; consulta legal | Textos legales revisados |
-| Febrero | Cargar los hoteles de la Marina Baixa; prueba con 20 personas | 8 votos de 20 y un reenvío espontáneo |
-| Marzo a mayo | Campaña «antes de firmar, mira su nota»; Hosbec y Abreca; 5 empresas con la etiqueta | 150 votos y 3 empresas a 31 de mayo |
-| Junio a septiembre | QR en zonas de personal; panel de empresa | 300 votos a 30 de septiembre; si no, se para |
-| Octubre y noviembre | Votos de fin de temporada; venta del Informe; premios | Al menos un patrocinador |
-| Diciembre | Balance y decisión de 2028 | 5 empresas de pago |
-
-## MASESORA
-
-Quintaval puede atraer clientes a MASESORA con cuatro reglas: la nota nunca depende de ser cliente; MASESORA nunca ve votos ni datos individuales; solo se deriva a quien pide ayuda, con una lista de varios consultores y sin comisión; y la relación se publica en la web.
+| Enero 2027 | Dominio y correo; S.L.U.; marca; consulta legal | Textos legales revisados |
+| Febrero | Hoteles de la Marina Baixa; prueba con 20 personas | 8 votos de 20 y un reenvío |
+| Marzo a mayo | Campaña «antes de firmar, mira su nota» | 150 votos a 31 de mayo |
+| Junio a septiembre | Bloque de ofertas en cada ficha; alta en agregadores; patrocinador | 300 votos a 30 de septiembre; si no, se para |
+| Octubre y noviembre | Ranking Quintaval Marina Baixa con premios | Al menos un patrocinador |
+| Diciembre | Balance y decisión de 2028 | 10.000 visitas/mes o 1.500 votos |
