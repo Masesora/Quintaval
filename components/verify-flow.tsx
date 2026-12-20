@@ -45,6 +45,8 @@ const TENURES: TenureBucket[] = ["lt1", "1to3", "3to5", "gt5"];
 const upgradeKey = (slug: string) => `qv_upgrade:${slug}`;
 /** Valoración pendiente mientras la persona abre el enlace del correo (se lee en app-shell). */
 export const PENDING_RATE_KEY = "qv_pending_rate";
+/** Código de mejora llegado por el enlace del correo: se guarda para esa empresa en este dispositivo. */
+export const storeUpgradeCode = (slug: string, token: string) => saveUpgrade(slug, token);
 const readUpgrade = (slug: string) => { try { return localStorage.getItem(upgradeKey(slug)); } catch { return null; } };
 const saveUpgrade = (slug: string, token: string) => { try { localStorage.setItem(upgradeKey(slug), token); } catch { /* modo privado */ } };
 const dropUpgrade = (slug: string) => { try { localStorage.removeItem(upgradeKey(slug)); } catch { /* modo privado */ } };
@@ -78,6 +80,7 @@ export function VerifyFlow({
   const [tenure, setTenure] = useState<TenureBucket>("lt1");
   const [scores, setScores] = useState<Scores>(EMPTY);
   const [outcome, setOutcome] = useState<VoteResult | null>(null);
+  const [upgradeMailed, setUpgradeMailed] = useState(false);
   const [country, setCountry] = useState<string>(LAUNCH_COUNTRY);
   const [pdf, setPdf] = useState<File | null>(null);
   const [password, setPassword] = useState("");
@@ -309,6 +312,9 @@ export function VerifyFlow({
         const token = randomToken();
         r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken: token, tenure, scores: fullScores() });
         saveUpgrade(company.slug, token);
+        // El código también va al correo de la persona, para mejorar el voto desde cualquier dispositivo
+        setUpgradeMailed(false);
+        void backend.sendUpgradeCode(company.slug, token, locale).then(setUpgradeMailed);
       } else {
         const upgradeToken = readUpgrade(company.slug) ?? undefined;
         r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken, tenure, scores: fullScores() });
@@ -603,6 +609,9 @@ export function VerifyFlow({
             <p className="mt-1 text-sm text-muted-foreground">
               {outcome.upgraded ? t.flow.done.upgraded : outcome.counted ? t.flow.done.counted : t.flow.done.notCounted}
             </p>
+            {!outcome.counted && !outcome.upgraded && upgradeMailed && (
+              <p className="mt-2 text-sm text-ink">{t.flow.done.upgradeMailed}</p>
+            )}
           </div>
           <div className="flex items-center justify-between rounded-md border p-4 text-left">
             <span>

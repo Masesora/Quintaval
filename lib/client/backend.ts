@@ -84,6 +84,8 @@ export interface Backend {
   verifyEmailCode(email: string, code: string, slug: string, purpose: EmailPurpose): Promise<EmailProof>;
   /** Si la persona entró con el enlace del correo (en otra pestaña), completa la prueba sin código. null si aún no hay sesión con ese email. */
   finishEmailBySession(email: string, slug: string, purpose: EmailPurpose): Promise<EmailProof | null>;
+  /** Envía a la persona (a su correo de sesión) el enlace con su código de mejora. false si no se pudo. */
+  sendUpgradeCode(slug: string, code: string, locale: Locale): Promise<boolean>;
   submitRating(input: RatingInput): Promise<VoteResult>;
   resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
 }
@@ -179,6 +181,7 @@ const demo: Backend = {
     }));
   },
   async finishEmailBySession() { return null; },
+  async sendUpgradeCode() { return false; },
   async submitRating(input) {
     return parse<VoteResult>(await fetch("/api/ratings", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
   },
@@ -325,6 +328,12 @@ function supabaseBackend(url: string, key: string): Backend {
       const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug, purpose } });
       if (error) throw await functionError(error);
       return data as EmailProof;
+    },
+    async sendUpgradeCode(slug, code, locale) {
+      try {
+        const { error } = await (await client()).functions.invoke("send-upgrade-code", { body: { slug, code, locale } });
+        return !error;
+      } catch { return false; }
     },
     async finishEmailBySession(email, slug, purpose) {
       const sb = await client();

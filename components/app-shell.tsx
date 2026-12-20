@@ -8,7 +8,7 @@ import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
 import { useI18n } from "@/components/i18n-provider";
 import { Logo } from "@/components/brand";
-import { VerifyFlow, PENDING_RATE_KEY, type RateTarget } from "@/components/verify-flow";
+import { VerifyFlow, PENDING_RATE_KEY, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +64,17 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
     });
     return () => { cancelled = true; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Enlace del correo de mejora: ?mejora=CODE en una ficha guarda el código y abre la valoración para añadir la prueba.
+  useEffect(() => {
+    const code = params.get("mejora");
+    if (!code || !/^[A-Za-z0-9_-]{32,64}$/.test(code)) return;
+    const slug = pathname.match(/\/empresa\/([^/?#]+)/)?.[1];
+    if (!slug) return;
+    storeUpgradeCode(decodeURIComponent(slug), code);
+    router.replace(`${pathname}?rate=1`, { scroll: false });
+    setSearch("?rate=1");
+  }, [search, pathname, router]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Vuelta del Magic Link: ?rate=1 abre el flujo. En una ficha, en cuanto se conoce su empresa.
   useEffect(() => {
