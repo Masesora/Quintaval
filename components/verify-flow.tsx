@@ -164,6 +164,30 @@ export function VerifyFlow({
     } catch (err) { fail(err); } finally { setBusy(false); }
   };
 
+  // Mientras se espera el código: si la persona pulsa el enlace del correo en vez de escribir el código,
+  // la sesión aparece en este navegador y se continúa sola.
+  useEffect(() => {
+    if (step !== "code" || !company) return;
+    let stop = false; let running = false;
+    const tick = async () => {
+      if (stop || running) return;
+      running = true;
+      try {
+        const r = await backend.finishEmailBySession(workEmail.trim().toLowerCase(), company.slug, purpose);
+        if (!r || stop) return;
+        stop = true;
+        if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
+        setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
+        setScores(EMPTY);
+        go("rate");
+      } catch { /* se reintenta */ } finally { running = false; }
+    };
+    const id = window.setInterval(tick, 3000);
+    const onVisible = () => { if (document.visibilityState === "visible") void tick(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { stop = true; window.clearInterval(id); document.removeEventListener("visibilitychange", onVisible); };
+  }, [step, company, workEmail, purpose]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ---- 2b. Documento: primero sesión con email personal --------------------
   const needSession = async (next: "record" | "upload") => {
     setAfterLogin(next);

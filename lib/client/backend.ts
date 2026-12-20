@@ -82,6 +82,8 @@ export interface Backend {
   /** purpose: "work" = prueba por email del trabajo; "account" = voto sin prueba con cualquier email. */
   requestEmailCode(email: string, slug: string, locale: Locale, purpose: EmailPurpose): Promise<{ demoCode?: string }>;
   verifyEmailCode(email: string, code: string, slug: string, purpose: EmailPurpose): Promise<EmailProof>;
+  /** Si la persona entró con el enlace del correo (en otra pestaña), completa la prueba sin código. null si aún no hay sesión con ese email. */
+  finishEmailBySession(email: string, slug: string, purpose: EmailPurpose): Promise<EmailProof | null>;
   submitRating(input: RatingInput): Promise<VoteResult>;
   resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
 }
@@ -176,6 +178,7 @@ const demo: Backend = {
       method: "POST", headers: JSON_HEADERS, body: JSON.stringify({ action: "verify", slug, email, code, purpose }),
     }));
   },
+  async finishEmailBySession() { return null; },
   async submitRating(input) {
     return parse<VoteResult>(await fetch("/api/ratings", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(input) }));
   },
@@ -319,6 +322,14 @@ function supabaseBackend(url: string, key: string): Backend {
       const sb = await client();
       const { error: otpError } = await sb.auth.verifyOtp({ email, token: code, type: "email" });
       if (otpError) throw new BackendError("invalid_code", otpError.message);
+      const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug, purpose } });
+      if (error) throw await functionError(error);
+      return data as EmailProof;
+    },
+    async finishEmailBySession(email, slug, purpose) {
+      const sb = await client();
+      const { data: s } = await sb.auth.getSession();
+      if (s.session?.user.email?.toLowerCase() !== email) return null;
       const { data, error } = await sb.functions.invoke("verify-work-email", { body: { slug, purpose } });
       if (error) throw await functionError(error);
       return data as EmailProof;
