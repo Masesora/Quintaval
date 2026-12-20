@@ -286,7 +286,9 @@ function supabaseBackend(url: string, key: string): Backend {
       const { error } = await (await client()).auth.signInWithOtp({
         email,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next ?? `/${locale}?rate=1`)}`,
+          // Dirección de vuelta fija, sin parámetros: coincide exactamente con la lista de Supabase.
+          // A qué valoración volver lo guarda verify-flow en el dispositivo (PENDING_RATE_KEY).
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
           data: { locale }, // la plantilla de email usa {{ .Data.locale }}
         },
       });

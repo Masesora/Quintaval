@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const code = url.searchParams.get("code");
-  const nextParam = url.searchParams.get("next") ?? "/es?rate=1";
+  const nextParam = url.searchParams.get("next") ?? "/es";
   // Solo rutas internas: evita open redirect
   const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/es";
 
