@@ -21,7 +21,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: t.meta.title },
     description: t.meta.description,
     applicationName: t.brand.name,
-    icons: { apple: "/icons/icon-192.png" },
     alternates: { canonical: `/${locale}`, languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])), "x-default": "/es" } },
     openGraph: { title: t.meta.title, description: t.meta.description, siteName: t.brand.name, locale, type: "website" },
     robots: { index: true, follow: true },
