@@ -92,7 +92,7 @@ const es = {
       trajectoryHint: "Se lee en tu móvil y te propone tus empleos de los últimos 10 años.",
     },
     method: {
-      documentHintEs: "Vida laboral (se lee en tu móvil), nómina o contrato.",
+      documentHintEs: "Vida laboral de la Seguridad Social. Se lee en tu móvil y no se guarda.",
       documentHint: "Nómina, contrato o certificado de empresa. Se lee y se borra al momento.",
       document: "Con un documento laboral",
       provenTitle: "Con prueba de empleo, tu voto pesa 10 veces más",
@@ -199,7 +199,7 @@ const es = {
       pendingRing: "QUINTAVAL · VOTO CON EMAIL · AÑADE PRUEBA Y PESARÁ ×10 ·",
       counted: "Ya cuenta en la nota de la empresa, con el peso de un voto con prueba.",
       upgraded: "Tu voto ya tiene prueba: ahora pesa 10 veces más.",
-      notCounted: "Tu voto ya cuenta. Si añades tu vida laboral o una nómina, pesará 10 veces más.",
+      notCounted: "Tu voto ya cuenta. Si añades tu vida laboral, pesará 10 veces más.",
       upgradeMailed: "Te hemos enviado un correo con un enlace para añadir la prueba cuando quieras, desde cualquier dispositivo.",
       addProof: "Añadir una prueba (×10)",
       votes: "{n} votos",

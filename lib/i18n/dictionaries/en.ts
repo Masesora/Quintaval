@@ -94,7 +94,7 @@ const en: Dictionary = {
       trajectoryHint: "It's read on your phone and lists your jobs from the last 10 years.",
     },
     method: {
-      documentHintEs: "Spanish work history (read on your phone), payslip or contract.",
+      documentHintEs: "Spanish Social Security work history. Read on your phone and never stored.",
       documentHint: "Payslip, contract or employer certificate. Read and deleted right away.",
       document: "With an employment document",
       provenTitle: "With proof of employment, your vote weighs 10 times more",
@@ -201,7 +201,7 @@ const en: Dictionary = {
       pendingRing: "QUINTAVAL · EMAIL VOTE · ADD PROOF TO WEIGH ×10 ·",
       counted: "It already counts in the company's score, with the weight of a vote with proof.",
       upgraded: "Your vote now has proof: it weighs 10 times more.",
-      notCounted: "Your vote already counts. Add your employment record or a payslip and it will weigh 10 times more.",
+      notCounted: "Your vote already counts. Add your Social Security work history and it will weigh 10 times more.",
       upgradeMailed: "We have emailed you a link to add proof whenever you like, from any device.",
       addProof: "Add proof (×10)",
       votes: "{n} votes",

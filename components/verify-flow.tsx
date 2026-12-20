@@ -421,10 +421,9 @@ export function VerifyFlow({
           <Option icon={Mail} title={t.flow.method.workEmail}
             hint={company.acceptsWorkEmail ? t.flow.method.workEmailHint : t.flow.method.workEmailUnavailable}
             disabled={!company.acceptsWorkEmail} onClick={() => { setPurpose("work"); setWorkEmail(""); go("workEmail"); }} />
-          {backend.documentProof && (
-            <Option icon={FileText} title={t.flow.method.document}
-              hint={company.country === "ES" ? t.flow.method.documentHintEs : t.flow.method.documentHint}
-              onClick={() => void needSession(company.country === "ES" ? "record" : "upload")} />
+          {backend.documentProof && company.country === "ES" && (
+            <Option icon={FileText} title={t.flow.method.document} hint={t.flow.method.documentHintEs}
+              onClick={() => void needSession("record")} />
           )}
           {!target && <BackLink label={t.flow.rate.back} onClick={() => go("company")} />}
         </div>
@@ -501,7 +500,6 @@ export function VerifyFlow({
           <p className="flex gap-2 rounded-lg bg-surface p-3 text-xs text-muted-foreground">
             <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden /> {t.flow.record.sends}
           </p>
-          <BackLink label={t.flow.record.otherDocument} onClick={() => go("upload")} />
         </div>
       )}
 

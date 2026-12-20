@@ -44,7 +44,8 @@ Deno.serve(async (req) => {
   const pf = preflight(req);
   if (pf) return pf;
   if (req.method !== "POST") return fail(req, "bad_request", 405);
-  if (!documentProofEnabled()) return fail(req, "proof_disabled", 403);
+  // Nómina y otros documentos descartados (20/12): solo vida laboral. Se reactiva con ENABLE_EMPLOYER_DOCUMENT=true.
+  if (!documentProofEnabled() || Deno.env.get("ENABLE_EMPLOYER_DOCUMENT") !== "true") return fail(req, "proof_disabled", 403);
 
   // 1) Sesión (Magic Link). La identidad solo se usa para rate-limit; nunca toca el voto.
   const user = await sessionUser(req);
