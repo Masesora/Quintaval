@@ -80,7 +80,9 @@ export function VerifyFlow({
   const [tenure, setTenure] = useState<TenureBucket>("lt1");
   const [scores, setScores] = useState<Scores>(EMPTY);
   const [outcome, setOutcome] = useState<VoteResult | null>(null);
-  const [upgradeMailed, setUpgradeMailed] = useState(false);
+  // Correo con el enlace de mejora: solo si la persona lo pide (un único correo, sin suscripción)
+  const [upgradeMail, setUpgradeMail] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [upgradeCode, setUpgradeCode] = useState<string | null>(null);
   const [country, setCountry] = useState<string>(LAUNCH_COUNTRY);
   const [pdf, setPdf] = useState<File | null>(null);
   const [password, setPassword] = useState("");
@@ -312,9 +314,8 @@ export function VerifyFlow({
         const token = randomToken();
         r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken: token, tenure, scores: fullScores() });
         saveUpgrade(company.slug, token);
-        // El código también va al correo de la persona, para mejorar el voto desde cualquier dispositivo
-        setUpgradeMailed(false);
-        void backend.sendUpgradeCode(company.slug, token, locale).then(setUpgradeMailed);
+        setUpgradeCode(token);
+        setUpgradeMail("idle");
       } else {
         const upgradeToken = readUpgrade(company.slug) ?? undefined;
         r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken, tenure, scores: fullScores() });
@@ -607,8 +608,23 @@ export function VerifyFlow({
             <p className="mt-1 text-sm text-muted-foreground">
               {outcome.upgraded ? t.flow.done.upgraded : outcome.counted ? t.flow.done.counted : t.flow.done.notCounted}
             </p>
-            {!outcome.counted && !outcome.upgraded && upgradeMailed && (
-              <p className="mt-2 text-sm text-ink">{t.flow.done.upgradeMailed}</p>
+            {!outcome.counted && !outcome.upgraded && upgradeCode && (
+              upgradeMail === "sent" ? (
+                <p className="mt-2 text-sm text-ink">{t.flow.done.upgradeMailed}</p>
+              ) : (
+                <div className="mt-3 space-y-1">
+                  <Button variant="outline" size="sm" className="rounded-full" disabled={upgradeMail === "sending"}
+                    onClick={() => {
+                      setUpgradeMail("sending");
+                      void backend.sendUpgradeCode(outcome.company.slug, upgradeCode, locale)
+                        .then((ok) => setUpgradeMail(ok ? "sent" : "failed"));
+                    }}>
+                    {upgradeMail === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Mail className="h-4 w-4" aria-hidden />}
+                    {t.flow.done.upgradeMailAsk}
+                  </Button>
+                  <p className="text-xs text-muted-foreground">{upgradeMail === "failed" ? t.flow.done.upgradeMailFailed : t.flow.done.upgradeMailNote}</p>
+                </div>
+              )
             )}
           </div>
           <div className="flex items-center justify-between rounded-md border p-4 text-left">
