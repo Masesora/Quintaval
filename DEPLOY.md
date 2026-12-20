@@ -199,7 +199,8 @@ La empresa no aparecerá en el ranking hasta tener 5 votos. Es el umbral de anon
    |---|---|
    | `NEXT_PUBLIC_SITE_URL` | `https://quintaval.es` (obligatoria: canónicas, hreflang, sitemap y robots dependen de ella; se fija al compilar, así que tras cambiarla hay que volver a desplegar) |
    | `NEXT_PUBLIC_SUPABASE_URL` | `https://<REF>.supabase.co` |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key (clave antigua; Supabase la retira en 2027) |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | clave nueva `sb_publishable_…` (API Keys → Publishable key). Si existe, se usa en lugar de la antigua |
 
    No añadas `VERIFY_PEPPER`, `VOTE_TOKEN_SECRET` ni la `service_role`: con Supabase activo, esos secretos viven solo en las Edge Functions.
 4. **Deploy**.

@@ -1,4 +1,5 @@
 import "server-only";
+import { SUPABASE_PUBLIC_KEY, supabaseHeaders } from "@/lib/supabase-key";
 import type { CompanyResult, LinkResult } from "@/lib/client/backend";
 import type { PillarChampion, PublicCompany } from "@/lib/domain";
 import { mapCompany, type CompanyRow } from "@/lib/map-company";
@@ -6,14 +7,13 @@ import { parseShared } from "@/lib/link-parser";
 import { store } from "@/lib/server/store";
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const SUPA_ANON = SUPABASE_PUBLIC_KEY;
 
 async function rpc<T>(fn: string, body: Record<string, unknown>, revalidate = 60): Promise<T | null> {
   const res = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: {
-      apikey: SUPA_ANON!,
-      Authorization: `Bearer ${SUPA_ANON}`,
+      ...supabaseHeaders(SUPA_ANON!),
       "Content-Type": "application/json",
       "Content-Profile": "app",
       "Accept-Profile": "app",
@@ -59,7 +59,7 @@ export async function resolveShared(input: { url?: string | null; text?: string 
   try {
     const res = await fetch(`${SUPA_URL}/functions/v1/resolve-link`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${SUPA_ANON}`, apikey: SUPA_ANON, "Content-Type": "application/json" },
+      headers: { ...supabaseHeaders(SUPA_ANON!), "Content-Type": "application/json" },
       body: JSON.stringify(input),
       cache: "no-store",
     });

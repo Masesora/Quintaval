@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabase-key";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
   const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/es";
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const anon = SUPABASE_PUBLIC_KEY;
   if (!code || !supabaseUrl || !anon) return NextResponse.redirect(new URL(next, url.origin));
 
   const store = await cookies();

@@ -1,11 +1,12 @@
 import "server-only";
+import { SUPABASE_PUBLIC_KEY, supabaseHeaders } from "@/lib/supabase-key";
 import type { PillarKey } from "@/lib/domain";
 import { store } from "@/lib/server/store";
 
 export type BadgeKind = "view" | "click" | "vote";
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPA_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const SUPA_ANON = SUPABASE_PUBLIC_KEY;
 
 /** Contadores en memoria para el modo demo (se pierden al reiniciar). */
 const demo = new Map<string, number>();
@@ -32,8 +33,7 @@ export async function logBadge(slug: string, kind: BadgeKind, host: string): Pro
     await fetch(`${SUPA_URL}/rest/v1/rpc/log_badge_event`, {
       method: "POST",
       headers: {
-        apikey: SUPA_ANON,
-        Authorization: `Bearer ${SUPA_ANON}`,
+        ...supabaseHeaders(SUPA_ANON!),
         "Content-Type": "application/json",
         "Content-Profile": "app",
       },
@@ -52,7 +52,7 @@ export async function bestPillar(slug: string): Promise<{ pillar: PillarKey; val
     const res = await fetch(`${SUPA_URL}/rest/v1/rpc/company_best_pillar`, {
       method: "POST",
       headers: {
-        apikey: SUPA_ANON, Authorization: `Bearer ${SUPA_ANON}`,
+        ...supabaseHeaders(SUPA_ANON!),
         "Content-Type": "application/json", "Content-Profile": "app", "Accept-Profile": "app",
       },
       body: JSON.stringify({ p_slug: slug }),

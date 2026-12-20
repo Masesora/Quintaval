@@ -7,6 +7,7 @@
  * Se activa Supabase automáticamente si existen NEXT_PUBLIC_SUPABASE_URL y _ANON_KEY.
  */
 
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabase-key";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CompanyDetail, PillarChampion, PillarScores, PublicCompany, RankingOrder, TenureBucket, VerificationResult } from "@/lib/domain";
 import type { RecordEmployment } from "@/lib/vida-laboral";
@@ -340,7 +341,7 @@ let instance: Backend | null = null;
 export function getBackend(): Backend {
   if (instance) return instance;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = SUPABASE_PUBLIC_KEY;
   instance = url && key ? supabaseBackend(url, key) : demo;
   return instance;
 }
