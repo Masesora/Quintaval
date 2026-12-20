@@ -19,6 +19,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { Sheet } from "@/components/ui/sheet";
+import { HighlightPicker } from "@/components/highlights";
 import { Faders } from "@/components/faders";
 import { Quinteto } from "@/components/quinteto";
 import { VerifiedSeal } from "@/components/brand";
@@ -79,6 +80,7 @@ export function VerifyFlow({
   const [proof, setProof] = useState<{ kind: Proof; voteToken: string | null } | null>(null);
   const [tenure, setTenure] = useState<TenureBucket>("lt1");
   const [scores, setScores] = useState<Scores>(EMPTY);
+  const [highlights, setHighlights] = useState<string[]>([]);
   const [outcome, setOutcome] = useState<VoteResult | null>(null);
   // Correo con el enlace de mejora: solo si la persona lo pide (un único correo, sin suscripción)
   const [upgradeMail, setUpgradeMail] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -96,7 +98,7 @@ export function VerifyFlow({
   const pdfRef = useRef<HTMLInputElement>(null);
 
   const reset = useCallback(() => {
-    setError(null); setBusy(false); setCode(""); setDemoCode(null); setProof(null); setScores(EMPTY);
+    setError(null); setBusy(false); setCode(""); setDemoCode(null); setProof(null); setScores(EMPTY); setHighlights([]);
     setOutcome(null); setPdf(null); setPassword(""); setQueue([]); setQi(0); setRated([]); setOlderCount(0);
   }, []);
 
@@ -164,7 +166,7 @@ export function VerifyFlow({
       const r = await backend.verifyEmailCode(workEmail.trim().toLowerCase(), code, company.slug, purpose);
       if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
       setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
-      setScores(EMPTY);
+      setScores(EMPTY); setHighlights([]);
       go("rate");
     } catch (err) { fail(err); } finally { setBusy(false); }
   };
@@ -183,7 +185,7 @@ export function VerifyFlow({
         stop = true;
         if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
         setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
-        setScores(EMPTY);
+        setScores(EMPTY); setHighlights([]);
         go("rate");
       } catch { /* se reintenta */ } finally { running = false; }
     };
@@ -218,7 +220,7 @@ export function VerifyFlow({
     const sorted = company ? [...list].sort((a, b) => Number(b.companySlug === company.slug) - Number(a.companySlug === company.slug)) : list;
     setQueue(sorted.filter((e) => !e.alreadyRated));
     setOlderCount(older);
-    setQi(0); setScores(EMPTY); setRated([]);
+    setQi(0); setScores(EMPTY); setHighlights([]); setRated([]);
     go("queue");
   };
 
@@ -312,13 +314,13 @@ export function VerifyFlow({
       let r: VoteResult;
       if (proof.kind === "none") {
         const token = randomToken();
-        r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken: token, tenure, scores: fullScores() });
+        r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken: token, tenure, scores: fullScores(), highlights });
         saveUpgrade(company.slug, token);
         setUpgradeCode(token);
         setUpgradeMail("idle");
       } else {
         const upgradeToken = readUpgrade(company.slug) ?? undefined;
-        r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken, tenure, scores: fullScores() });
+        r = await backend.submitRating({ voteToken: proof.voteToken!, upgradeToken, tenure, scores: fullScores(), highlights });
         dropUpgrade(company.slug);
       }
       setOutcome(r);
@@ -337,7 +339,7 @@ export function VerifyFlow({
     setBusy(true); setError(null);
     try {
       const upgradeToken = readUpgrade(current.companySlug) ?? undefined;
-      await backend.submitRating({ voteToken: current.voteToken, upgradeToken, scores: fullScores() });
+      await backend.submitRating({ voteToken: current.voteToken, upgradeToken, scores: fullScores(), highlights });
       dropUpgrade(current.companySlug);
       setRated((r) => [...r, { slug: current.companySlug, name: current.companyName }]);
       onVoted?.();
@@ -349,7 +351,7 @@ export function VerifyFlow({
   };
 
   const nextInQueue = () => {
-    setScores(EMPTY);
+    setScores(EMPTY); setHighlights([]);
     if (qi + 1 >= queue.length) go("summary"); else setQi((i) => i + 1);
   };
 
@@ -371,7 +373,7 @@ export function VerifyFlow({
   const starsText = (v: number | null) => (v == null ? t.flow.rate.unrated : f(t.flow.rate.stars, { value: fmtScore(v, locale) }));
   const lowVotes = (votes: number | undefined) => votes != null && votes < LOW_VOTES_NOTICE;
 
-  const pillarInputs = <div className="mt-3"><Faders value={scores} onChange={setScores} /></div>;
+  const pillarInputs = <div className="mt-3"><Faders value={scores} onChange={setScores} /><HighlightPicker value={highlights} onChange={setHighlights} /></div>;
   const lowNotice = <p className="mt-3 rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">{t.flow.rate.lowVotes}</p>;
 
   return (

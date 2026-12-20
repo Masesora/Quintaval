@@ -62,6 +62,8 @@ export interface CompanyDetail {
   /** true = hay datos pero la persona no ha contribuido (o su contribución caducó) */
   locked: boolean;
   scores: PillarScores | null;
+  /** «Lo que destacas»: % ponderado de votos que marca cada insignia (0–100). null con menos de 5 votos. */
+  highlights?: Record<string, number> | null;
 }
 
 export interface ExtractedEmployment {

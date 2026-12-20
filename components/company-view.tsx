@@ -1,5 +1,6 @@
 "use client";
 
+import { HighlightStats } from "@/components/highlights";
 import { captureBadgeClick } from "@/lib/client/badge-source";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -169,6 +170,16 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
                   {c.proofs.unproven > 0 && (c.proofs.unproven === 1 ? t.company.unprovenOne : f(t.company.unproven, { n: n(c.proofs.unproven) }))}
                 </p>
               </div>
+            )}
+            {scores && detail?.highlights && (
+              <div className="space-y-2 border-t border-background/15 pt-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-vivid">{t.company.highlightsTitle}</p>
+                <p className="text-xs text-background/60">{t.company.highlightsNote}</p>
+                <HighlightStats value={detail.highlights} />
+              </div>
+            )}
+            {scores && !detail?.highlights && c.votes > 0 && (
+              <p className="text-xs text-background/60">{t.company.highlightsSoon}</p>
             )}
             <Link href={`/${locale}/comparar?a=${c.slug}`}
               className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-background/55 text-sm font-semibold hover:border-background">

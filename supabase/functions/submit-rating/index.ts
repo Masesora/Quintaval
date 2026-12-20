@@ -4,6 +4,7 @@
 //   - Con prueba:   { voteToken, scores, tenure? }                   → pesa 1
 //   - Sin prueba:   { voteToken (p: "none"), upgradeToken, scores }  → pesa 0,1 (email verificado)
 //   - Mejora:       { voteToken, upgradeToken, scores }              → el voto sin prueba pasa a pesar 1
+//   - highlights?: códigos de «Lo que destacas» (opcional; no cambian la nota)
 import postgres from "npm:postgres@3.4.5";
 import { sha256, verifyToken } from "../_shared/crypto.ts";
 import { ipLimited } from "../_shared/auth.ts";
@@ -13,6 +14,8 @@ const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3 
 const KEYS = ["compensation", "balance", "leadership", "culture", "growth"] as const;
 const TENURES = new Set(["lt1", "1to3", "3to5", "gt5"]);
 const PROOFS = new Set(["work_email", "official_record", "employer_document"]);
+// «Lo que destacas»: códigos permitidos (igual que private.highlight_codes())
+const HL = new Set(["r", "c", "l", "u", "p"].flatMap((x) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `${x}${i}`)));
 const valid = (n: unknown) => typeof n === "number" && n >= 1 && n <= 5 && n * 2 === Math.round(n * 2);
 
 type Token = { h: string; c: string; t: string | null; y: number | null; p?: string };
@@ -26,6 +29,9 @@ Deno.serve(async (req) => {
   if (!b || !b.scores || !KEYS.every((k) => valid(b.scores[k]))) return fail(req, "bad_request", 400);
   const s = b.scores;
   const upgrade = typeof b.upgradeToken === "string" && /^[A-Za-z0-9_-]{32,64}$/.test(b.upgradeToken) ? b.upgradeToken : null;
+  const highlights: string[] = Array.isArray(b.highlights)
+    ? [...new Set(b.highlights.filter((h: unknown): h is string => typeof h === "string" && HL.has(h)))] as string[]
+    : [];
   const bodyTenure = typeof b.tenure === "string" && TENURES.has(b.tenure) ? b.tenure : null;
 
   try {
@@ -45,7 +51,7 @@ Deno.serve(async (req) => {
       counted = false;
       await sql`select private.submit_rating(decode(${t.h}, 'hex'), ${companyId}::uuid,
         ${s.compensation}, ${s.balance}, ${s.leadership}, ${s.culture}, ${s.growth},
-        ${bodyTenure ?? "lt1"}, null::smallint, 'none', ${await sha256(upgrade)})`;
+        ${bodyTenure ?? "lt1"}, null::smallint, 'none', ${await sha256(upgrade)}, ${highlights}::text[])`;
     } else {
       const proof = t.p && PROOFS.has(t.p) ? t.p : "official_record";
       if (upgrade) {
@@ -55,7 +61,7 @@ Deno.serve(async (req) => {
       if (!upgraded) {
         await sql`select private.submit_rating(decode(${t.h}, 'hex'), ${companyId}::uuid,
           ${s.compensation}, ${s.balance}, ${s.leadership}, ${s.culture}, ${s.growth},
-          ${t.t ?? bodyTenure ?? "lt1"}, ${t.y}::smallint, ${proof}, null)`;
+          ${t.t ?? bodyTenure ?? "lt1"}, ${t.y}::smallint, ${proof}, null, ${highlights}::text[])`;
       }
     }
     const [company] = await sql`select * from app.public_companies where id = ${companyId}`;

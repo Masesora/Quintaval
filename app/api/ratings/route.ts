@@ -16,6 +16,7 @@ const Body = z.object({
   /** Token aleatorio que guarda el dispositivo; el servidor solo guarda su sha256. */
   upgradeToken: z.string().regex(/^[A-Za-z0-9_-]{32,64}$/).optional(),
   tenure: z.enum(["lt1", "1to3", "3to5", "gt5"]).optional(),
+  highlights: z.array(z.string().regex(/^[rclup][1-8]$/)).max(40).optional(),
   scores: z.object({ compensation: step, balance: step, leadership: step, culture: step, growth: step }).strict(),
 }).strict();
 

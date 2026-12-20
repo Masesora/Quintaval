@@ -53,6 +53,8 @@ export interface RatingInput {
   /** Votos sin prueba: token que guarda el dispositivo para añadir la prueba después */
   upgradeToken?: string;
   tenure?: TenureBucket;
+  /** «Lo que destacas»: códigos marcados (opcional) */
+  highlights?: string[];
 }
 export interface RecordInput { country: "ES"; workerId: string; employments: RecordEmployment[] }
 
@@ -262,9 +264,10 @@ function supabaseBackend(url: string, key: string): Backend {
       const { data, error } = await app.rpc("get_company_detail", { p_slug: slug });
       if (error) throw new BackendError("internal", error.message);
       if (!data) return null;
-      const d = data as { locked: boolean; scores: Record<string, number | string> | null };
+      const d = data as { locked: boolean; scores: Record<string, number | string> | null; highlights?: Record<string, number | string> | null };
       return {
         locked: d.locked,
+        highlights: d.highlights ? Object.fromEntries(Object.entries(d.highlights).map(([k, v]) => [k, Number(v)])) : null,
         scores: d.scores
           ? (Object.fromEntries(Object.entries(d.scores).map(([k, v]) => [k, Number(v)])) as PillarScores)
           : null,
