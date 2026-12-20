@@ -301,7 +301,7 @@ function supabaseBackend(url: string, key: string): Backend {
       if (error) throw new BackendError(error.status === 429 ? "rate_limited" : "internal", error.message);
       return "sent";
     },
-    documentProof: process.env.NEXT_PUBLIC_ENABLE_DOCUMENT_PROOF === "true",
+    documentProof: process.env.NEXT_PUBLIC_ENABLE_DOCUMENT_PROOF !== "false", // vida laboral activa (20/12); "false" la apaga
     async verify(file, country) {
       const fd = new FormData();
       fd.append("file", file);
