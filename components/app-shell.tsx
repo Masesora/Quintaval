@@ -8,7 +8,7 @@ import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
 import { useI18n } from "@/components/i18n-provider";
 import { Logo } from "@/components/brand";
-import { VerifyFlow, type RateTarget } from "@/components/verify-flow";
+import { VerifyFlow, PENDING_RATE_KEY, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +44,26 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
   const openFlow = useCallback((t?: RateTarget | null) => { setTarget(t ?? null); setOpen(true); }, []);
   const demo = getBackend().mode === "demo";
   const onCompany = pathname.includes("/empresa/");
+
+  // Vuelta del Magic Link a otra página (p. ej. la portada): si hay sesión y una valoración pendiente reciente, se retoma.
+  useEffect(() => {
+    let raw: string | null = null;
+    try { raw = localStorage.getItem(PENDING_RATE_KEY); } catch { return; }
+    if (!raw) return;
+    let pending: { path?: string; at?: number } = {};
+    try { pending = JSON.parse(raw); } catch { /* valor corrupto */ }
+    const fresh = typeof pending.at === "number" && Date.now() - pending.at < 60 * 60 * 1000;
+    const path = typeof pending.path === "string" && pending.path.startsWith("/") && !pending.path.startsWith("//") ? pending.path : null;
+    if (!fresh || !path) { try { localStorage.removeItem(PENDING_RATE_KEY); } catch { /* */ } return; }
+    let cancelled = false;
+    void getBackend().getSessionEmail().then((email) => {
+      if (cancelled || !email) return;
+      try { localStorage.removeItem(PENDING_RATE_KEY); } catch { /* */ }
+      if (window.location.pathname + window.location.search !== path) router.replace(path, { scroll: false });
+      setSearch(new URL(path, window.location.origin).search);
+    });
+    return () => { cancelled = true; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Vuelta del Magic Link: ?rate=1 abre el flujo. En una ficha, en cuanto se conoce su empresa.
   useEffect(() => {

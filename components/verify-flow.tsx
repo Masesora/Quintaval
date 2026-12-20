@@ -43,6 +43,8 @@ const TENURES: TenureBucket[] = ["lt1", "1to3", "3to5", "gt5"];
 
 /** Token de un solo uso de un voto guardado sin prueba. Solo vive en este dispositivo. */
 const upgradeKey = (slug: string) => `qv_upgrade:${slug}`;
+/** Valoración pendiente mientras la persona abre el enlace del correo (se lee en app-shell). */
+export const PENDING_RATE_KEY = "qv_pending_rate";
 const readUpgrade = (slug: string) => { try { return localStorage.getItem(upgradeKey(slug)); } catch { return null; } };
 const saveUpgrade = (slug: string, token: string) => { try { localStorage.setItem(upgradeKey(slug), token); } catch { /* modo privado */ } };
 const dropUpgrade = (slug: string) => { try { localStorage.removeItem(upgradeKey(slug)); } catch { /* modo privado */ } };
@@ -175,6 +177,8 @@ export function VerifyFlow({
     setError(null); setBusy(true);
     try {
       const path = company ? `/${locale}/empresa/${company.slug}?rate=1` : `/${locale}?rate=1`;
+      // Si Supabase devuelve a la portada en vez de a `path`, la app retoma la valoración desde aquí
+      try { localStorage.setItem(PENDING_RATE_KEY, JSON.stringify({ path, at: Date.now() })); } catch { /* modo privado */ }
       const r = await backend.requestMagicLink(email.trim().toLowerCase(), locale, path);
       go(r === "signed-in" ? afterLogin : "sent");
     } catch (err) { fail(err); } finally { setBusy(false); }
