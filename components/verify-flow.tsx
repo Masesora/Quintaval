@@ -46,6 +46,20 @@ const TENURES: TenureBucket[] = ["lt1", "1to3", "3to5", "gt5"];
 const upgradeKey = (slug: string) => `qv_upgrade:${slug}`;
 /** Valoración pendiente mientras la persona abre el enlace del correo (se lee en app-shell). */
 export const PENDING_RATE_KEY = "qv_pending_rate";
+/** Espera del código: si el navegador (p. ej. el de WhatsApp) recarga al ir al correo, se vuelve a este paso. */
+const CODE_WAIT_KEY = "qv_code_wait";
+const CODE_WAIT_TTL = 30 * 60 * 1000;
+type CodeWait = { target: RateTarget; email: string; purpose: EmailPurpose; at: number };
+const clearCodeWait = () => { try { localStorage.removeItem(CODE_WAIT_KEY); } catch { /* modo privado */ } };
+/** Valoración a medias esperando el código, si es reciente. La lee el marco para reabrir el flujo. */
+export function readCodeWait(): CodeWait | null {
+  try {
+    const w = JSON.parse(localStorage.getItem(CODE_WAIT_KEY) ?? "null") as CodeWait | null;
+    if (w && typeof w.at === "number" && Date.now() - w.at < CODE_WAIT_TTL && w.target?.slug && w.email) return w;
+  } catch { /* valor corrupto o modo privado */ }
+  clearCodeWait();
+  return null;
+}
 /** Código de mejora llegado por el enlace del correo: se guarda para esa empresa en este dispositivo. */
 export const storeUpgradeCode = (slug: string, token: string) => saveUpgrade(slug, token);
 const readUpgrade = (slug: string) => { try { return localStorage.getItem(upgradeKey(slug)); } catch { return null; } };
@@ -105,6 +119,11 @@ export function VerifyFlow({
   useEffect(() => {
     if (!open) { reset(); return; }
     setCompany(target);
+    const wait = target ? readCodeWait() : null;
+    if (wait && wait.target.slug === target!.slug) {
+      setWorkEmail(wait.email); setPurpose(wait.purpose); setStep("code");
+      return;
+    }
     setStep(target ? "method" : "company");
   }, [open, target, reset]);
 
@@ -154,6 +173,9 @@ export function VerifyFlow({
     try {
       const r = await backend.requestEmailCode(workEmail.trim().toLowerCase(), company.slug, locale, purpose);
       setDemoCode(r.demoCode ?? null);
+      try {
+        localStorage.setItem(CODE_WAIT_KEY, JSON.stringify({ target: company, email: workEmail.trim().toLowerCase(), purpose, at: Date.now() } satisfies CodeWait));
+      } catch { /* modo privado */ }
       go("code");
     } catch (err) { fail(err); } finally { setBusy(false); }
   };
@@ -166,6 +188,7 @@ export function VerifyFlow({
       const r = await backend.verifyEmailCode(workEmail.trim().toLowerCase(), code, company.slug, purpose);
       if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
       setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
+      clearCodeWait();
       setScores(EMPTY); setHighlights([]);
       go("rate");
     } catch (err) { fail(err); } finally { setBusy(false); }
@@ -377,7 +400,7 @@ export function VerifyFlow({
   const lowNotice = <p className="mt-3 rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">{t.flow.rate.lowVotes}</p>;
 
   return (
-    <Sheet open={open} onClose={onClose} title={company ? company.name : t.flow.title} closeLabel={t.flow.close}>
+    <Sheet open={open} onClose={() => { clearCodeWait(); onClose(); }} title={company ? company.name : t.flow.title} closeLabel={t.flow.close}>
       <Progress current={STEP_INDEX[step]} labels={t.flow.steps} aria={f(t.flow.stepOf, { n: STEP_INDEX[step] + 1, total: t.flow.steps.length })} />
 
       {errorText && (
@@ -437,6 +460,9 @@ export function VerifyFlow({
           <Heading title={purpose === "work" ? t.flow.workEmail.title : t.flow.workEmail.accountTitle}
             subtitle={purpose === "work" ? t.flow.workEmail.subtitle : t.flow.workEmail.accountSubtitle} />
           <EmailInput value={workEmail} onChange={setWorkEmail} placeholder={purpose === "work" ? t.flow.workEmail.placeholder : t.flow.email.placeholder} />
+          <p className="flex gap-2 rounded-lg bg-surface p-3 text-xs text-ink-soft">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden /> {t.flow.workEmail.anonymous}
+          </p>
           {backend.mode === "demo" && purpose === "work" && (
             <p className="text-xs text-muted-foreground">
               {f(t.flow.workEmail.demoDomains, { domain: `${company.name.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "")}.example` })}
@@ -463,7 +489,7 @@ export function VerifyFlow({
           <Button type="submit" variant="cta" size="lg" className="w-full" disabled={busy || code.length !== 6}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{t.flow.workEmail.verify}
           </Button>
-          <BackLink label={t.flow.workEmail.otherEmail} onClick={() => { setCode(""); go("workEmail"); }} />
+          <BackLink label={t.flow.workEmail.otherEmail} onClick={() => { setCode(""); clearCodeWait(); go("workEmail"); }} />
         </form>
       )}
 

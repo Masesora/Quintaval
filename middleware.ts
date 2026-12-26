@@ -13,6 +13,12 @@ export function middleware(req: NextRequest) {
   const cookie = req.cookies.get("qv_locale")?.value;
   const locale = isLocale(cookie) ? cookie : negotiateLocale(req.headers.get("accept-language"));
   const url = req.nextUrl.clone();
+  // Enlace corto para difundir: /votar abre la valoración directamente («¿En qué empresa has trabajado?»)
+  if (pathname === "/votar" || pathname === "/votar/") {
+    url.pathname = `/${locale}`;
+    url.search = "?rate=1";
+    return NextResponse.redirect(url);
+  }
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   url.search = search;
   return NextResponse.redirect(url);

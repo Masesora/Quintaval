@@ -8,7 +8,7 @@ import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
 import { useI18n } from "@/components/i18n-provider";
 import { Logo } from "@/components/brand";
-import { VerifyFlow, PENDING_RATE_KEY, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
+import { VerifyFlow, PENDING_RATE_KEY, readCodeWait, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +44,12 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
   const openFlow = useCallback((t?: RateTarget | null) => { setTarget(t ?? null); setOpen(true); }, []);
   const demo = getBackend().mode === "demo";
   const onCompany = pathname.includes("/empresa/");
+
+  // Volver del correo con el código: si el navegador recargó la página, se reabre la valoración en el paso del código.
+  useEffect(() => {
+    const wait = readCodeWait();
+    if (wait) openFlow(wait.target);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Vuelta del Magic Link a otra página (p. ej. la portada): si hay sesión y una valoración pendiente reciente, se retoma.
   useEffect(() => {
