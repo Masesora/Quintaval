@@ -51,6 +51,11 @@ const en: Dictionary = {
     p6: "Known career or development plan", p7: "Experience that opens doors in the sector",
     p8: "Growing responsibilities",
   } as Record<string, string>,
+  jobs: {
+    title: "Jobs at {name}",
+    ad: "Advertising",
+    note: "Jobs from Jooble. Quintaval is paid for each click; jobs never affect the score.",
+  },
   pillars: {
     compensation: { label: "Pay", hint: "Salary and benefits in line with the market and the effort" },
     balance: { label: "Work-life balance", hint: "Respect for working hours, time off and flexibility" },

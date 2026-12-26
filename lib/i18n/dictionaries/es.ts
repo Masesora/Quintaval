@@ -49,6 +49,11 @@ const es = {
     p6: "Plan de carrera o de mejora conocido", p7: "Experiencia que abre puertas en el sector",
     p8: "Responsabilidades crecientes",
   } as Record<string, string>,
+  jobs: {
+    title: "Ofertas de empleo en {name}",
+    ad: "Publicidad",
+    note: "Ofertas de Jooble. Quintaval recibe una compensación por cada clic; las ofertas no influyen en la nota.",
+  },
   pillars: {
     compensation: { label: "Retribución", hint: "Salario y beneficios acordes al mercado y al esfuerzo" },
     balance: { label: "Conciliación", hint: "Respeto por horarios, desconexión y flexibilidad" },

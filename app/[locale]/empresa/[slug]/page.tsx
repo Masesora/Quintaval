@@ -6,6 +6,7 @@ import { getPublicCompany, getRelated } from "@/lib/server/public-company";
 import { flag } from "@/lib/data/catalog";
 import { AppShell } from "@/components/app-shell";
 import { CompanyView } from "@/components/company-view";
+import { JobOffers } from "@/components/job-offers";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +79,11 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
     <Suspense>
       <AppShell>
         <CompanyView slug={slug} initial={r} />
+        {c && (
+          <Suspense fallback={null}>
+            <JobOffers name={c.name} country={c.country} locale={isLocale(locale) ? locale : "es"} />
+          </Suspense>
+        )}
         {summary && <p className="text-sm text-ink-soft">{summary}</p>}
         {c && related.length > 0 && (
           <nav aria-labelledby="related-title" className="space-y-2">
