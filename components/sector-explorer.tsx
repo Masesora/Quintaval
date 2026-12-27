@@ -2,101 +2,92 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getBackend } from "@/lib/client/backend";
 import { SECTOR_CODES, flag } from "@/lib/data/catalog";
 import { useI18n } from "@/components/i18n-provider";
-import { fmtScore } from "@/lib/utils";
+import { cn, fmtScore } from "@/lib/utils";
 import type { PublicCompany } from "@/lib/domain";
 
-/** Solo se muestra el número de empresas de un sector cuando es una cifra que suma. */
-const MIN_SHOWN_COUNT = 100;
 const PAGE = 20;
 
 /**
- * Directorio por sector, al estilo de las categorías de una guía: cada sector abre la
- * lista de sus empresas para buscar la tuya y valorarla. Sin números de votos.
+ * Lista de empresas de todos los sectores, mezcladas: primero las que tienen nota y el resto
+ * intercaladas por sector. Los sectores son un filtro (chips), sin números de empresas ni de votos.
  */
-export function SectorExplorer({ country }: { country: string }) {
-  const { t, f, n, locale, sectorName } = useI18n();
-  const [sectors, setSectors] = useState<{ sector: string; companies: number }[] | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  const [items, setItems] = useState<PublicCompany[]>([]);
+export function SectorExplorer({ country, title }: { country: string; title: "champions" | "all" }) {
+  const { t, locale, sectorName } = useI18n();
+  const [sectors, setSectors] = useState<string[]>([]);
+  const [sector, setSector] = useState("");
+  const [items, setItems] = useState<PublicCompany[] | null>(null);
   const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    setOpen(null);
     void getBackend().sectorOverview(country)
-      .then((r) => { if (alive) setSectors(r.filter((s) => (SECTOR_CODES as readonly string[]).includes(s.sector))); })
+      .then((r) => { if (alive) setSectors(SECTOR_CODES.filter((c) => r.some((s) => s.sector === c))); })
       .catch(() => { if (alive) setSectors([]); });
     return () => { alive = false; };
   }, [country]);
 
-  const load = async (sector: string, offset: number) => {
+  const load = async (offset: number) => {
     setBusy(true);
     try {
       const page = await getBackend().listDirectory(sector, country, PAGE, offset);
-      setItems((prev) => (offset === 0 ? page : [...prev, ...page]));
+      setItems((prev) => (offset === 0 || !prev ? page : [...prev, ...page]));
       setMore(page.length === PAGE);
     } catch { if (offset === 0) setItems([]); setMore(false); } finally { setBusy(false); }
   };
 
-  const pick = (sector: string) => { setOpen(sector); setItems([]); void load(sector, 0); };
+  useEffect(() => { setItems(null); void load(0); }, [sector, country]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!sectors || sectors.length === 0) return null;
+  if (items && items.length === 0 && !sector) return null;
 
   return (
-    <section aria-labelledby="sectors-title" className="space-y-4">
-      <header>
-        <h2 id="sectors-title" className="font-serif text-[2.4rem] font-medium leading-none tracking-[-0.03em] text-ink">{t.ranking.sectorsTitle}</h2>
-        <p className="mt-1.5 text-sm text-muted-foreground">{t.ranking.sectorsSubtitle}</p>
-      </header>
+    <section aria-labelledby="companies-title" className="space-y-4">
+      <h2 id="companies-title" className="font-serif text-[3.1rem] font-medium leading-[0.95] tracking-[-0.04em] text-ink sm:text-[4.4rem]">
+        {title === "champions"
+          ? <>{t.ranking.championsTitle} <em className="font-normal text-brand">{t.ranking.championsEm}</em></>
+          : t.ranking.allCompanies}
+      </h2>
 
-      {open == null ? (
-        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {sectors.map((s) => (
-            <li key={s.sector}>
-              <button type="button" onClick={() => pick(s.sector)}
-                className="flex h-full min-h-[72px] w-full flex-col justify-between rounded-2xl border border-ink/15 bg-background px-4 py-3 text-left transition-colors hover:border-ink/50">
-                <span className="text-[15px] font-semibold leading-tight text-ink">{sectorName(s.sector)}</span>
-                {s.companies >= MIN_SHOWN_COUNT && (
-                  <span className="mt-1 text-xs tabular-nums text-muted-foreground">{f(t.ranking.sectorCount, { n: n(s.companies) })}</span>
-                )}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="space-y-3">
-          <button type="button" onClick={() => setOpen(null)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-            <ArrowLeft className="h-4 w-4" aria-hidden /> {t.ranking.sectorBack}
-          </button>
-          <h3 className="text-xl font-semibold text-ink">{sectorName(open)}</h3>
-          <ul className="divide-y overflow-hidden rounded-xl border bg-background">
-            {items.map((c) => (
-              <li key={c.id}>
-                <Link href={`/${locale}/empresa/${c.slug}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-surface">
-                  <span className="min-w-0 truncate text-[15px] font-medium text-ink">{c.name} <span aria-hidden>{flag(c.country)}</span></span>
-                  <span className="flex shrink-0 items-center gap-1 text-sm">
-                    {c.overall != null && <b className="font-serif text-xl font-semibold text-ink">{fmtScore(c.overall, locale)}</b>}
-                    <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {busy && items.length === 0 && Array.from({ length: 5 }).map((_, i) => (
-              <li key={i} className="px-4 py-3.5"><span className="block h-4 w-2/3 animate-pulse rounded bg-track" /></li>
-            ))}
-          </ul>
-          {more && (
-            <button type="button" disabled={busy} onClick={() => void load(open, items.length)}
-              className="w-full rounded-full border border-ink/25 py-3 text-sm font-semibold text-ink hover:border-ink/60 disabled:opacity-50">
-              {t.ranking.sectorMore}
+      {sectors.length > 1 && (
+        <nav aria-label={t.ranking.sector} className="qv-noscroll -mx-4 flex gap-2 overflow-x-auto px-4">
+          {["", ...sectors].map((code) => (
+            <button key={code || "all"} type="button" onClick={() => setSector(code)} aria-pressed={sector === code}
+              className={cn("shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors",
+                sector === code ? "border-ink bg-ink text-background" : "border-ink/20 text-ink hover:border-ink/50")}>
+              {code ? sectorName(code) : t.ranking.allSectors}
             </button>
-          )}
-        </div>
+          ))}
+        </nav>
+      )}
+
+      <ul className="divide-y overflow-hidden rounded-xl border bg-background">
+        {(items ?? []).map((c) => (
+          <li key={c.id}>
+            <Link href={`/${locale}/empresa/${c.slug}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-surface">
+              <span className="min-w-0">
+                <span className="block truncate text-[15px] font-semibold text-ink">{c.name} <span aria-hidden>{flag(c.country)}</span></span>
+                <span className="block truncate text-xs text-muted-foreground">{sectorName(c.sector)}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-1">
+                {c.overall != null && <b className="font-serif text-2xl font-semibold text-ink">{fmtScore(c.overall, locale)}</b>}
+                <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+              </span>
+            </Link>
+          </li>
+        ))}
+        {items == null && Array.from({ length: 6 }).map((_, i) => (
+          <li key={i} className="px-4 py-4"><span className="block h-4 w-2/3 animate-pulse rounded bg-track" /></li>
+        ))}
+      </ul>
+      {more && (
+        <button type="button" disabled={busy} onClick={() => void load(items?.length ?? 0)}
+          className="w-full rounded-full border border-ink/25 py-3 text-sm font-semibold text-ink hover:border-ink/60 disabled:opacity-50">
+          {t.ranking.sectorMore}
+        </button>
       )}
     </section>
   );

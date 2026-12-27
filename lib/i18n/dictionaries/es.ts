@@ -92,11 +92,8 @@ const es = {
     emptyLaunch: "Todavía ninguna empresa tiene 5 votos, que es lo que hace falta para cotizar en la Bolsa. Las que están más cerca aparecen arriba.",
     retry: "Reintentar",
     footer: "Clasificación sectorial ISIC Rev.4",
-    sectorsTitle: "Explora por sector",
-    sectorsSubtitle: "Busca tu empresa por actividad y ponle nota.",
-    sectorCount: "{n} empresas",
+    allCompanies: "Todas las empresas",
     sectorMore: "Ver más",
-    sectorBack: "Todos los sectores",
     bayesNote:
       "Puntuación para el ranking: {score}. Tiene en cuenta cuántos votos hay, para que una empresa con pocas valoraciones no suba o baje por casualidad.",
     unrated: "Sin votos todavía",
@@ -394,7 +391,7 @@ const es = {
     PT: "Extrato de remunerações (Segurança Social)",
   },
   footer: {
-    legal: "Las notas las ponen quienes trabajan o han trabajado en las empresas de la Comunitat Valenciana. Cada voto acreditado con la vida laboral vale 10 veces más.",
+    legal: "Las notas las ponen quienes trabajan o han trabajado en cada empresa.",
   },
 };
 

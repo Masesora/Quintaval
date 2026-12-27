@@ -94,11 +94,8 @@ const en: Dictionary = {
     emptyLaunch: "No company has 5 votes yet, which is what it takes to be listed. The closest ones are shown above.",
     retry: "Try again",
     footer: "ISIC Rev.4 sector classification",
-    sectorsTitle: "Browse by sector",
-    sectorsSubtitle: "Find your company by activity and rate it.",
-    sectorCount: "{n} companies",
+    allCompanies: "All companies",
     sectorMore: "Show more",
-    sectorBack: "All sectors",
     bayesNote:
       "Ranking score: {score}. It takes the number of votes into account, so a company with few ratings doesn't rise or fall by chance.",
     unrated: "No votes yet",
@@ -396,7 +393,7 @@ const en: Dictionary = {
     PT: "Extrato de remunerações (Segurança Social)",
   },
   footer: {
-    legal: "Scores are set by people who work or have worked at companies in the Valencian Community. Every vote backed by an employment record counts 10 times more.",
+    legal: "Scores are set by people who work or have worked at each company.",
   },
 };
 

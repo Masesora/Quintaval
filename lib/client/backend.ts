@@ -259,7 +259,7 @@ function supabaseBackend(url: string, key: string): Backend {
     },
     async listDirectory(sector, country, limit, offset) {
       const app = (await client()).schema("app");
-      const { data, error } = await app.rpc("list_directory", { p_sector: sector, p_country: country || null, p_limit: limit, p_offset: offset });
+      const { data, error } = await app.rpc("list_directory", { p_sector: sector || null, p_country: country || null, p_limit: limit, p_offset: offset });
       if (error) throw new BackendError("internal", error.message);
       return ((data ?? []) as CompanyRow[]).map(mapCompany);
     },

@@ -67,7 +67,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
           {!q && (
             <>
               <p className="qv-up mt-5 max-w-xl text-lg leading-snug text-background [animation-delay:.2s]">{t.hero.lead}</p>
-              <p className="qv-up mt-3 max-w-xl text-sm leading-relaxed text-background/70 [animation-delay:.28s]">{t.hero.why}</p>
+              <p className="qv-up mt-3 max-w-xl text-lg leading-snug text-brand-vivid [animation-delay:.28s]">{t.hero.why}</p>
             </>
           )}
           <label className="qv-up mt-8 block [animation-delay:.35s]">

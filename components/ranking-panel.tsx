@@ -134,7 +134,7 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
         <p className="text-center text-xs text-muted-foreground">{t.ranking.footer}</p>
       </section>}
 
-      <SectorExplorer country={country} />
+      <SectorExplorer country={country} title={launch ? "champions" : "all"} />
     </div>
   );
 }
