@@ -27,7 +27,8 @@ async function open(file: File, password?: string): Promise<PDFDocumentProxy> {
     if (err.name === "PasswordException") throw new PdfPasswordError(err.code === 2 ? "wrong" : "needed");
     throw e;
   } finally {
-    data.fill(0);
+    // pdf.js transfiere el búfer al worker (queda «desconectado»): borrarlo entonces lanza un error.
+    try { if (data.byteLength) data.fill(0); } catch { /* ya transferido */ }
   }
 }
 

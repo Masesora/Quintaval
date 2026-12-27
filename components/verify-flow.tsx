@@ -63,12 +63,12 @@ export function readCodeWait(): CodeWait | null {
 }
 /** Espera del código de acceso antes de leer el documento (mismo motivo: el navegador de WhatsApp recarga). */
 const LOGIN_WAIT_KEY = "qv_login_wait";
-type LoginWait = { target: RateTarget; email: string; next: "record" | "upload"; at: number };
+type LoginWait = { target: RateTarget | null; email: string; next: "record" | "upload"; at: number };
 const clearLoginWait = () => { try { localStorage.removeItem(LOGIN_WAIT_KEY); } catch { /* modo privado */ } };
 export function readLoginWait(): LoginWait | null {
   try {
     const w = JSON.parse(localStorage.getItem(LOGIN_WAIT_KEY) ?? "null") as LoginWait | null;
-    if (w && typeof w.at === "number" && Date.now() - w.at < CODE_WAIT_TTL && w.target?.slug && w.email) return w;
+    if (w && typeof w.at === "number" && Date.now() - w.at < CODE_WAIT_TTL && w.email) return w;
   } catch { /* valor corrupto o modo privado */ }
   clearLoginWait();
   return null;
@@ -138,8 +138,8 @@ export function VerifyFlow({
       setWorkEmail(wait.email); setPurpose(wait.purpose); setStep("code");
       return;
     }
-    const login = target ? readLoginWait() : null;
-    if (login && login.target.slug === target!.slug) {
+    const login = readLoginWait();
+    if (login && (login.target?.slug ?? null) === (target?.slug ?? null)) {
       setEmail(login.email); setAfterLogin(login.next); setStep("sent");
       return;
     }
@@ -256,11 +256,9 @@ export function VerifyFlow({
       try { localStorage.setItem(PENDING_RATE_KEY, JSON.stringify({ path, at: Date.now() })); } catch { /* modo privado */ }
       const r = await backend.requestMagicLink(email.trim().toLowerCase(), locale, path);
       if (r === "signed-in") return go(afterLogin);
-      if (company) {
-        try {
-          localStorage.setItem(LOGIN_WAIT_KEY, JSON.stringify({ target: company, email: email.trim().toLowerCase(), next: afterLogin, at: Date.now() } satisfies LoginWait));
-        } catch { /* modo privado */ }
-      }
+      try {
+        localStorage.setItem(LOGIN_WAIT_KEY, JSON.stringify({ target: company ?? null, email: email.trim().toLowerCase(), next: afterLogin, at: Date.now() } satisfies LoginWait));
+      } catch { /* modo privado */ }
       track("code_requested");
       setCode("");
       go("sent");
