@@ -384,7 +384,7 @@ const es = {
     PT: "Extrato de remunerações (Segurança Social)",
   },
   footer: {
-    legal: "En Quintaval no hay opiniones escritas. Cada nota es una media ponderada: los votos con prueba de empleo pesan 10 veces más.",
+    legal: "Las notas las ponen quienes trabajan o han trabajado en las empresas de la Comunitat Valenciana. Cada voto acreditado con la vida laboral vale 10 veces más.",
   },
 };
 

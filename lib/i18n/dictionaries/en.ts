@@ -386,7 +386,7 @@ const en: Dictionary = {
     PT: "Extrato de remunerações (Segurança Social)",
   },
   footer: {
-    legal: "No written opinions on Quintaval. Each score is a weighted average: votes with proof of employment weigh 10 times more.",
+    legal: "Scores are set by people who work or have worked at companies in the Valencian Community. Every vote backed by an employment record counts 10 times more.",
   },
 };
 
