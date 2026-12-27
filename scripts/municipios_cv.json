@@ -1,0 +1,43 @@
+{
+"comarcas": [
+"El Alto Mijares",
+"El Alto Palancia",
+"El Baix Maestrat",
+"El Baix Segura/la Vega Baja",
+"El Baix Vinalopo",
+"El Camp de Morvedre",
+"El Camp de Turia",
+"El Comtat",
+"El Rincon de Ademuz",
+"El Valle de Cofrentes-ayora",
+"El Vinalopo Mitja/el Vinalopo",
+"Els Ports",
+"La Canal de Navarrés",
+"La Costera",
+"La Hoya de Buñol",
+"La Marina Alta",
+"La Marina Baixa",
+"La Plana Alta",
+"La Plana Baixa",
+"La Plana de Utiel-requena",
+"La Ribera Alta",
+"La Ribera Baixa",
+"La Safor",
+"La Vall d'Albaida",
+"Los Serranos",
+"Valencia",
+"l'Alacanti",
+"l'Alcalaten",
+"l'Alcoia",
+"l'Alt Maestrat",
+"l'Alt Vinalopo/alto Vinalopo",
+"l'Horta Nord",
+"l'Horta Oest",
+"l'Horta Sud"
+],
+"provincias": [
+"Alacant",
+"Castelló",
+"València"
+]
+}
