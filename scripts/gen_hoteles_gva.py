@@ -11,10 +11,15 @@ def title(s):
     words = s.lower().split(" ")
     res=[]
     for i,w in enumerate(words):
+        if w == "i" and i == len(words)-1 and i > 0: res.append("I"); continue
         if i>0 and w in SMALL: res.append(w); continue
         if re.fullmatch(r"[ivx]+", w) and i>0: res.append(w.upper()); continue
         # handle apostrophes l'alfàs
-        res.append("'".join(p[:1].upper()+p[1:] if p not in ("l","d") else p for p in w.split("'")) if "'" in w else w[:1].upper()+w[1:])
+        if "'" in w:
+            parts = w.split("'")
+            res.append("'".join(p if (p in ("l","d") or (j>0 and p in ("s",""))) else p[:1].upper()+p[1:] for j,p in enumerate(parts)))
+        else:
+            res.append(w[:1].upper()+w[1:])
     out=" ".join(res)
     return re.sub(r"\b(Sl|Sa|Slu|Sau)\b", lambda m:m.group(1).upper(), out)
 MUNI_FIX = {"LA VILA JOIOSA/VILLAJOYOSA":"La Vila Joiosa","ALACANT/ALICANTE":"Alicante","VALÈNCIA":"València","CASTELLÓ DE LA PLANA":"Castelló de la Plana","ELX/ELCHE":"Elche"}
@@ -47,6 +52,10 @@ for r in alta:
         d = re.sub(r"^www\d?\.","",d)
         if re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", d) and d not in GENERIC and not any(d.endswith("."+g) for g in GENERIC):
             dom = d
+    if dom:
+        label = re.sub(r"[^a-z0-9]","", dom.rsplit(".",1)[0].split(".")[-1])
+        ntoks = [t for t in re.split(r"[^a-z0-9]+", strip(name).lower()) if len(t) >= 4 and t not in ("hotel","hostal","pension","benidorm","alicante","valencia","playa","boutique","suites","rooms","resort","spa")]
+        if not any(t in label for t in ntoks): dom = None
     recs.append(dict(sig=re.sub(r"[^A-Z0-9]","",r["Signatura"].upper()), legal=name, disp=disp, muni=m,
         comarca=title(r["Comarca"].strip()), prov=title(r["Provincia"].strip()), dom=dom))
 # nombres repetidos: añadir el municipio
