@@ -8,7 +8,7 @@ import { LOCALES } from "@/lib/i18n";
 import { getBackend } from "@/lib/client/backend";
 import { useI18n } from "@/components/i18n-provider";
 import { Logo } from "@/components/brand";
-import { VerifyFlow, PENDING_RATE_KEY, readCodeWait, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
+import { VerifyFlow, PENDING_RATE_KEY, readCodeWait, readLoginWait, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
 import { initOrigin, track } from "@/lib/client/funnel";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
 
   // Volver del correo con el código: si el navegador recargó la página, se reabre la valoración en el paso del código.
   useEffect(() => {
-    const wait = readCodeWait();
+    const wait = readCodeWait() ?? readLoginWait();
     if (wait) openFlow(wait.target);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -96,6 +96,8 @@ export interface Backend {
   sectorOverview(country: string): Promise<{ sector: string; companies: number }[]>;
   /** Empresas del directorio de un sector. */
   listDirectory(sector: string, country: string, limit: number, offset: number): Promise<PublicCompany[]>;
+  /** Inicia sesión con el código de 6 cifras del correo (paso previo a leer el documento). */
+  verifyLoginCode(email: string, code: string): Promise<void>;
   /** Panel privado: entrar con código de 6 cifras (solo cuentas existentes). */
   panelSendCode(email: string): Promise<void>;
   panelVerify(email: string, code: string): Promise<void>;
@@ -120,6 +122,7 @@ const demo: Backend = {
   async logFunnel() { /* la demo no mide */ },
   async sectorOverview() { return []; },
   async listDirectory() { return []; },
+  async verifyLoginCode() { /* la demo entra directamente */ },
   async panelSendCode() { throw new BackendError("internal"); },
   async panelVerify() { throw new BackendError("internal"); },
   async panelFunnel() { return []; },
@@ -244,6 +247,10 @@ function supabaseBackend(url: string, key: string): Backend {
     async panelSendCode(email) {
       const { error } = await (await client()).auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
       if (error) throw new BackendError("internal", error.message);
+    },
+    async verifyLoginCode(email, code) {
+      const { error } = await (await client()).auth.verifyOtp({ email, token: code, type: "email" });
+      if (error) throw new BackendError("invalid_code", error.message);
     },
     async panelVerify(email, code) {
       const { error } = await (await client()).auth.verifyOtp({ email, token: code, type: "email" });

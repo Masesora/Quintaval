@@ -61,6 +61,18 @@ export function readCodeWait(): CodeWait | null {
   clearCodeWait();
   return null;
 }
+/** Espera del código de acceso antes de leer el documento (mismo motivo: el navegador de WhatsApp recarga). */
+const LOGIN_WAIT_KEY = "qv_login_wait";
+type LoginWait = { target: RateTarget; email: string; next: "record" | "upload"; at: number };
+const clearLoginWait = () => { try { localStorage.removeItem(LOGIN_WAIT_KEY); } catch { /* modo privado */ } };
+export function readLoginWait(): LoginWait | null {
+  try {
+    const w = JSON.parse(localStorage.getItem(LOGIN_WAIT_KEY) ?? "null") as LoginWait | null;
+    if (w && typeof w.at === "number" && Date.now() - w.at < CODE_WAIT_TTL && w.target?.slug && w.email) return w;
+  } catch { /* valor corrupto o modo privado */ }
+  clearLoginWait();
+  return null;
+}
 /** Código de mejora llegado por el enlace del correo: se guarda para esa empresa en este dispositivo. */
 export const storeUpgradeCode = (slug: string, token: string) => saveUpgrade(slug, token);
 const readUpgrade = (slug: string) => { try { return localStorage.getItem(upgradeKey(slug)); } catch { return null; } };
@@ -124,6 +136,11 @@ export function VerifyFlow({
     const wait = target ? readCodeWait() : null;
     if (wait && wait.target.slug === target!.slug) {
       setWorkEmail(wait.email); setPurpose(wait.purpose); setStep("code");
+      return;
+    }
+    const login = target ? readLoginWait() : null;
+    if (login && login.target.slug === target!.slug) {
+      setEmail(login.email); setAfterLogin(login.next); setStep("sent");
       return;
     }
     setStep(target ? "method" : "company");
@@ -238,7 +255,29 @@ export function VerifyFlow({
       // Si Supabase devuelve a la portada en vez de a `path`, la app retoma la valoración desde aquí
       try { localStorage.setItem(PENDING_RATE_KEY, JSON.stringify({ path, at: Date.now() })); } catch { /* modo privado */ }
       const r = await backend.requestMagicLink(email.trim().toLowerCase(), locale, path);
-      go(r === "signed-in" ? afterLogin : "sent");
+      if (r === "signed-in") return go(afterLogin);
+      if (company) {
+        try {
+          localStorage.setItem(LOGIN_WAIT_KEY, JSON.stringify({ target: company, email: email.trim().toLowerCase(), next: afterLogin, at: Date.now() } satisfies LoginWait));
+        } catch { /* modo privado */ }
+      }
+      track("code_requested");
+      setCode("");
+      go("sent");
+    } catch (err) { fail(err); } finally { setBusy(false); }
+  };
+
+  const checkLoginCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(code)) return setError("invalid_code");
+    setBusy(true); setError(null);
+    try {
+      await backend.verifyLoginCode(email.trim().toLowerCase(), code);
+      clearLoginWait();
+      try { localStorage.removeItem(PENDING_RATE_KEY); } catch { /* modo privado */ }
+      track("code_ok");
+      setCode("");
+      go(afterLogin);
     } catch (err) { fail(err); } finally { setBusy(false); }
   };
 
@@ -408,7 +447,7 @@ export function VerifyFlow({
   const lowNotice = <p className="mt-3 rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">{t.flow.rate.lowVotes}</p>;
 
   return (
-    <Sheet open={open} onClose={() => { clearCodeWait(); onClose(); }} title={company ? company.name : t.flow.title} closeLabel={t.flow.close}>
+    <Sheet open={open} onClose={() => { clearCodeWait(); clearLoginWait(); onClose(); }} title={company ? company.name : t.flow.title} closeLabel={t.flow.close}>
       <Progress current={STEP_INDEX[step]} labels={t.flow.steps} aria={f(t.flow.stepOf, { n: STEP_INDEX[step] + 1, total: t.flow.steps.length })} />
 
       {errorText && (
@@ -513,12 +552,20 @@ export function VerifyFlow({
       )}
 
       {step === "sent" && (
-        <div className="space-y-4 text-center">
-          <MailCheck className="mx-auto h-10 w-10 text-brand" aria-hidden />
-          <h3 className="text-lg font-semibold text-ink">{t.flow.email.sentTitle}</h3>
-          <p className="text-sm text-muted-foreground">{f(t.flow.email.sentBody, { email })}</p>
-          <Button variant="outline" onClick={() => go("email")}>{t.flow.email.resend}</Button>
-        </div>
+        <form onSubmit={checkLoginCode} className="space-y-4">
+          <Heading title={t.flow.email.sentTitle} subtitle={f(t.flow.email.sentBody, { email })} />
+          <label className="relative block">
+            <span className="sr-only">{t.flow.workEmail.codeLabel}</span>
+            <KeyRound className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" aria-hidden />
+            <input inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="000000" aria-label={t.flow.workEmail.codeLabel}
+              className="h-11 w-full rounded-md border bg-background pl-9 pr-3 font-mono text-lg tracking-[0.4em] text-ink" />
+          </label>
+          <Button type="submit" variant="cta" size="lg" className="w-full" disabled={busy || code.length !== 6}>
+            {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{t.flow.email.verify}
+          </Button>
+          <BackLink label={t.flow.email.resend} onClick={() => { setCode(""); clearLoginWait(); go("email"); }} />
+        </form>
       )}
 
       {step === "record" && (
