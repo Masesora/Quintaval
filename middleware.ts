@@ -16,7 +16,8 @@ export function middleware(req: NextRequest) {
   // Enlace corto para difundir: /votar abre la valoración directamente («¿En qué empresa has trabajado?»)
   if (pathname === "/votar" || pathname === "/votar/") {
     url.pathname = `/${locale}`;
-    url.search = "?rate=1";
+    const o = req.nextUrl.searchParams.get("o");
+    url.search = o ? `?rate=1&o=${encodeURIComponent(o)}` : "?rate=1";
     return NextResponse.redirect(url);
   }
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;

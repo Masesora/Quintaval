@@ -90,6 +90,17 @@ export interface Backend {
   sendUpgradeCode(slug: string, code: string, locale: Locale): Promise<boolean>;
   submitRating(input: RatingInput): Promise<VoteResult>;
   resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
+  /** Medición anónima del embudo (paso + origen). */
+  logFunnel(step: string, origin: string): Promise<void>;
+  /** Número de empresas del directorio por sector (letra ISIC). */
+  sectorOverview(country: string): Promise<{ sector: string; companies: number }[]>;
+  /** Empresas del directorio de un sector. */
+  listDirectory(sector: string, country: string, limit: number, offset: number): Promise<PublicCompany[]>;
+  /** Panel privado: entrar con código de 6 cifras (solo cuentas existentes). */
+  panelSendCode(email: string): Promise<void>;
+  panelVerify(email: string, code: string): Promise<void>;
+  /** Panel privado: embudo de los últimos días. Lanza "not_found" si la cuenta no es administradora. */
+  panelFunnel(days: number): Promise<{ day: string; step: string; origin: string; n: number }[]>;
 }
 
 // ---------------------------------------------------------------------------
@@ -106,6 +117,12 @@ const JSON_HEADERS = { "Content-Type": "application/json" };
 
 const demo: Backend = {
   mode: "demo",
+  async logFunnel() { /* la demo no mide */ },
+  async sectorOverview() { return []; },
+  async listDirectory() { return []; },
+  async panelSendCode() { throw new BackendError("internal"); },
+  async panelVerify() { throw new BackendError("internal"); },
+  async panelFunnel() { return []; },
   async listCompanies(q, signal) {
     const qs = new URLSearchParams({ q: q.q, country: q.country, sector: q.sector, order: q.order, limit: String(q.limit) });
     try {
@@ -214,6 +231,38 @@ function supabaseBackend(url: string, key: string): Backend {
     (clientP ??= import("@supabase/ssr").then(({ createBrowserClient }) => createBrowserClient(url, key)));
   return {
     mode: "supabase",
+    async logFunnel(step, origin) {
+      const app = (await client()).schema("app");
+      await app.rpc("log_funnel", { p_step: step, p_origin: origin });
+    },
+    async sectorOverview(country) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("get_sector_overview", { p_country: country || null });
+      if (error) throw new BackendError("internal", error.message);
+      return ((data ?? []) as { sector: string; companies: number }[]).map((r) => ({ sector: r.sector, companies: Number(r.companies) }));
+    },
+    async panelSendCode(email) {
+      const { error } = await (await client()).auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+      if (error) throw new BackendError("internal", error.message);
+    },
+    async panelVerify(email, code) {
+      const { error } = await (await client()).auth.verifyOtp({ email, token: code, type: "email" });
+      if (error) throw new BackendError("invalid_code", error.message);
+    },
+    async panelFunnel(days) {
+      const sb = await client();
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) throw new BackendError("unauthenticated");
+      const { data, error } = await sb.schema("app").rpc("get_funnel", { p_days: days });
+      if (error) throw new BackendError(error.code === "42501" ? "not_found" : "internal", error.message);
+      return ((data ?? []) as { day: string; step: string; origin: string; n: number }[]);
+    },
+    async listDirectory(sector, country, limit, offset) {
+      const app = (await client()).schema("app");
+      const { data, error } = await app.rpc("list_directory", { p_sector: sector, p_country: country || null, p_limit: limit, p_offset: offset });
+      if (error) throw new BackendError("internal", error.message);
+      return ((data ?? []) as CompanyRow[]).map(mapCompany);
+    },
     async listCompanies(q, signal) {
       const app = (await client()).schema("app");
       const call = q.q

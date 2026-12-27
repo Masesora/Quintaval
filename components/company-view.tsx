@@ -3,6 +3,7 @@
 import { HighlightStats } from "@/components/highlights";
 import { captureBadgeClick } from "@/lib/client/badge-source";
 import { useCallback, useEffect, useState } from "react";
+import { track } from "@/lib/client/funnel";
 import Link from "next/link";
 import { ArrowLeft, Info, Scale } from "lucide-react";
 import { LOW_VOTES_NOTICE, PILLARS, provenShare, type CompanyDetail } from "@/lib/domain";
@@ -12,7 +13,6 @@ import { cn, fmtScore } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
 import { useRateFlow } from "@/components/app-shell";
 import { ShareButton } from "@/components/share-button";
-import { UnlockProgress } from "@/components/unlock-progress";
 import { Trend } from "@/components/trend";
 
 /**
@@ -34,7 +34,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
   }, [slug]);
 
   useEffect(() => { void load(); }, [load, voted]);
-  useEffect(() => { captureBadgeClick(slug); }, [slug]);
+  useEffect(() => { captureBadgeClick(slug); track("company"); }, [slug]);
   useEffect(() => getBackend().subscribe((e) => {
     if (data?.company.id === e.id) void load();
   }, () => {}), [load, data?.company.id]);
@@ -60,7 +60,6 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
 
   const one = (v: number) => fmtScore(v, locale);
   const path = `/${locale}/empresa/${c.slug}`;
-  const votesLabel = c.votes === 1 ? t.company.voteOne : f(t.company.votes, { n: n(c.votes) });
   const proofs = [
     { key: "workEmail", value: c.proofs.workEmail, label: t.company.proofs.workEmail },
     { key: "officialRecord", value: c.proofs.officialRecord, label: t.company.proofs.officialRecord },
@@ -99,7 +98,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
                   aria-label={f(t.ranking.outOf5, { value: fmtScore(c.overall, locale) })}>{fmtScore(c.overall, locale)}</span>
                 <span className="pb-3 text-[13px] leading-snug">
                   <b className="block text-[15px]">{t.company.outOf5}</b>
-                  {votesLabel}
+                  {t.company.scoreBy}
                   {c.trend != null && Math.abs(c.trend) >= 0.05 && <span className="mt-1 block"><Trend value={c.trend} className="[&]:text-ink" /> <span className="opacity-70">{t.hero.tickerWeek}</span></span>}
                   {data.rank && (
                     <span className={cn("mt-1.5 block w-fit rounded-sm px-2 py-0.5 text-[11px] font-bold tracking-wider",
@@ -111,8 +110,8 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
               </div>
             ) : (
               <div className="mt-4 space-y-1 pb-2">
-                <p className="text-lg">{t.company.noVotes}</p>
-                <p className="text-sm opacity-80">{t.company.firstVote}</p>
+                <p className="text-lg">{c.votes > 0 ? t.company.pendingScore : t.company.noVotes}</p>
+                {c.votes === 0 && <p className="text-sm opacity-80">{t.company.firstVote}</p>}
                 <button type="button" onClick={() => target && open(target)}
                   className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-bold text-ink hover:opacity-90">
                   {t.company.firstVoteCta}
@@ -158,16 +157,15 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
 
         <div className="bg-ink text-background">
           <div className="mx-auto max-w-3xl space-y-3 px-4 py-4">
-            {c.votes > 0 && (
+            {c.overall != null && (
               <div className="space-y-1.5 text-xs leading-relaxed text-background/75">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-vivid">{t.company.proofsTitle}</p>
                 <div className="flex h-2 overflow-hidden rounded-full bg-background/15" aria-hidden>
                   <span className="qv-grow-x h-full rounded-full bg-brand-vivid" style={{ width: `${Math.round(provenShare(c.proofs) * 100)}%` }} />
                 </div>
                 <p>
-                  <span className="text-background">{f(t.company.provenShare, { pct: n(Math.round(provenShare(c.proofs) * 100)) })}</span>{" "}
-                  {proofs.map((p) => `${p.label} (${n(p.value)})`).join(" · ")}{proofs.length > 0 ? ". " : ""}
-                  {c.proofs.unproven > 0 && (c.proofs.unproven === 1 ? t.company.unprovenOne : f(t.company.unproven, { n: n(c.proofs.unproven) }))}
+                  <span className="text-background">{f(t.company.provenShare, { pct: n(Math.round(provenShare(c.proofs) * 100)) })}</span>
+                  {proofs.length > 0 && <> {proofs.map((p) => p.label).join(" · ")}.</>}
                 </p>
               </div>
             )}
@@ -189,8 +187,7 @@ export function CompanyView({ slug, initial }: { slug: string; initial: CompanyR
         </div>
       </section>
 
-      {c.votes > 0 && c.votes < LOW_VOTES_NOTICE && <p className="text-xs text-muted-foreground">{t.company.lowVotes}</p>}
-      {c.overall != null && !c.inRanking && <UnlockProgress company={c} />}
+      {c.overall != null && c.votes < LOW_VOTES_NOTICE && <p className="text-xs text-muted-foreground">{t.company.lowVotes}</p>}
       {c.provisional && (
         <p className="flex gap-2 text-xs text-muted-foreground"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {t.company.provisional}</p>
       )}

@@ -10,6 +10,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { Logo } from "@/components/brand";
 import { VerifyFlow, PENDING_RATE_KEY, readCodeWait, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
+import { initOrigin, track } from "@/lib/client/funnel";
 import { cn } from "@/lib/utils";
 
 interface RateFlow {
@@ -44,6 +45,9 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
   const openFlow = useCallback((t?: RateTarget | null) => { setTarget(t ?? null); setOpen(true); }, []);
   const demo = getBackend().mode === "demo";
   const onCompany = pathname.includes("/empresa/");
+
+  // Medición anónima: origen de la visita (?o= del enlace) y una visita por pestaña.
+  useEffect(() => { initOrigin(); track("visit"); }, []);
 
   // Volver del correo con el código: si el navegador recargó la página, se reabre la valoración en el paso del código.
   useEffect(() => {

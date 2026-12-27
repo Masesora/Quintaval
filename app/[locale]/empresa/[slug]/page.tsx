@@ -37,8 +37,8 @@ export async function generateMetadata(
       canonical: `/${locale}/empresa/${slug}`,
       languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}/empresa/${slug}`])), "x-default": `/es/empresa/${slug}` },
     },
-    openGraph: { title, description, siteName: t.brand.name, locale, type: "website" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, siteName: t.brand.name, locale, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Quintaval" }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
 }
 

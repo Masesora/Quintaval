@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/client/funnel";
 
 /** Web Share API en móvil; copiar enlace en escritorio. */
 export function ShareButton({ name, path, round, className }: { name: string; path: string; round?: boolean; className?: string }) {
@@ -11,7 +12,10 @@ export function ShareButton({ name, path, round, className }: { name: string; pa
   const [copied, setCopied] = useState(false);
 
   const share = async () => {
-    const url = new URL(path, window.location.origin).toString();
+    track("share");
+    const u = new URL(path, window.location.origin);
+    u.searchParams.set("o", "compartido");
+    const url = u.toString();
     const text = f(t.share.text, { name });
     if (typeof navigator.share === "function") {
       try { await navigator.share({ title: name, text, url }); return; } catch { /* cancelado: no hacer nada */ return; }

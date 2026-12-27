@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/client/funnel";
 import { reportBadgeVote } from "@/lib/client/badge-source";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -118,6 +119,7 @@ export function VerifyFlow({
 
   useEffect(() => {
     if (!open) { reset(); return; }
+    track("rate_start");
     setCompany(target);
     const wait = target ? readCodeWait() : null;
     if (wait && wait.target.slug === target!.slug) {
@@ -176,6 +178,7 @@ export function VerifyFlow({
       try {
         localStorage.setItem(CODE_WAIT_KEY, JSON.stringify({ target: company, email: workEmail.trim().toLowerCase(), purpose, at: Date.now() } satisfies CodeWait));
       } catch { /* modo privado */ }
+      track("code_requested");
       go("code");
     } catch (err) { fail(err); } finally { setBusy(false); }
   };
@@ -189,6 +192,7 @@ export function VerifyFlow({
       if (r.alreadyRated || !r.voteToken) return setError("duplicate_vote");
       setProof({ kind: purpose === "work" ? "work_email" : "none", voteToken: r.voteToken });
       clearCodeWait();
+      track("code_ok");
       setScores(EMPTY); setHighlights([]);
       go("rate");
     } catch (err) { fail(err); } finally { setBusy(false); }
@@ -270,6 +274,7 @@ export function VerifyFlow({
       const parsed = parseVidaLaboral(lines);
       setStep("processing");
       const res = await backend.verifyRecord({ country: "ES", workerId: parsed.workerId, employments: parsed.employments });
+      track("proof_added");
       startQueue(res.employments, parsed.older.length);
     } catch (e) {
       if (e instanceof RecordParseError) { setError("not_record"); setStep("record"); }
@@ -349,6 +354,7 @@ export function VerifyFlow({
       setOutcome(r);
       setCompany((c) => c && { ...c, votes: r.company.votes });
       reportBadgeVote(company.slug);
+      track("vote_sent");
       go("done");
       onVoted?.();
     } catch (e) {
@@ -365,6 +371,7 @@ export function VerifyFlow({
       await backend.submitRating({ voteToken: current.voteToken, upgradeToken, scores: fullScores(), highlights });
       dropUpgrade(current.companySlug);
       setRated((r) => [...r, { slug: current.companySlug, name: current.companyName }]);
+      track("vote_sent");
       onVoted?.();
       nextInQueue();
     } catch (e) {
@@ -379,7 +386,8 @@ export function VerifyFlow({
   };
 
   const shareWithColleagues = async (slug: string, name: string) => {
-    const url = new URL(`/${locale}/empresa/${slug}`, window.location.origin).toString();
+    track("share");
+    const url = new URL(`/${locale}/empresa/${slug}?o=compartido`, window.location.origin).toString();
     const text = f(t.share.colleagues, { name });
     if (typeof navigator.share === "function") { try { await navigator.share({ title: name, text, url }); } catch { /* cancelado */ } return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); } catch { /* sin permiso */ }

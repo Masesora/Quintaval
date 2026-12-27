@@ -11,14 +11,9 @@ import { getBackend } from "@/lib/client/backend";
 import { flag } from "@/lib/data/catalog";
 import { fmtScore } from "@/lib/utils";
 import { useDebounced } from "@/hooks/use-debounced";
+import { track } from "@/lib/client/funnel";
 import type { PublicCompany } from "@/lib/domain";
 import type { HomeData } from "@/lib/server/public-company";
-
-/** Empresas reales del directorio que el buscador escribe solo mientras nadie teclea. */
-const SAMPLES: Record<string, string[]> = {
-  es: ["Zara", "Telefónica", "Iberia", "Banco Santander", "Mapfre"],
-  en: ["Zara", "Telefónica", "Iberia", "Banco Santander", "Mapfre"],
-};
 
 function useTypewriter(words: string[], enabled: boolean) {
   const [text, setText] = useState("");
@@ -43,13 +38,13 @@ function useTypewriter(words: string[], enabled: boolean) {
 }
 
 /**
- * Portada: la primera pantalla solo tiene la pregunta, el buscador y una línea que
- * explica el producto. La cinta en vivo y la Bolsa empiezan al desplazarse.
+ * Portada: qué hace la persona («Ponle nota a tu empresa»), por qué es seguro y rápido,
+ * por qué importa, y el buscador. La Bolsa asoma justo debajo.
  */
 export function Home({ initial }: { initial?: HomeData | null }) {
   const { t, locale } = useI18n();
   const [q, setQ] = useState("");
-  const typed = useTypewriter(SAMPLES[locale] ?? SAMPLES.es!, q === "");
+  const typed = useTypewriter(t.hero.samples, q === "");
   const router = useRouter();
   const rate = useRateFlow();
   const [first, setFirst] = useState<PublicCompany | null>(null);
@@ -62,14 +57,20 @@ export function Home({ initial }: { initial?: HomeData | null }) {
 
   return (
     <>
-      <section className={`mx-[calc(50%-50vw)] flex flex-col bg-ink px-4 text-background transition-[min-height] duration-300 ${q ? "min-h-0 pb-8 pt-8" : "min-h-[calc(100svh-3.5rem)] pb-32 pt-[12svh]"}`}>
+      <section className={`mx-[calc(50%-50vw)] flex flex-col bg-ink px-4 text-background ${q ? "pb-8 pt-8" : "pb-14 pt-[7svh]"}`}>
         <div className="mx-auto w-full max-w-3xl">
           <p className="qv-up text-xs font-semibold tracking-[0.18em] text-background/65">{t.hero.eyebrow}</p>
-          <h1 className="qv-up mt-3 font-serif text-[4.2rem] font-normal leading-[0.9] tracking-[-0.04em] [animation-delay:.12s] sm:text-[6rem]">
+          <h1 className="qv-up mt-3 font-serif text-[3.7rem] font-normal leading-[0.92] tracking-[-0.04em] [animation-delay:.12s] sm:text-[5.6rem]">
             {t.hero.question}{" "}
             <em className="block font-medium text-accent">{t.hero.questionEm}</em>
           </h1>
-          <label className="qv-up mt-9 block [animation-delay:.25s]">
+          {!q && (
+            <>
+              <p className="qv-up mt-5 max-w-xl text-lg leading-snug text-background [animation-delay:.2s]">{t.hero.lead}</p>
+              <p className="qv-up mt-3 max-w-xl text-sm leading-relaxed text-background/70 [animation-delay:.28s]">{t.hero.why}</p>
+            </>
+          )}
+          <label className="qv-up mt-8 block [animation-delay:.35s]">
             <span className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-background/65">
               {t.hero.searchLabel} <span className="qv-caret inline-block h-3 w-2 bg-accent" aria-hidden />
             </span>
@@ -77,9 +78,7 @@ export function Home({ initial }: { initial?: HomeData | null }) {
               onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onEnter(); } }} enterKeyHint="search" placeholder={typed ? `${typed}…` : ""} aria-label={t.ranking.search}
               className="w-full appearance-none rounded-none border-0 border-b-2 border-background bg-transparent pb-2.5 pt-1.5 font-serif text-[1.9rem] text-background shadow-none outline-none placeholder:text-background/40 focus:border-accent focus:outline-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:shadow-none [&::-webkit-search-cancel-button]:hidden" />
           </label>
-          {q.trim() ? <HeroResults q={q} onFirst={setFirst} /> : (
-            <p className="qv-up mt-3 max-w-md text-sm text-background/70 [animation-delay:.35s]">{t.hero.explain}</p>
-          )}
+          {q.trim() && <HeroResults q={q} onFirst={setFirst} />}
         </div>
       </section>
       <RankingPanel q={q} initial={initial} />
@@ -99,6 +98,7 @@ function HeroResults({ q, onFirst }: { q: string; onFirst: (c: PublicCompany | n
 
   useEffect(() => {
     if (!dq) { setItems(null); return; }
+    track("search");
     const ac = new AbortController();
     getBackend().listCompanies({ q: dq, country: "", sector: "", order: "best", limit: 6 }, ac.signal)
       .then((r) => { setItems(r.items); onFirst(r.items[0] ?? null); }).catch(() => { if (!ac.signal.aborted) { setItems([]); onFirst(null); } });

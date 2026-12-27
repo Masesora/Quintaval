@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // Mientras el duelo dependa de ?a=&b= no se indexa (evita miles de duplicados)
     robots: { index: false, follow: true },
     alternates: { canonical: `/${locale}/comparar` },
-    openGraph: { title, description: t.versus.subtitle, siteName: t.brand.name },
+    openGraph: { title, description: t.versus.subtitle, siteName: t.brand.name, images: [{ url: "/og.png", width: 1200, height: 630, alt: "Quintaval" }] },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
   };
 }
 

@@ -14,7 +14,7 @@ import { PillarChampions } from "@/components/pillar-champions";
 import { flag } from "@/lib/data/catalog";
 import type { HomeData } from "@/lib/server/public-company";
 import { CompanyRow } from "@/components/company-row";
-import { UnlockList } from "@/components/unlock-list";
+import { SectorExplorer } from "@/components/sector-explorer";
 import { cn, fmtScore } from "@/lib/utils";
 
 export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeData | null }) {
@@ -42,7 +42,7 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
 
   return (
     <div className="!mt-0 space-y-8">
-      <div className="mx-[calc(50%-50vw)] flex items-center overflow-hidden bg-brand-vivid py-2.5 text-[13px] tabular-nums text-ink">
+      {tape.length > 0 && <div className="mx-[calc(50%-50vw)] flex items-center overflow-hidden bg-brand-vivid py-2.5 text-[13px] tabular-nums text-ink">
         <span className="relative z-10 flex shrink-0 items-center gap-1.5 bg-brand-vivid pl-4 pr-3 font-bold tracking-[0.14em] text-ink sm:pl-8">
           <span className={cn("h-2 w-2 rounded-full bg-accent ring-2 ring-ink/15", live && "qv-dot")} aria-hidden />{t.hero.live}
         </span>
@@ -61,7 +61,7 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
             </div>
           )}
         </div>
-      </div>
+      </div>}
 
       <nav aria-label={t.ranking.countryTabs} className="qv-noscroll -mx-4 flex gap-2 overflow-x-auto px-4">
         {["", ...COUNTRY_CODES].map((code) => (
@@ -75,9 +75,7 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
 
       <PillarChampions country={country} refresh={voted} initial={initial?.champions} />
 
-      {launch && <UnlockList items={candidates} flashed={flashed} />}
-
-      <section aria-labelledby="ranking-title" className="space-y-3">
+      {!launch && <section aria-labelledby="ranking-title" className="space-y-3">
         <header className="border-b-[3px] border-double border-ink pb-2">
           <div className="flex justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
             <span>{today}</span>
@@ -133,14 +131,10 @@ export function RankingPanel({ q = "", initial }: { q?: string; initial?: HomeDa
           </ol>
         )}
 
-        {stats && (
-          <p className="text-center text-xs text-muted-foreground">
-            {f(t.ranking.footer, { votes: n(stats.votes), companies: n(stats.companies) })}
-          </p>
-        )}
-      </section>
+        <p className="text-center text-xs text-muted-foreground">{t.ranking.footer}</p>
+      </section>}
 
-      {!launch && <UnlockList items={candidates} flashed={flashed} />}
+      <SectorExplorer country={country} />
     </div>
   );
 }
