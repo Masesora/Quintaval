@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t.meta.description,
     applicationName: t.brand.name,
     alternates: { canonical: `/${locale}`, languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])), "x-default": "/es" } },
-    openGraph: { title: t.meta.title, description: t.meta.description, siteName: t.brand.name, locale, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Quintaval" }] },
-    twitter: { card: "summary_large_image", images: ["/og.png"] },
+    openGraph: { title: t.meta.title, description: t.meta.description, siteName: t.brand.name, locale, type: "website", images: [{ url: "/og.png?v=2", width: 1200, height: 630, alt: "Quintaval" }] },
+    twitter: { card: "summary_large_image", images: ["/og.png?v=2"] },
     robots: { index: true, follow: true },
   };
 }
