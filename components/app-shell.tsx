@@ -11,6 +11,7 @@ import { Logo } from "@/components/brand";
 import { VerifyFlow, PENDING_RATE_KEY, readCodeWait, readLoginWait, storeUpgradeCode, type RateTarget } from "@/components/verify-flow";
 import { InstallPrompt } from "@/components/install-prompt";
 import { initOrigin, track } from "@/lib/client/funnel";
+import { reloadIfStale, reportError } from "@/lib/client/stale-reload";
 import { cn } from "@/lib/utils";
 
 interface RateFlow {
@@ -48,6 +49,20 @@ export function AppShell({ children, tone = "light" }: { children: React.ReactNo
 
   // Medición anónima: origen de la visita (?o= del enlace) y una visita por pestaña.
   useEffect(() => { initOrigin(); track("visit"); }, []);
+
+  // Errores técnicos sueltos del navegador: se envían (máx. 3 por página) para poder arreglarlos.
+  useEffect(() => {
+    let sent = 0;
+    const onErr = (e: ErrorEvent | PromiseRejectionEvent) => {
+      if (sent >= 3) return;
+      const err = "reason" in e ? e.reason : e.error ?? e.message;
+      if (!err || reloadIfStale(err)) return;
+      sent++; reportError(err);
+    };
+    window.addEventListener("error", onErr);
+    window.addEventListener("unhandledrejection", onErr);
+    return () => { window.removeEventListener("error", onErr); window.removeEventListener("unhandledrejection", onErr); };
+  }, []);
 
   // Volver del correo con el código: si el navegador recargó la página, se reabre la valoración en el paso del código.
   useEffect(() => {

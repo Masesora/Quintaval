@@ -90,6 +90,8 @@ export interface Backend {
   sendUpgradeCode(slug: string, code: string, locale: Locale): Promise<boolean>;
   submitRating(input: RatingInput): Promise<VoteResult>;
   resolveLink(input: { url?: string | null; text?: string | null; title?: string | null }): Promise<LinkResult>;
+  /** Error técnico del navegador (mensaje y ruta, sin datos personales). */
+  logClientError(path: string, message: string): Promise<void>;
   /** Medición anónima del embudo (paso + origen). */
   logFunnel(step: string, origin: string): Promise<void>;
   /** Número de empresas del directorio por sector (letra ISIC). */
@@ -120,6 +122,7 @@ const JSON_HEADERS = { "Content-Type": "application/json" };
 const demo: Backend = {
   mode: "demo",
   async logFunnel() { /* la demo no mide */ },
+  async logClientError() { /* la demo no registra */ },
   async sectorOverview() { return []; },
   async listDirectory() { return []; },
   async verifyLoginCode() { /* la demo entra directamente */ },
@@ -234,6 +237,9 @@ function supabaseBackend(url: string, key: string): Backend {
     (clientP ??= import("@supabase/ssr").then(({ createBrowserClient }) => createBrowserClient(url, key)));
   return {
     mode: "supabase",
+    async logClientError(path, message) {
+      await (await client()).schema("app").rpc("log_client_error", { p_path: path, p_message: message });
+    },
     async logFunnel(step, origin) {
       const app = (await client()).schema("app");
       await app.rpc("log_funnel", { p_step: step, p_origin: origin });
