@@ -146,6 +146,43 @@ export function VerifyFlow({
     setStep(target ? "method" : "company");
   }, [open, target, reset]);
 
+  useEffect(() => { if (step === "workEmail" || step === "email") track("email_screen"); }, [step]);
+
+  // Reenviar el código: espera de 30 s entre envíos para no saturar el correo
+  const [resendAt, setResendAt] = useState(0);
+  const [resent, setResent] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (step !== "code" && step !== "sent") { setResendAt(0); setResent(false); return; }
+    setResendAt((v) => v || Date.now() + 30_000);
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [step]);
+  const resendLeft = Math.max(0, Math.ceil((resendAt - now) / 1000));
+  const resendCode = async () => {
+    if (resendLeft > 0 || busy) return;
+    setBusy(true); setError(null); setResent(false);
+    try {
+      if (step === "code" && company) {
+        const r = await backend.requestEmailCode(workEmail.trim().toLowerCase(), company.slug, locale, purpose);
+        setDemoCode(r.demoCode ?? null);
+      } else {
+        const path = company ? `/${locale}/empresa/${company.slug}?rate=1` : `/${locale}?rate=1`;
+        await backend.requestMagicLink(email.trim().toLowerCase(), locale, path);
+      }
+      setResent(true); setCode(""); setResendAt(Date.now() + 30_000);
+    } catch (err) { fail(err); } finally { setBusy(false); }
+  };
+  const resendBlock = (
+    <div className="space-y-2 rounded-lg bg-surface p-3 text-center text-xs text-ink-soft">
+      <p>{resent ? t.flow.workEmail.resent : t.flow.workEmail.spamHint}</p>
+      <button type="button" onClick={() => void resendCode()} disabled={resendLeft > 0 || busy}
+        className="font-semibold text-brand underline-offset-2 hover:underline disabled:text-muted-foreground disabled:no-underline">
+        {resendLeft > 0 ? f(t.flow.workEmail.resendIn, { s: resendLeft }) : t.flow.workEmail.resendCode}
+      </button>
+    </div>
+  );
+
   const fail = (e: unknown) => setError(e instanceof BackendError ? e.code : "internal");
   const go = (s: Step) => { setError(null); setStep(s); };
 
@@ -165,6 +202,7 @@ export function VerifyFlow({
     try {
       const r = await backend.getCompany(c.slug);
       setCompany({ slug: c.slug, name: c.name, votes: c.votes, acceptsWorkEmail: Boolean(r?.acceptsWorkEmail), country: c.country });
+      track("flow_company");
       go("method");
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
@@ -534,7 +572,8 @@ export function VerifyFlow({
           <Button type="submit" variant="cta" size="lg" className="w-full" disabled={busy || code.length !== 6}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{t.flow.workEmail.verify}
           </Button>
-          <BackLink label={t.flow.workEmail.otherEmail} onClick={() => { setCode(""); clearCodeWait(); go("workEmail"); }} />
+          {resendBlock}
+          <BackLink label={t.flow.workEmail.otherEmail} onClick={() => { setCode(""); setResendAt(0); setResent(false); clearCodeWait(); go("workEmail"); }} />
         </form>
       )}
 
@@ -562,7 +601,8 @@ export function VerifyFlow({
           <Button type="submit" variant="cta" size="lg" className="w-full" disabled={busy || code.length !== 6}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{t.flow.email.verify}
           </Button>
-          <BackLink label={t.flow.email.resend} onClick={() => { setCode(""); clearLoginWait(); go("email"); }} />
+          {resendBlock}
+          <BackLink label={t.flow.email.resend} onClick={() => { setCode(""); setResendAt(0); setResent(false); clearLoginWait(); go("email"); }} />
         </form>
       )}
 

@@ -101,7 +101,7 @@ function HeroResults({ q, onFirst }: { q: string; onFirst: (c: PublicCompany | n
     track("search");
     const ac = new AbortController();
     getBackend().listCompanies({ q: dq, country: "", sector: "", order: "best", limit: 6 }, ac.signal)
-      .then((r) => { setItems(r.items); onFirst(r.items[0] ?? null); }).catch(() => { if (!ac.signal.aborted) { setItems([]); onFirst(null); } });
+      .then((r) => { setItems(r.items); onFirst(r.items[0] ?? null); if (!r.items.length && dq.length >= 3) track("search_empty"); }).catch(() => { if (!ac.signal.aborted) { setItems([]); onFirst(null); } });
     return () => ac.abort();
   }, [dq]);
 

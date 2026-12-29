@@ -7,6 +7,7 @@ import { getBackend } from "@/lib/client/backend";
 import { flag } from "@/lib/data/catalog";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useI18n } from "@/components/i18n-provider";
+import { track } from "@/lib/client/funnel";
 
 /** Selector con búsqueda (combobox accesible). */
 export function CompanyPicker({
@@ -33,7 +34,7 @@ export function CompanyPicker({
     if (!dq.trim()) { setResults([]); return; }
     const ac = new AbortController();
     getBackend().listCompanies({ q: dq, country: "", sector: "", order: "best", limit: 8 }, ac.signal)
-      .then((r) => setResults(r.items)).catch(() => {});
+      .then((r) => { setResults(r.items); if (!r.items.length && dq.trim().length >= 3) track("search_empty"); }).catch(() => {});
     return () => ac.abort();
   }, [dq]);
 

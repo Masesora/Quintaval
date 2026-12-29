@@ -170,6 +170,10 @@ const en: Dictionary = {
       demoDomains: "In the demo, use an email on the company's fictional domain, for example name@{domain}.",
       tenure: "How long have you been at the company?",
       otherEmail: "Use another email",
+      spamHint: "Not there? Check Spam or Promotions. It can take a minute.",
+      resendCode: "Resend code",
+      resendIn: "Resend code in {s}s",
+      resent: "We've sent it again.",
     },
     record: {
       otherDocument: "I have a payslip or a contract",

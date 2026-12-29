@@ -8,8 +8,8 @@ import { getBackend } from "@/lib/client/backend";
  * por pestaña, así los números se leen como «personas que llegaron a este paso».
  */
 export type FunnelStep =
-  | "visit" | "search" | "company" | "rate_start" | "code_requested"
-  | "code_ok" | "vote_sent" | "proof_added" | "share";
+  | "visit" | "search" | "search_empty" | "company" | "rate_start" | "flow_company" | "email_screen"
+  | "code_requested" | "code_ok" | "vote_sent" | "proof_added" | "share";
 
 const ORIGIN_KEY = "qv_o";
 
@@ -39,7 +39,38 @@ export function initOrigin(): string {
   }
 }
 
+const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|meta-external|whatsapp|telegram|discord|embedly|bufferbot|google-|bingpreview|yandex|baidu|ahrefs|semrush|python|curl|wget|axios|node-fetch|go-http/i;
+
+/** Robots, capturas automáticas y pestañas abiertas en segundo plano no cuentan como personas. */
+function isAutomated(): boolean {
+  try {
+    if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return true;
+    if (BOT_UA.test(navigator.userAgent)) return true;
+    if (!navigator.languages || navigator.languages.length === 0) return true;
+  } catch { return true; }
+  return false;
+}
+
+let visitTimer: number | undefined;
+
 export function track(step: FunnelStep): void {
+  if (typeof window === "undefined" || isAutomated()) return;
+  // La visita solo cuenta si la página se ve de verdad durante un momento (los robots y las
+  // previsualizaciones cargan y se van, o la cargan oculta).
+  if (step === "visit") {
+    if (visitTimer) return;
+    const arm = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", arm);
+      visitTimer = window.setTimeout(() => { if (document.visibilityState === "visible") send("visit"); }, 2000);
+    };
+    if (document.visibilityState === "visible") arm(); else document.addEventListener("visibilitychange", arm);
+    return;
+  }
+  send(step);
+}
+
+function send(step: FunnelStep): void {
   try {
     const key = `qv_f:${step}`;
     if (sessionStorage.getItem(key)) return;

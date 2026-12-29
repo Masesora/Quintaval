@@ -6,8 +6,11 @@ import { BackendError, getBackend } from "@/lib/client/backend";
 const STEPS: [string, string][] = [
   ["visit", "Entran en la web"],
   ["search", "Buscan una empresa"],
+  ["search_empty", "Buscan y no la encuentran"],
   ["company", "Abren una ficha"],
   ["rate_start", "Empiezan a valorar"],
+  ["flow_company", "Eligen su empresa"],
+  ["email_screen", "Ven la pantalla del correo"],
   ["code_requested", "Piden el código"],
   ["code_ok", "Escriben el código bien"],
   ["vote_sent", "Votan"],

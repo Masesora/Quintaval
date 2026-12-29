@@ -168,6 +168,10 @@ const es = {
       demoDomains: "En la demo, usa un email del dominio ficticio de la empresa, por ejemplo nombre@{domain}.",
       tenure: "¿Cuánto tiempo llevas en la empresa?",
       otherEmail: "Usar otro email",
+      spamHint: "¿No llega? Mira en Spam o Promociones. Puede tardar un minuto.",
+      resendCode: "Reenviar código",
+      resendIn: "Reenviar código en {s} s",
+      resent: "Te lo hemos vuelto a enviar.",
     },
     record: {
       otherDocument: "Tengo una nómina o un contrato",
